@@ -390,6 +390,7 @@ function renderDownloads() {
           </ul>
           <a class="download-button" href="downloads/KronikaAnalyzer_Setup_1.0.1.exe" download>Pobierz Analyzer</a>
           <details class="checksum"><summary>SHA-256</summary><code>${analyzerHash}</code></details>
+          <a class="download-button secondary" href="downloads/KronikaAnalyzer_Setup_1.3.0-test14.exe" download>Pobierz Analyzer 1.3.0-test14 (wersja testowa)</a>
         </div>
       </article>
 

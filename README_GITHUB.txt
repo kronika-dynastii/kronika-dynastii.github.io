@@ -7,7 +7,7 @@ data/campaign.json
 Plik data/analyzer-live.js pozostaje wyłącznie jako zgodność awaryjna ze starszymi wersjami Analyzera.
 
 PUBLIKACJA STRONY
-1. Repozytorium: dramoss2006-bot/kronika-dynastii.
+1. Repozytorium: kronika-dynastii/kronika-dynastii.github.io.
 2. GitHub Pages publikuje gałąź main z katalogu głównego.
 3. Zmiany najpierw testuj na osobnej gałęzi i łącz z main dopiero po walidacji.
 
