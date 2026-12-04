@@ -1,0 +1,4 @@
+Kronika Dynastii — strona v0.5.1 AUTO CAMPAIGN.JSON
+Strona pobiera automatycznie data/campaign.json publikowany przez Analyzer.
+Fallback: data/analyzer-live.js.
+
