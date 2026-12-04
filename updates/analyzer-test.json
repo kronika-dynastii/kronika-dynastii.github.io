@@ -2,14 +2,14 @@
   "schema_version": 1,
   "product": "kronika-analyzer",
   "channel": "test",
-  "version": "1.3.0-test4",
-  "published_at": "2026-11-22T17:26:38.1750944+01:00",
+  "version": "1.3.0-test14",
+  "published_at": "2026-12-05T00:09:11.4070657+01:00",
   "minimum_updater_version": "1.2.0",
-  "release_notes_url": "https://github.com/dramoss2006-bot/kronika-dynastii/releases/tag/analyzer-1.3.0-test4",
+  "release_notes_url": "https://kronika-dynastii.github.io/#downloads",
   "package": {
-    "url": "https://github.com/dramoss2006-bot/kronika-dynastii/releases/download/analyzer-1.3.0-test4/KronikaAnalyzer_Setup_1.3.0-test4.exe",
-    "sha256": "C1AE7BBF785EC3DDFD8A967D1AE344A6723A8BC6E15CA703A83D5C42B8D7D47C",
-    "size_bytes": 26359774,
+    "url": "https://kronika-dynastii.github.io/downloads/KronikaAnalyzer_Setup_1.3.0-test14.exe",
+    "sha256": "5C43941CAC80F4EF516C37FE0A10F4812A09131511E8FE00A9B47E23FDF27E6F",
+    "size_bytes": 26413908,
     "authenticode_required": false
   }
 }
