@@ -1,7 +1,69 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#181815"><title>Kronika Dynastii — portal projektu</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="portal.css"><script defer src="biblioteka.js"></script><script defer src="portal.js"></script></head>
-<body><header><nav aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a><div><a href="#kampanie">Kampanie</a><a href="#aktualnosci">Aktualności</a><a href="#projekt">O projekcie</a></div></nav></header>
-<main><section class="hero"><div><p class="eyebrow">Crusader Kings III</p><h1>Kronika<br><em>Dynastii</em></h1><p class="intro">Rodziny, wojny i następcy tronu. Poznaj dzieje kampanii zapisane podczas rozgrywki.</p><a class="button" href="#kampanie">Otwórz bibliotekę <span aria-hidden="true">↓</span></a></div><div class="seal"><img src="logo-kronika-dynastii.png" alt="" width="288" height="288"></div></section>
-<section id="kampanie" class="library"><h2>Biblioteka kampanii</h2><div id="books"></div><noscript>Włącz JavaScript, aby otworzyć bibliotekę kampanii.</noscript></section>
-<section class="notes"><article id="aktualnosci"><h2>Aktualności</h2><time datetime="2026-12-05">5 grudnia 2026</time><h3>Dwie kroniki w bibliotece</h3><p>Ślężanie i Wiślanie mają osobne księgi. Otwórz kampanię, by zobaczyć jej władców, prześledzić rodowód i przeczytać wpisy z gry.</p></article><article id="projekt"><h2>O projekcie</h2><p>Mod Kronika Dynastii zapisuje raporty z Crusader Kings III. Analyzer odczytuje je i przygotowuje dane dla strony. W każdej kronice znajdziesz karty dynastii, drzewo rodzinne i wydarzenia przypisane do danej rozgrywki.</p><a href="kronika.html?kampania=slezanie#downloads">Pliki projektu do pobrania →</a></article></section></main>
-<footer>Kronika Dynastii · Projekt społeczności graczy CK3</footer></body></html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#181815"><title>Kronika Dynastii — portal projektu</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="portal.css"><style>
+:root{--gutter:max(5vw,calc((100vw - 1200px)/2))}main{padding:0}header{border-top:3px solid #947747}nav{min-height:64px}nav div{font:600 15px Georgia,serif;align-items:center;flex-wrap:wrap}.hero{border:0;border-bottom:1px solid #927449;margin:0;padding:clamp(52px,7vw,100px) var(--gutter);min-height:clamp(440px,54vw,620px);display:flex;align-items:center;background:linear-gradient(90deg,#0d100fe0 0%,#12141085 35%,transparent 68%),url("panorama-grodu.jpg") center 48%/cover}
+.hero h1{font-size:clamp(62px,7.8vw,112px);letter-spacing:-.04em;margin:12px 0 18px}.hero h1 em{font-weight:400}.hero .intro{color:#f4e7cf;max-width:34ch;font-size:clamp(17px,1.4vw,20px)}.hero .button{background:#e2bf7e;border:1px solid #e6ca94;padding:12px 22px;box-shadow:0 3px 15px #16120d60}.hero .button:hover{background:#f1d59d}.library,.notes{margin-inline:var(--gutter)}.library{padding-block:32px}.book{min-height:128px}.library h2{font-size:clamp(28px,3vw,40px)}.book:hover{outline:1px solid var(--gold)}.eyebrow{text-transform:uppercase;letter-spacing:.16em}.notes{padding-bottom:32px}
+@media(max-width:680px){nav{min-height:0}.hero{align-items:flex-end;min-height:510px;padding:150px 6vw 30px;background:linear-gradient(0deg,#10130ffd 0%,#10130fbb 40%,#10130f08 80%),url("panorama-grodu.jpg") 73% center/cover}.hero h1{font-size:62px}.hero .intro{max-width:31ch}.library{padding-top:24px}}
+.account,dialog button{font:inherit;color:#efd399;background:#30251e;border:1px solid #96774a;padding:7px 12px;cursor:pointer}.hero button{font:inherit;font-weight:bold;cursor:pointer}.library[hidden]{display:none}.notes{padding-top:30px}#projekt p+p{margin-top:12px}dialog{background:#24231d;color:#eee1c6;border:1px solid #987b50;max-width:min(420px,90vw);padding:24px}dialog::backdrop{background:#080908bc}dialog p{margin:12px 0 18px}button:focus-visible{outline:3px solid #ffd58a;outline-offset:3px}
+#account-dialog{width:min(440px,calc(100vw - 28px));max-width:none;max-height:90dvh;box-sizing:border-box;padding:0;border:1px solid #aa8954;border-radius:8px;color:#f1e4cb;background:#22231e;box-shadow:0 20px 70px #0009}
+.account-heading{display:flex;align-items:center;gap:14px;padding:20px;background:linear-gradient(110deg,#55282c,#29211e);border-bottom:1px solid #776044}.account-heading img{width:50px;border-radius:5px}.account-heading h2{flex:1;font-size:26px}.account-heading button{font-size:22px;line-height:1;padding:7px}.account-body{padding:20px}.account-body [hidden]{display:none}
+.account-modes{display:flex;margin-bottom:16px}.account-modes button{flex:1}.account-modes [aria-pressed=true],.account-body .submit{background:#dfbf83;color:#251d15}.account-body label{display:grid;gap:4px;margin:12px 0}.account-body input{font:inherit;width:100%;padding:8px 10px;border:1px solid #877552;border-radius:3px;background:#151713;color:#fff4df}.account-body input:focus-visible{outline:2px solid #ebc983}.account-body .submit{width:100%;margin-top:5px}.account-body small{display:block;color:#cebea2;margin-top:12px}.account-body [role=status]:empty{display:none}
+</style></head>
+<body><header><nav aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a><div><a href="#aktualnosci">Aktualności</a><a href="#projekt">O projekcie</a><button type="button" class="account" id="account-open">Zaloguj / Zarejestruj</button></div></nav></header>
+<main><section class="hero"><div><p class="eyebrow">Crusader Kings III</p><h1>Kronika<br><em>Dynastii</em></h1><p class="intro">Rodziny, wojny i następcy tronu. Poznaj dzieje kampanii zapisane podczas rozgrywki.</p><button type="button" class="button" id="choose" aria-haspopup="dialog" aria-controls="campaign-gate">Wybierz kampanię</button></div></section>
+<section id="kampanie" class="library" hidden><h2 tabindex="-1">Biblioteka kampanii</h2><div id="books"></div><noscript>Włącz JavaScript, aby otworzyć bibliotekę kampanii.</noscript></section>
+<section class="notes"><article id="aktualnosci"><h2>Aktualności</h2><time datetime="2026-12-05">5 grudnia 2026</time><h3>Dwie kroniki w bibliotece</h3><p>Ślężanie i Wiślanie mają osobne księgi. Otwórz kampanię, by zobaczyć jej władców, prześledzić rodowód i przeczytać wpisy z gry.</p></article><article id="projekt"><h2>O projekcie</h2><p>Każda kampania w Crusader Kings III ma tu własną kronikę. Wybierz Ślężan lub Wiślan, by zobaczyć, kto rządzi w danej rozgrywce, prześledzić losy rodziny i przeczytać o wydarzeniach zapisanych podczas gry.</p><p><strong>W grze.</strong> Mod zapisuje wydarzenia i raporty w dzienniku CK3. Do wpisu dołącza datę z gry oraz oznaczenie gracza. Dzięki temu w jednej kampanii można śledzić dwa rody, P1 i P2.</p><p><strong>Po rozgrywce.</strong> Kronika Analyzer odczytuje dziennik, przypisuje wpisy do kampanii i pomija powtórzenia przy kolejnym imporcie. Po opublikowaniu danych nowy raport trafia do kroniki wybranej kampanii.</p><p><strong>Na stronie.</strong> Karty dynastii pokazują stan rodu z raportu, drzewo łączy rodziców z dziećmi, a księgi graczy pozwalają czytać historię po kolei.</p><a href="kronika.html?kampania=slezanie#downloads">Pliki projektu do pobrania →</a></article></section></main>
+<footer>Kronika Dynastii · Projekt społeczności graczy CK3</footer><dialog id="campaign-gate" aria-labelledby="gate-title">
+<h2 id="gate-title">Zaloguj się, aby wybrać kampanię</h2><p>Otwórz konto gracza, aby przejść do formularza.</p>
+<button type="button" id="gate-login">Przejdź do logowania</button> <button type="button" id="gate-close">Zamknij</button>
+</dialog>
+<dialog id="account-dialog" aria-labelledby="account-title">
+<div class="account-heading"><img src="logo-kronika-dynastii.png" alt=""><h2 id="account-title">Konto gracza</h2><button type="button" aria-label="Zamknij okno konta" id="account-close">×</button></div>
+<div class="account-body"><div class="account-modes" role="group" aria-label="Wybór formularza">
+<button type="button" data-mode="login" aria-pressed="true">Logowanie</button><button type="button" data-mode="register" aria-pressed="false">Rejestracja</button></div>
+<form id="account-form" method="dialog">
+<label>Adres e-mail<input id="account-email" type="email" autocomplete="email" required></label>
+<label>Hasło<input id="account-password" type="password" autocomplete="current-password" required></label>
+<label id="repeat-label" hidden>Powtórz hasło<input id="repeat-password" type="password" autocomplete="new-password" disabled></label>
+<button class="submit" id="account-submit">Zaloguj się</button>
+<small>Podgląd formularza. Użyj danych przykładowych.</small>
+<p role="status" id="account-status"></p></form></div></dialog>
+<script>
+const byId = id => document.getElementById(id);
+const gate = byId('campaign-gate'), account = byId('account-dialog'), form = byId('account-form');
+const password = byId('account-password'), repeat = byId('repeat-password'), statusText = byId('account-status');
+let opener, mode;
+function selectMode(next) {
+  mode = next;
+  const registering = next === 'register';
+  for (const button of account.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  password.value = repeat.value = '';
+  password.autocomplete = registering ? 'new-password' : 'current-password';
+  byId('repeat-label').hidden = repeat.disabled = !registering;
+  repeat.required = registering;
+  repeat.setCustomValidity('');
+  byId('account-submit').textContent = registering ? 'Zarejestruj się' : 'Zaloguj się';
+  statusText.textContent = '';
+}
+function openAccount(source) {
+  opener = source;
+  selectMode('login');
+  account.showModal();
+  byId('account-email').focus();
+}
+byId('choose').onclick = () => gate.showModal();
+byId('gate-close').onclick = () => gate.close();
+byId('gate-login').onclick = () => { gate.close(); openAccount(byId('choose')); };
+byId('account-open').onclick = event => openAccount(event.currentTarget);
+byId('account-close').onclick = () => account.close();
+account.addEventListener('close', () => { form.reset(); statusText.textContent = ''; opener?.focus(); });
+for (const button of account.querySelectorAll('[data-mode]')) button.onclick = () => selectMode(button.dataset.mode);
+form.oninput = () => { repeat.setCustomValidity(''); statusText.textContent = ''; };
+form.onsubmit = event => {
+  event.preventDefault();
+  if (mode === 'register' && password.value !== repeat.value) {
+    repeat.setCustomValidity('Wpisz jednakowe hasła w obu polach.'); repeat.reportValidity(); return;
+  }
+  form.reset();
+  statusText.textContent = 'Formularz wypełniony poprawnie. Obsługa kont będzie dostępna po wdrożeniu.';
+};
+</script></body></html>
