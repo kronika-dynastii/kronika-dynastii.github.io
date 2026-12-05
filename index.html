@@ -19,7 +19,7 @@ nav .profile-actions{display:inline-flex;align-items:center;gap:4px;position:rel
 #profile-settings input{font:inherit;padding:6px}
 .landing{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .landing .hero{flex:1}
-.section-nav{justify-content:center;flex-direction:row;align-items:center;gap:clamp(24px,6vw,80px);padding-block:24px;border-bottom:1px solid var(--line);font-size:clamp(19px,3vw,30px)}
+.section-nav{flex-wrap:wrap;justify-content:center;flex-direction:row;align-items:center;gap:clamp(24px,6vw,80px);padding-block:24px;border-bottom:1px solid var(--line);font-size:clamp(19px,3vw,30px)}
 .section-nav a:hover{text-decoration:underline}
 </style></head>
 <body><div class="landing"><header><nav aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a><div><a href="aktualnosci.html">Aktualności</a><a href="o-projekcie.html">O projekcie</a><a href="pobierz.html">Pobierz</a><div class="profile-actions"><button type="button" class="account" id="account-open">Zaloguj / Zarejestruj</button><details id="profile-menu" hidden>
@@ -29,7 +29,7 @@ nav .profile-actions{display:inline-flex;align-items:center;gap:4px;position:rel
 <button type="button" class="account" id="logout">Wyloguj</button>
 </section></details></div></div></nav></header>
 <section class="hero"><div><p class="eyebrow">Crusader Kings III</p><h1>Kronika<br><em>Dynastii</em></h1><p class="intro">Rodziny, wojny i następcy tronu. Poznaj dzieje kampanii zapisane podczas rozgrywki.</p><button type="button" class="button" id="choose" aria-haspopup="dialog" aria-controls="campaign-gate">Wybierz kampanię</button></div></section>
-</div><main><nav class="section-nav" aria-label="Działy portalu"><a href="o-projekcie.html">O projekcie</a><a href="aktualnosci.html">Aktualności</a></nav>
+</div><main><nav class="section-nav" aria-label="Działy portalu"><a href="o-projekcie.html">O projekcie</a><a href="aktualnosci.html">Aktualności</a><a href="pobierz.html">Pobierz</a></nav>
 <section id="kampanie" class="library" hidden><h2 tabindex="-1">Biblioteka kampanii</h2><div id="books"></div><noscript>Włącz JavaScript, aby otworzyć bibliotekę kampanii.</noscript></section>
 </main>
 <footer>Kronika Dynastii · Projekt społeczności graczy CK3</footer><dialog id="campaign-gate" aria-labelledby="gate-title">
