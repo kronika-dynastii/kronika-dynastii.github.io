@@ -34,11 +34,6 @@ function renderHome(sample) {
         return '<h4>' + escapeHtml(war.name) + '</h4><dl class="realm-list">' + details + '</dl>';
       }).join('') || paragraph('Brak aktywnych wojen.')
     : paragraph('Brak listy aktualnych wojen w raporcie.');
-  const realm = live
-    ? [['Dynastia', profile.dynasty], ['Ród', profile.house], ['Główny tytuł', profile.primary_title], ['Wiara władcy', profile.faith], ['Kultura władcy', profile.culture]]
-    : [['Królestwo', sample.campaign.realm], ['Stolica', sample.realm.capital], ['Forma rządu', sample.realm.government]];
-  const rows = realm.filter(([, value]) => value).map(([label, value]) =>
-    '<div><dt>' + label + '</dt><dd>' + escapeHtml(value) + '</dd></div>').join('');
   const ruler = live
     ? '<figure>'+reportPortrait(player, profile.character_id)+'<figcaption><small>P1 · Władca</small><strong>' +
       escapeHtml(profile.character || 'Brak imienia w raporcie') + '</strong></figcaption></figure>'
@@ -65,8 +60,7 @@ function renderHome(sample) {
     + panel('Dziedzic', (reportPortrait(player, profile.heir_id) ? '<div class="kd-pair kd-role"><figure>'+reportPortrait(player, profile.heir_id)+'<figcaption><small>P1</small>'+escapeHtml(heir)+'</figcaption></figure></div>' : rolePortrait('P1', heir, 'Kazimierz Wysocki', 'portret-dziedzic.jpg'))
       + secondRole('heir', 'Sambor Jeziorański', 'portret-dziedzic-p2.jpg'))
     + panel('Najnowsze wydarzenia', '<div class="parchment timeline">' + (timeline || 'Brak datowanych wydarzeń.') + '</div>')
-    + panel('Aktualne wojny', warText)
-    + panel('Informacje o królestwie', rows ? '<dl class="realm-list">' + rows + '</dl>' : paragraph('Brak informacji o królestwie w raporcie.'));
+    + panel('Aktualne wojny', warText);
 }
 const exampleTrees = {
   P1: {name:'Wysoccy',members:[
