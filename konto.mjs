@@ -178,3 +178,5 @@ window.addEventListener('kd-auth-submit', async () => {
   }
 });
 window.kdAccountReady = true;
+byId('account-submit').disabled = false;
+if (account.open) showAccountReadiness();
