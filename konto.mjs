@@ -93,12 +93,18 @@ onAuthStateChanged(auth, user => {
   menu.open = false;
   menu.hidden = !user;
   if (settings.open) settings.close();
+  const destination = location.hash;
+  const profileRoute = ['#profil', '#ustawienia'].includes(destination);
+  if (profileRoute) history.replaceState(null, '', location.pathname + location.search);
   if (!user) {
+    if (profileRoute && !account.open) openAccount(byId('account-open'));
     byId('account-open').textContent = 'Zaloguj / Zarejestruj';
     return;
   }
   renderName(user);
   if (!registering && account.open) account.close();
+  if (destination === '#ustawienia') byId('settings-open').click();
+  else if (destination === '#profil') showLibrary();
   books.textContent = 'Wczytywanie kampanii…';
   let assigned = new Set(), reported = new Set();
   let dbFailed = false, reportFailed = false, dbReady = false, reportsReady = false;
