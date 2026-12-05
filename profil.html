@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profil · Kronika Dynastii</title>
   <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal.css?v=znajomi-2">
 </head>
 <body class="portal-page">
 <header><nav class="portal-top" aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a>
@@ -25,7 +25,12 @@
 <button class="button" type="submit">Zapisz profil</button>
 <p id="save-result" role="status"></p>
 </form>
-<section><h2>Znajomi</h2><p>Udostępnij swój kod osobie, z którą chcesz zagrać.</p>
+<section aria-labelledby="friends-title">
+<h2 id="friends-title">Lista znajomych</h2>
+<p id="friends-state" role="status">Wczytywanie listy…</p>
+<ul id="friends" aria-labelledby="friends-title"></ul>
+</section>
+<section class="friend-invitations"><h2>Zaproszenia do znajomych</h2><p>Udostępnij swój kod osobie, z którą chcesz zagrać.</p>
 <output id="friend-code"></output> <button type="button" id="copy-code">Kopiuj kod znajomego</button>
 <p role="status" id="copy-result"></p>
 <form id="friend-invite"><label>Kod znajomego<input required id="invite-code" autocomplete="off" placeholder="KD-XXXXXX-XXXXXX-XXXXXX-XXXXXX"></label>
@@ -33,8 +38,8 @@
 <p id="friend-status" role="status"></p>
 <h3>Otrzymane zaproszenia</h3><ul id="incoming"></ul>
 <h3>Wysłane zaproszenia</h3><ul id="outgoing"></ul>
-<h3>Twoi znajomi</h3><ul id="friends"></ul></section>
+</section>
 </div></main>
 <nav class="section-nav" aria-label="Działy portalu"><a href="o-projekcie.html">O projekcie</a><a href="aktualnosci.html">Aktualności</a><a href="pobierz.html">Pobierz</a></nav>
 <footer><a href="./">Strona główna</a></footer>
-<script type="module" src="menu-podstrony.mjs"></script><script type="module" src="gracz.mjs?v=znajomi-1"></script></body></html>
+<script type="module" src="menu-podstrony.mjs"></script><script type="module" src="gracz.mjs?v=znajomi-2"></script></body></html>

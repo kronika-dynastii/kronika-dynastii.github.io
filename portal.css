@@ -47,3 +47,8 @@
 #friend-invite button{justify-self:start}
 #profile-content section h3{margin-top:16px}
 #profile-content section ul{padding-left:20px;overflow-wrap:anywhere}
+
+.friend-invitations{grid-column:1/-1}
+#profile-content #friends{list-style:none;padding:0}
+#friends li{padding:.65rem 0;border-bottom:1px solid var(--line)}
+#profile-editor label{min-width:0;grid-template-columns:minmax(0,1fr)}
