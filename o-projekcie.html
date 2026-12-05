@@ -7,8 +7,13 @@
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="portal.css">
 </head>
-<body>
-<header><nav aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a><div><a href="o-projekcie.html" aria-current="page">O projekcie</a><a href="aktualnosci.html">Aktualności</a><a href="pobierz.html">Pobierz</a></div></nav></header>
-<main class="project-story"><article><h1>O projekcie</h1><p>Każda kampania w Crusader Kings III ma tu własną kronikę. Wybierz Ślężan lub Wiślan, by zobaczyć, kto rządzi w danej rozgrywce, prześledzić losy rodziny i przeczytać o wydarzeniach zapisanych podczas gry.</p><p><strong>W grze.</strong> Mod zapisuje wydarzenia i raporty w dzienniku CK3. Do wpisu dołącza datę z gry oraz oznaczenie gracza. Dzięki temu w jednej kampanii można śledzić dwa rody, P1 i P2.</p><p><strong>Po rozgrywce.</strong> Kronika Analyzer odczytuje dziennik, przypisuje wpisy do kampanii i pomija powtórzenia przy kolejnym imporcie. Po opublikowaniu danych nowy raport trafia do kroniki wybranej kampanii.</p><p><strong>Na stronie.</strong> Karty dynastii pokazują stan rodu z raportu, drzewo łączy rodziców z dziećmi, a księgi graczy pozwalają czytać historię po kolei.</p><a href="pobierz.html">Pliki projektu do pobrania →</a></article></main>
+<body class="portal-page about">
+<header><nav class="portal-top" aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a>
+<div class="account-links"><a id="profile-link" href="./#profil">Zaloguj / Zarejestruj</a>
+<details id="page-menu" hidden><summary aria-label="Menu profilu">☰</summary>
+<div class="account-options"><a href="./#ustawienia">Ustawienia</a><button type="button" id="page-logout">Wyloguj</button></div></details></div>
+</nav></header>
+<main class="project-story"><article><h1>O projekcie</h1><p>Każda kampania w Crusader Kings III ma tu własną kronikę. Wybierz Ślężan lub Wiślan, by zobaczyć, kto rządzi w danej rozgrywce, prześledzić losy rodziny i przeczytać o wydarzeniach zapisanych podczas gry.</p><p><strong>W grze.</strong> Mod zapisuje wydarzenia i raporty w dzienniku CK3. Do wpisu dołącza datę z gry oraz oznaczenie gracza. Dzięki temu w jednej kampanii można śledzić dwa rody, P1 i P2.</p><p><strong>Po rozgrywce.</strong> Kronika Analyzer odczytuje dziennik, przypisuje wpisy do kampanii i pomija powtórzenia przy kolejnym imporcie. Po opublikowaniu danych nowy raport trafia do kroniki wybranej kampanii.</p><p><strong>Na stronie.</strong> Karty dynastii pokazują stan rodu z raportu, drzewo łączy rodziców z dziećmi, a księgi graczy pozwalają czytać historię po kolei.</p></article></main>
+<nav class="section-nav" aria-label="Działy portalu"><a href="o-projekcie.html" aria-current="page">O projekcie</a><a href="aktualnosci.html">Aktualności</a><a href="pobierz.html">Pobierz</a></nav>
 <footer><a href="./">Strona główna</a></footer>
-</body></html>
+<script type="module" src="menu-podstrony.mjs"></script></body></html>
