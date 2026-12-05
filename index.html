@@ -43,7 +43,7 @@ nav .profile-actions{display:inline-flex;align-items:center;gap:4px;position:rel
 <label>Hasło<input id="account-password" name="password" type="password" autocomplete="current-password" required></label>
 <label id="repeat-label" hidden>Powtórz hasło<input id="repeat-password" type="password" autocomplete="new-password" disabled></label>
 <label style="display:flex;align-items:center;gap:8px"><input style="width:auto" id="remember-session" type="checkbox">Zapamiętaj logowanie na tym urządzeniu</label>
-<button class="submit" id="account-submit">Zaloguj się</button>
+<button class="submit" id="account-submit" disabled>Zaloguj się</button>
 
 <p role="status" id="account-status"></p></form></div></dialog>
 <script>
@@ -51,6 +51,16 @@ const byId = id => document.getElementById(id);
 const gate = byId('campaign-gate'), account = byId('account-dialog'), form = byId('account-form');
 const password = byId('account-password'), repeat = byId('repeat-password'), statusText = byId('account-status');
 let opener, mode;
+let accountLoadError = false;
+function showAccountReadiness() {
+  statusText.textContent = window.kdAccountReady ? '' : accountLoadError
+    ? 'Nie udało się wczytać logowania. Odśwież stronę, aby spróbować ponownie.'
+    : 'Wczytywanie logowania…';
+}
+function accountModuleFailed() {
+  accountLoadError = true;
+  showAccountReadiness();
+}
 function selectMode(next) {
   mode = next;
   const registering = next === 'register';
@@ -63,7 +73,7 @@ function selectMode(next) {
   repeat.required = registering;
   repeat.setCustomValidity('');
   byId('account-submit').textContent = registering ? 'Zarejestruj się' : 'Zaloguj się';
-  statusText.textContent = '';
+  showAccountReadiness();
 }
 function openAccount(source) {
   opener = source;
@@ -78,14 +88,14 @@ byId('account-open').onclick = event => openAccount(event.currentTarget);
 byId('account-close').onclick = () => account.close();
 account.addEventListener('close', () => { form.reset(); statusText.textContent = ''; opener?.focus(); });
 for (const button of account.querySelectorAll('[data-mode]')) button.onclick = () => selectMode(button.dataset.mode);
-form.oninput = () => { repeat.setCustomValidity(''); statusText.textContent = ''; };
+form.oninput = () => { repeat.setCustomValidity(''); showAccountReadiness(); };
 form.onsubmit = event => {
   event.preventDefault();
   if (mode === 'register' && password.value !== repeat.value) {
     repeat.setCustomValidity('Wpisz jednakowe hasła w obu polach.'); repeat.reportValidity(); return;
   }
-  if (!window.kdAccountReady) { statusText.textContent = 'Usługa kont jest chwilowo niedostępna.'; return; }
+  if (!window.kdAccountReady) { showAccountReadiness(); return; }
   statusText.textContent = 'Łączenie z usługą kont…';
   window.dispatchEvent(new Event('kd-auth-submit'));
 };
-</script><script src="biblioteka.js"></script><script type="module" src="konto.mjs?v=profil-1"></script></body></html>
+</script><script src="biblioteka.js"></script><script type="module" src="konto.mjs?v=profil-2" onerror="accountModuleFailed()"></script></body></html>
