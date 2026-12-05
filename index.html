@@ -7,8 +7,23 @@
 #account-dialog{width:min(440px,calc(100vw - 28px));max-width:none;max-height:90dvh;box-sizing:border-box;padding:0;border:1px solid #aa8954;border-radius:8px;color:#f1e4cb;background:#22231e;box-shadow:0 20px 70px #0009}
 .account-heading{display:flex;align-items:center;gap:14px;padding:20px;background:linear-gradient(110deg,#55282c,#29211e);border-bottom:1px solid #776044}.account-heading img{width:50px;border-radius:5px}.account-heading h2{flex:1;font-size:26px}.account-heading button{font-size:22px;line-height:1;padding:7px}.account-body{padding:20px}.account-body [hidden]{display:none}
 .account-modes{display:flex;margin-bottom:16px}.account-modes button{flex:1}.account-modes [aria-pressed=true],.account-body .submit{background:#dfbf83;color:#251d15}.account-body label{display:grid;gap:4px;margin:12px 0}.account-body input{font:inherit;width:100%;padding:8px 10px;border:1px solid #877552;border-radius:3px;background:#151713;color:#fff4df}.account-body input:focus-visible{outline:2px solid #ebc983}.account-body .submit{width:100%;margin-top:5px}.account-body small{display:block;color:#cebea2;margin-top:12px}.account-body [role=status]:empty{display:none}
+
+nav .profile-actions{display:inline-flex;align-items:center;gap:4px;position:relative;max-width:100%}
+#profile-menu summary{list-style:none;line-height:1.55}
+#profile-menu summary::-webkit-details-marker{display:none}
+#profile-menu summary:focus-visible{outline:3px solid #ffd58a}
+.profile-options{position:absolute;right:0;top:100%;z-index:5;display:grid;min-width:145px;background:#30251e}
+.profile-options button{text-align:left}
+#account-open{overflow-wrap:anywhere;min-width:0}
+#profile-settings label{display:grid;gap:6px;margin-block:16px}
+#profile-settings input{font:inherit;padding:6px}
 </style></head>
-<body><header><nav aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a><div><a href="#aktualnosci">Aktualności</a><a href="#projekt">O projekcie</a><a href="pobierz.html">Pobierz</a><button type="button" class="account" id="account-open">Zaloguj / Zarejestruj</button><button type="button" class="account" id="logout" hidden>Wyloguj</button></div></nav></header>
+<body><header><nav aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a><div><a href="#aktualnosci">Aktualności</a><a href="#projekt">O projekcie</a><a href="pobierz.html">Pobierz</a><div class="profile-actions"><button type="button" class="account" id="account-open">Zaloguj / Zarejestruj</button><details id="profile-menu" hidden>
+<summary class="account" aria-label="Menu profilu">☰</summary>
+<section class="profile-options" aria-label="Opcje profilu">
+<button type="button" class="account" id="settings-open">Ustawienia</button>
+<button type="button" class="account" id="logout">Wyloguj</button>
+</section></details></div></div></nav></header>
 <main><section class="hero"><div><p class="eyebrow">Crusader Kings III</p><h1>Kronika<br><em>Dynastii</em></h1><p class="intro">Rodziny, wojny i następcy tronu. Poznaj dzieje kampanii zapisane podczas rozgrywki.</p><button type="button" class="button" id="choose" aria-haspopup="dialog" aria-controls="campaign-gate">Wybierz kampanię</button></div></section>
 <section id="kampanie" class="library" hidden><h2 tabindex="-1">Biblioteka kampanii</h2><div id="books"></div><noscript>Włącz JavaScript, aby otworzyć bibliotekę kampanii.</noscript></section>
 <section class="notes"><article id="aktualnosci"><h2>Aktualności</h2><time datetime="2026-12-05">5 grudnia 2026</time><h3>Dwie kroniki w bibliotece</h3><p>Ślężanie i Wiślanie mają osobne księgi. Otwórz kampanię, by zobaczyć jej władców, prześledzić rodowód i przeczytać wpisy z gry.</p></article><article id="projekt"><h2>O projekcie</h2><p>Każda kampania w Crusader Kings III ma tu własną kronikę. Wybierz Ślężan lub Wiślan, by zobaczyć, kto rządzi w danej rozgrywce, prześledzić losy rodziny i przeczytać o wydarzeniach zapisanych podczas gry.</p><p><strong>W grze.</strong> Mod zapisuje wydarzenia i raporty w dzienniku CK3. Do wpisu dołącza datę z gry oraz oznaczenie gracza. Dzięki temu w jednej kampanii można śledzić dwa rody, P1 i P2.</p><p><strong>Po rozgrywce.</strong> Kronika Analyzer odczytuje dziennik, przypisuje wpisy do kampanii i pomija powtórzenia przy kolejnym imporcie. Po opublikowaniu danych nowy raport trafia do kroniki wybranej kampanii.</p><p><strong>Na stronie.</strong> Karty dynastii pokazują stan rodu z raportu, drzewo łączy rodziców z dziećmi, a księgi graczy pozwalają czytać historię po kolei.</p><a href="pobierz.html">Pliki projektu do pobrania →</a></article></section></main>
@@ -16,6 +31,13 @@
 <h2 id="gate-title">Zaloguj się, aby wybrać kampanię</h2><p>Otwórz konto gracza, aby przejść do formularza.</p>
 <button type="button" id="gate-login">Przejdź do logowania</button> <button type="button" id="gate-close">Zamknij</button>
 </dialog>
+<dialog id="profile-settings" aria-labelledby="settings-title">
+<h2 id="settings-title">Ustawienia profilu</h2>
+<form id="settings-form">
+<label>Pseudonim gracza<input id="settings-name" maxlength="40" required autocomplete="nickname"></label>
+<button type="submit">Zapisz</button> <button type="button" id="settings-close">Zamknij</button>
+<p role="status" id="settings-status"></p>
+</form></dialog>
 <dialog id="account-dialog" aria-labelledby="account-title">
 <div class="account-heading"><img src="logo-kronika-dynastii.png" alt=""><h2 id="account-title">Konto gracza</h2><button type="button" aria-label="Zamknij okno konta" id="account-close">×</button></div>
 <div class="account-body"><div class="account-modes" role="group" aria-label="Wybór formularza">
@@ -69,4 +91,4 @@ form.onsubmit = event => {
   statusText.textContent = 'Łączenie z usługą kont…';
   window.dispatchEvent(new Event('kd-auth-submit'));
 };
-</script><script src="biblioteka.js"></script><script type="module" src="konto.mjs?v=menu-2"></script></body></html>
+</script><script src="biblioteka.js"></script><script type="module" src="konto.mjs?v=menu-3"></script></body></html>
