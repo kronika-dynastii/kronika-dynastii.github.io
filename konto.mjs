@@ -76,6 +76,7 @@ let unsubscribe;
 let timer;
 let registering = false;
 function showLibrary() {
+  shelf.hidden = false;
   shelf.scrollIntoView();
   shelf.querySelector('h2').focus();
 }
@@ -88,7 +89,7 @@ onAuthStateChanged(auth, user => {
   clearTimeout(timer);
   pairing.textContent = 'Kopiuj kod do Analyzera';
   books.replaceChildren();
-  shelf.hidden = !user;
+  shelf.hidden = true;
   menu.open = false;
   menu.hidden = !user;
   if (settings.open) settings.close();
