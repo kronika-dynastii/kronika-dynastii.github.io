@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil · Kronika Dynastii</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal-page">
+<header><nav class="portal-top" aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a>
+<div class="account-links"><a id="profile-link" href="./#profil">Zaloguj / Zarejestruj</a>
+<details id="page-menu" hidden><summary aria-label="Menu profilu">☰</summary>
+<div class="account-options"><a href="./#ustawienia">Ustawienia</a><button type="button" id="page-logout">Wyloguj</button></div></details></div>
+</nav></header>
+<main class="player-profile">
+<h1>Profil gracza</h1>
+<p id="profile-state" role="status">Wczytywanie profilu…</p>
+<a id="profile-login" href="./#profil" hidden>Zaloguj się</a>
+<div id="profile-content" hidden>
+<form id="profile-editor">
+<img id="portrait" src="logo-kronika-dynastii.png" width="96" height="96" alt="Miniatura profilu">
+<label>Miniatura profilu<input type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp"></label>
+<label>Nazwa gracza<input id="display-name" required maxlength="40" autocomplete="nickname"></label>
+<button class="button" type="submit">Zapisz profil</button>
+<p id="save-result" role="status"></p>
+</form>
+<section><h2>Znajomi</h2><p>Udostępnij swój kod osobie, z którą chcesz zagrać.</p>
+<output id="friend-code"></output> <button type="button" id="copy-code">Kopiuj kod znajomego</button>
+<p role="status" id="copy-result"></p></section>
+</div></main>
+<nav class="section-nav" aria-label="Działy portalu"><a href="o-projekcie.html">O projekcie</a><a href="aktualnosci.html">Aktualności</a><a href="pobierz.html">Pobierz</a></nav>
+<footer><a href="./">Strona główna</a></footer>
+<script type="module" src="menu-podstrony.mjs"></script><script type="module" src="gracz.mjs"></script></body></html>
