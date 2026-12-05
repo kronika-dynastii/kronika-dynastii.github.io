@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11120f" />
+  <title>Kronika Dynastii</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=okladki1" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+<style>
+:root{--gold:#c8a05e;--text:#efe5cc;--muted:#c0ae8e}
+body{background:#151715}
+.page-shell .side-banner{width:64px;flex-shrink:0;background:linear-gradient(90deg,#441a20,#62282b 52%,#441a20);border-inline:4px double #997447;padding-top:34px}
+.side-banner .monogram{font-size:20px;padding:12px 4px;box-shadow:none}
+.page-shell .app{min-width:0;width:100%;max-width:1450px;padding:24px clamp(16px,3vw,54px) 48px;box-sizing:border-box}
+.topbar{justify-content:flex-start;padding:8px 0 24px}.brand-wrap{text-align:left}.brand-wrap .crown{display:none}.brand-wrap h1{font-size:clamp(28px,4vw,48px);font-weight:500;letter-spacing:.015em;text-shadow:none}.brand-wrap p{font-size:13px;letter-spacing:.12em}.profile{margin-left:auto}
+.nav-tabs{gap:4px;border-block:1px solid #62523a;margin-bottom:28px;padding:8px 0;background:none}.nav-tabs button{font:500 15px Georgia,serif;padding:10px 12px;border:0;border-bottom:2px solid transparent;background:none;box-shadow:none;color:#dfd3b9}.nav-tabs button.active{background:#302c23;border-bottom-color:#d4ad6f;color:#fff4dc}
+#view-home.active:has(>.page-header){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+#view-home>.page-header{grid-column:1/-1;text-align:left;background:linear-gradient(105deg,#492226,#302121 65%,#28221c);border:1px solid #795d40;border-left:5px solid #bd975b;padding:24px 30px;margin:0}
+#view-home>.page-header h2{font:500 clamp(32px,4vw,54px) Georgia,serif;margin:8px 0;color:#f2e5c7}
+#view-home>.page-header p{margin:0;color:#d9c7aa}
+#view-home>.panel{padding:22px;margin:0;min-width:0;background:#20231f;border:1px solid #554b39;border-radius:4px;box-shadow:none;overflow-wrap:anywhere}
+#view-home>.panel:nth-child(2){grid-column:1;grid-row:2}
+#view-home>.panel:nth-child(3){grid-column:2;grid-row:2}
+#view-home>.panel:nth-child(4){grid-column:1;grid-row:3}
+#view-home .panel-title h3{font:normal 25px Georgia,serif;color:#e5ca93}
+#view-home .parchment{padding:20px clamp(16px,2vw,30px);background:#e2d2b1;color:#322c24}
+#view-home .timeline .event h4{font-size:21px}#view-home .timeline .event p{font-size:17px;line-height:1.55}
+button:focus-visible{outline:2px solid #f4cb82;outline-offset:3px}
+@media(max-width:850px){.page-shell .side-banner{display:none}.topbar{flex-wrap:wrap;gap:12px}.profile{position:static}.brand-wrap{flex:1}.mobile-menu{position:static}.page-shell .app{padding:14px}.nav-tabs{margin-bottom:16px}#view-home.active:has(>.page-header){grid-template-columns:minmax(0,1fr);gap:12px}#view-home>.panel:nth-child(n){grid-column:auto;grid-row:auto}#view-home>.page-header,#view-home>.panel{padding:18px}}
+@media(max-width:540px){.topbar .profile{display:none}.nav-tabs.open{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.family-panel{min-width:0}.tree-scroll{max-width:100%;overflow:auto;background:#23241e;border:1px solid #695536;padding:12px}.tree-canvas{position:relative;margin:auto}.tree-canvas svg{position:absolute;inset:0;fill:none;stroke:#c6a363;stroke-width:2}.tree-canvas ul{list-style:none;padding:0;margin:0}.tree-canvas li{position:absolute;width:180px;height:60px;box-sizing:border-box;display:grid;align-content:center;text-align:center;border:1px solid #a48a56;border-top:3px solid #824349;background:#e4d4b4;color:#30251e;border-radius:4px;padding:3px 6px}.tree-canvas strong{overflow:auto;font:600 18px Georgia,serif}.tree-canvas li span{font-size:14px}.tree-reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.kd-volume{max-width:1000px;margin:26px auto;color:#34251d}
+.kd-spread{display:grid;grid-template-columns:1fr 1.15fr;border:8px solid #61282b;border-radius:8px 13px 13px 8px;box-shadow:0 3px #beaa84,0 6px #776549,0 12px 25px #0007;background:#d6bf95}
+.kd-front,.kd-leaf{box-sizing:border-box;padding:clamp(24px,4vw,60px);min-width:0}
+.kd-front{display:grid;align-content:center;text-align:center;border-right:1px solid #8a7353;background:linear-gradient(90deg,#d2b88e,#ecdcba 12%,#e8d5af 88%,#b49a72)}
+.kd-front strong{font:500 clamp(30px,4vw,54px)/1.12 Georgia,serif;color:#682d2d}.kd-front small,.kd-leaf time{font:600 14px/1.5 Georgia,serif;letter-spacing:.08em}.kd-front small{margin-top:20px}
+.kd-leaf{display:flex;flex-direction:column;min-height:350px;background:linear-gradient(90deg,#cbb58e,#f1e4c9 9%,#ecdcb8 94%,#d1ba91)}
+.kd-leaf h3{margin:18px 0 10px;font:500 clamp(27px,3vw,39px)/1.1 Georgia,serif;color:#4d2922}.kd-leaf p{font:18px/1.55 Georgia,serif;margin:8px 0 24px;color:#33261e}.kd-leaf p::first-letter{float:left;font:3em/.9 Georgia,serif;margin:4px 5px 0 0;color:#752d32}
+.kd-folio{margin-top:auto;text-align:center;font-style:italic}.kd-turn{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px;color:#f0dfc0}.kd-turn button{padding:9px 16px;color:#f3e5ce;background:#392c23;border:1px solid #977a50;border-radius:4px;cursor:pointer}.kd-turn button:disabled{opacity:.45;cursor:default}
+@media(max-width:680px){.kd-spread{grid-template-columns:1fr}.kd-front{border:0;border-bottom:1px solid #ad9470;padding:16px}.kd-front strong{font-size:23px}.kd-front small{margin-top:3px}.kd-leaf{min-height:315px}.kd-turn{gap:8px}}
+.kd-shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,6vw,80px);padding:24px 12px 40px}
+.kd-cover{--leather:#60262d;position:relative;width:min(270px,90%);aspect-ratio:3/4;padding:32px 22px 32px 34px;border:1px solid #aa8558;border-radius:4px 11px 9px 3px;background:linear-gradient(90deg,#231815 0%,var(--leather) 5%,#311f1c 8%,var(--leather) 11%,var(--leather) 92%,#291f1b);color:#f3ddac;box-shadow:3px 4px #c5b18b,5px 7px #443526,6px 12px 20px #0006;cursor:pointer;display:grid;align-content:center;justify-items:center;gap:18px}
+.kd-cover[data-book="P2"]{--leather:#254b42}.kd-cover::before{content:"";position:absolute;inset:13px 10px 13px 29px;border:3px double #b19260;pointer-events:none}.kd-cover strong{font:500 clamp(23px,3vw,32px)/1.2 Georgia,serif}.kd-cover .kd-cover-slot{border:1px solid #b19260;border-radius:0 0 42% 42%;padding:12px 16px;font:24px Georgia,serif}.kd-cover:hover,.kd-cover:focus-visible{filter:brightness(1.13)}
+.kd-volume .kd-spread{grid-template-columns:repeat(2,minmax(0,1fr))}.kd-leaf:first-child{background:linear-gradient(90deg,#dfcba6,#f0e2c6 12%,#e8d6b3 89%,#bca27b);border-right:1px solid #9a805d}
+@media(max-width:680px){.kd-volume .kd-spread{grid-template-columns:1fr}.kd-leaf:first-child{border-right:0;border-bottom:1px solid #a48b64}.kd-shelf{gap:20px}.kd-cover{width:min(230px,84%)}}
+.kd-cover{--metal:#cda966;background-image:radial-gradient(ellipse at 68% 28%,#ffffff0d,transparent 58%),repeating-linear-gradient(117deg,transparent 0 3px,#00000009 4px 5px),linear-gradient(90deg,#211710,var(--leather) 5%,#251c18 8%,var(--leather) 12%,var(--leather) 93%,#281c18)}
+.kd-cover::after{content:"";position:absolute;inset:23px 18px 23px 36px;background:radial-gradient(circle at 5px 5px,var(--metal) 0 2px,#70512f 3px,transparent 4px);background-size:calc(100% - 10px) calc(100% - 10px);pointer-events:none}
+.kd-cover strong{color:#ead399;text-shadow:0 1px 1px #170e08}.kd-cover .kd-cover-slot{border:3px double #c2a266;box-shadow:0 2px 6px #160e0b66}
+.kd-spread,.kd-shelf{position:relative;perspective:1600px}.kd-volume[data-slot="P2"] .kd-spread{border-color:#28483c}
+.kd-leaf time{color:#7b372b}.kd-leaf p::first-letter{color:#762c32;text-shadow:1px 1px #caa05a}
+.kd-hinge{position:absolute;z-index:3;transform-style:preserve-3d;pointer-events:none}
+.kd-hinge>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0;box-sizing:border-box;backface-visibility:hidden;overflow:hidden}
+.kd-hinge>:last-child{transform:rotateY(180deg)}.kd-lining{background:repeating-linear-gradient(45deg,transparent 0 8px,#a98c551c 9px 10px),#48372b;border:8px double #aa8959}
+.kd-guard{position:absolute;pointer-events:none;background:linear-gradient(90deg,#c1a577,#efe0bd 15%,#ddc69b);border:4px double #a3895c;display:grid;place-items:center;color:#875d39;font:italic 30px Georgia,serif}
+.kd-rest{position:absolute;pointer-events:none;z-index:1;box-sizing:border-box}
+.kd-leads{margin-top:20px;border-top:1px solid #806449;padding-top:16px}.kd-leads h3{margin:0 0 12px;color:#eddfc4;font:500 19px Georgia,serif}.kd-leads h3 small{font:14px Georgia,serif;color:#dcc7a5}.kd-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kd-pair figure{display:flex;align-items:center;gap:clamp(10px,2vw,24px);background:#201c18;border:1px solid #70553c;margin:0;min-width:0}.kd-pair img{display:block;width:clamp(74px,10vw,145px);height:auto;aspect-ratio:3/4}.kd-pair figcaption{font:500 clamp(20px,2.1vw,30px)/1.15 Georgia,serif;color:#f1dfbd;padding:8px 8px 8px 0}.kd-pair figcaption small{display:block;margin-bottom:8px;font:600 14px Georgia,serif;color:#d4ad6f}@media(max-width:620px){.kd-pair{grid-template-columns:1fr}}
+.kd-role + .kd-role{margin-top:12px}.kd-pair.kd-role{grid-template-columns:minmax(0,1fr)}
+.tree-canvas li{height:154px;align-content:center;justify-items:center;gap:4px}.tree-canvas li img{display:block;width:76px;height:76px;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid #9e7947}.family-panel+.page-header{margin-top:24px}
+.tree-switch{display:inline-flex;gap:4px;padding:4px;margin-bottom:16px;border:1px solid #796349;border-radius:5px;background:#201e1a}.tree-switch button{min-width:60px;padding:9px 16px;border:1px solid transparent;border-radius:3px;background:transparent;color:#ebd9b8;cursor:pointer}.tree-switch button[aria-pressed=true]{border-color:#d2af70;background:#dcc295;color:#30241b;font-weight:bold}
+.kd-spread>.kd-board{position:absolute;z-index:2;aspect-ratio:auto;margin:0;pointer-events:none}
+::view-transition-group(kd-moving-cover){animation-duration:330ms;animation-timing-function:cubic-bezier(.36,0,.24,1)}
+::view-transition-old(kd-moving-cover),::view-transition-new(kd-moving-cover){height:100%;width:100%;object-fit:fill}
+.kd-paper-motion{position:absolute;z-index:4;perspective:1600px;pointer-events:none}
+.kd-paper-strip{position:absolute;top:0;left:0;height:100%;transform-style:preserve-3d;will-change:transform}
+.kd-paper-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;background:#e6d5b3}.kd-paper-face.verso{transform:rotateY(180deg)}
+.kd-paper-face>.kd-leaf{position:absolute;top:0;margin:0;min-height:0}
+.kd-page-shadow{position:absolute;z-index:2;pointer-events:none}
+.topbar .brand-wrap{display:flex;align-items:center;gap:clamp(10px,2vw,24px);min-width:0}.kd-brand-logo{display:block;width:clamp(48px,8vw,104px);height:auto;flex:none;border-radius:8%}
+.portal-back{display:block;color:#ecd296;background:#171916;text-align:right;padding:10px 5%;font:600 16px Georgia,serif}.portal-back:focus-visible{outline:2px solid gold}
+</style>
+</head>
+<body>
+  <a class="portal-back" href="./#kampanie">← Biblioteka kampanii</a>
+  <div class="page-shell">
+    <aside class="side-banner"><div class="monogram">KD</div><div class="ornament">✦</div></aside>
+    <main class="app">
+      <header class="topbar">
+        <button class="mobile-menu" type="button" aria-label="Otwórz menu">☰</button>
+        <div class="brand-wrap"><img class="kd-brand-logo" src="logo-kronika-dynastii.png" width="288" height="288" alt=""><div><h1>Kronika Dynastii</h1><p>Pisz historię. Zapamiętaj dziedzictwo.</p></div></div>
+        <div class="profile"><div class="avatar" id="ruler-initial">B</div><div><small>Władca</small><strong id="ruler-name">Ładowanie…</strong></div></div>
+      </header>
+
+      <nav class="nav-tabs" aria-label="Główna nawigacja">
+        <button data-view="home" class="active">⌂ Strona główna</button>
+        <button data-view="dynasties">♜ Karty dynastii</button>
+        <button data-view="characters">♙ Dynastia</button>
+        <button data-view="chronicle">▤ Kronika</button>
+        <button data-view="players">♟ Dane P1/P2</button>
+
+        <button data-view="downloads">⬇ Pobierz</button>
+      </nav>
+
+      <div id="loading" class="loading-card">Otwieranie księgi kampanii…</div>
+      <div id="error" class="error-card" hidden></div>
+      <div id="app-content" hidden>
+        <section class="view active" id="view-home"></section>
+        <section class="view" id="view-dynasties"></section>
+        <section class="view" id="view-characters"></section>
+        <section class="view" id="view-chronicle"></section>
+        <section class="view" id="view-players"></section>
+        <section class="view" id="view-map"></section>
+        <section class="view" id="view-wars"></section>
+        <section class="view" id="view-downloads"></section>
+      </div>
+    </main>
+  </div>
+  <script src="data/campaign-data.js"></script>
+
+  <script src="biblioteka.js"></script>
+  <script src="script.js?v=biblioteka-1"></script>
+<script src="projekt-strony.js?v=home-bez-krolestwa"></script>
+</body>
+</html>
+
+

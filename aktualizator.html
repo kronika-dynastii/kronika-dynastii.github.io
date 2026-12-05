@@ -28,11 +28,11 @@
   <div class="box">
     <h2>Krok 2</h2>
     <button id="download" disabled>Pobierz campaign.json</button>
-    <p>Potem w repozytorium zastąp plik <code>data/campaign.json</code>. Gałąź <code>main</code> aktualizuj dopiero po przejściu walidacji.</p>
+    <p>Potem w repozytorium zastąp plik wskazanej kampanii <code id="target"></code>. Gałąź <code>main</code> aktualizuj dopiero po przejściu walidacji.</p>
   </div>
-  <p><a href="index.html#players" style="color:#d7a84b">← Wróć do strony</a></p>
+  <p><a href="index.html#kampanie" style="color:#d7a84b">← Wróć do strony</a></p>
 </main>
-<script>
+<script src="biblioteka.js"></script><script>
 let prepared = '';
 const status = document.getElementById('status');
 const download = document.getElementById('download');
@@ -49,6 +49,9 @@ document.getElementById('file').addEventListener('change', async e => {
     if (!file) return;
     const data = JSON.parse(await file.text());
     validate(data);
+    const entry = KD_LIBRARY.find(item => item.id === String(data.campaign.id));
+    if (!entry) throw new Error('Ta kampania nie ma jeszcze wpisu w bibliotece.');
+    document.getElementById('target').textContent = entry.file;
     prepared = JSON.stringify(data, null, 2) + '\n';
     status.className = 'ok';
     status.textContent = `Gotowe: ${data.campaign.name || 'kampania'} — P1: ${data.players.P1.events.length}, P2: ${data.players.P2.events.length}.`;
