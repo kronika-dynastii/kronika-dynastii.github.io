@@ -1,3 +1,4 @@
+import { campaignInvitations } from './kampanie-p2.mjs';
 import { pairingCode, matchesProfile } from './profil-analyzera.mjs';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, setPersistence, browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -72,6 +73,9 @@ pairing.onclick = async () => {
     window.prompt('Skopiuj kod do Analyzera', code);
   }
 };
+const invitations = document.createElement('section');
+shelf.append(invitations);
+let invites;
 let unsubscribe;
 let timer;
 let registering = false;
@@ -85,6 +89,7 @@ function renderName(user) {
   shelf.querySelector('h2').textContent = user.displayName ? 'Kampanie gracza ' + user.displayName : 'Moje kampanie';
 }
 onAuthStateChanged(auth, user => {
+  invites?.stop();
   unsubscribe?.();
   clearTimeout(timer);
   pairing.textContent = 'Kopiuj kod do Analyzera';
@@ -106,13 +111,14 @@ onAuthStateChanged(auth, user => {
   if (destination === '#ustawienia') byId('settings-open').click();
   else if (destination === '#profil') showLibrary();
   books.textContent = 'Wczytywanie kampanii…';
+  let shared = new Set();
   let assigned = new Set(), reported = new Set();
   let dbFailed = false, reportFailed = false, dbReady = false, reportsReady = false;
   function render() {
     if (auth.currentUser?.uid !== user.uid) return;
     books.replaceChildren();
     for (const campaign of KD_LIBRARY) {
-      if (!assigned.has(campaign.slug) && !reported.has(campaign.slug)) continue;
+      if (!shared.has(campaign.slug) && !assigned.has(campaign.slug) && !reported.has(campaign.slug)) continue;
       const link = document.createElement('a');
       link.textContent = campaign.title;
       link.href = 'kronika.html?kampania=' + encodeURIComponent(campaign.slug);
@@ -121,6 +127,7 @@ onAuthStateChanged(auth, user => {
     if (dbFailed || reportFailed) books.append(' Nie udało się odczytać części biblioteki.');
     else if (!books.childElementCount) books.textContent = dbReady && reportsReady ? 'Nie masz jeszcze przypisanych kampanii.' : 'Wczytywanie kampanii…';
   }
+  invites = campaignInvitations(db,user,invitations,values => { shared = values; render(); });
   unsubscribe = onSnapshot(collection(db, 'players', user.uid, 'campaigns'), snapshot => {
     assigned = new Set(snapshot.docs.map(doc => doc.id));
     dbReady = true;
@@ -156,6 +163,7 @@ onAuthStateChanged(auth, user => {
         else reported.delete(slug);
       }
     });
+    invites.refresh();
     reportsReady = true;
     render();
     timer = setTimeout(refreshReports, 60000);

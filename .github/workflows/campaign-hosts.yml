@@ -1,0 +1,30 @@
+name: Potwierdzenie gospodarzy kampanii
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/kampanie/**/campaign.json', 'data/katalog.json', 'scripts/sync-campaign-hosts.mjs']
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: sync-campaign-hosts
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: google-github-actions/auth@v3
+        id: auth
+        with:
+          workload_identity_provider: ${{ vars.KD_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.KD_HOST_SYNC_SERVICE_ACCOUNT }}
+          token_format: access_token
+      - run: node scripts/sync-campaign-hosts.mjs
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}

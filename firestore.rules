@@ -39,6 +39,32 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state']);
       allow delete: if participant() && resource.data.state == 'pending' && resource.data.recipient == myCode();
     }
+    match /campaignHostProfiles/{uid} {
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['enabled']) && request.resource.data.enabled == true;
+    }
+    match /campaignHosts/{id} {
+      allow read: if signedIn() && resource.data.host == myCode();
+    }
+    match /campaignSeats/{id} {
+      function host() {
+        return get(/databases/$(database)/documents/campaignHosts/$(id)).data;
+      }
+      function areFriends(a,b) {
+        let pair = a < b ? a + '_' + b : b + '_' + a;
+        return get(/databases/$(database)/documents/friendships/$(pair)).data.state == 'accepted';
+      }
+      allow read: if signedIn() && resource.data.sender == myCode();
+      allow read: if signedIn() && resource.data.recipient == myCode();
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['sender','recipient','state'])
+        && request.resource.data.sender == myCode() && host().host == myCode() && host().available
+        && request.resource.data.recipient.matches('[0-9a-f]{24}') && request.resource.data.recipient != myCode()
+        && request.resource.data.state == 'pending' && areFriends(myCode(),request.resource.data.recipient);
+      allow update: if signedIn() && resource.data.recipient == myCode() && resource.data.state == 'pending'
+        && host().host == resource.data.sender && host().available && areFriends(resource.data.sender,myCode())
+        && request.resource.data.state == 'accepted' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state']);
+      allow delete: if signedIn() && resource.data.recipient == myCode() && resource.data.state == 'pending';
+    }
     match /players/{uid}/campaigns/{campaign} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
