@@ -21,11 +21,11 @@
 <div class="account-body"><div class="account-modes" role="group" aria-label="Wybór formularza">
 <button type="button" data-mode="login" aria-pressed="true">Logowanie</button><button type="button" data-mode="register" aria-pressed="false">Rejestracja</button></div>
 <form id="account-form" method="dialog">
-<label>Adres e-mail<input id="account-email" type="email" autocomplete="email" required></label>
+<label id="nick-label" hidden>Pseudonim<input id="nickname" maxlength="40" autocomplete="nickname" disabled></label><label>Adres e-mail<input id="account-email" type="email" autocomplete="email" required></label>
 <label>Hasło<input id="account-password" type="password" autocomplete="current-password" required></label>
 <label id="repeat-label" hidden>Powtórz hasło<input id="repeat-password" type="password" autocomplete="new-password" disabled></label>
 <button class="submit" id="account-submit">Zaloguj się</button>
-<small>Podgląd formularza. Użyj danych przykładowych.</small>
+
 <p role="status" id="account-status"></p></form></div></dialog>
 <script>
 const byId = id => document.getElementById(id);
@@ -36,6 +36,8 @@ function selectMode(next) {
   mode = next;
   const registering = next === 'register';
   for (const button of account.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  byId('nick-label').hidden = byId('nickname').disabled = !registering;
+  byId('nickname').required = registering;
   password.value = repeat.value = '';
   password.autocomplete = registering ? 'new-password' : 'current-password';
   byId('repeat-label').hidden = repeat.disabled = !registering;
@@ -63,7 +65,8 @@ form.onsubmit = event => {
   if (mode === 'register' && password.value !== repeat.value) {
     repeat.setCustomValidity('Wpisz jednakowe hasła w obu polach.'); repeat.reportValidity(); return;
   }
-  form.reset();
-  statusText.textContent = 'Formularz wypełniony poprawnie. Obsługa kont będzie dostępna po wdrożeniu.';
+  if (!window.kdAccountReady) { statusText.textContent = 'Usługa kont jest chwilowo niedostępna.'; return; }
+  statusText.textContent = 'Łączenie z usługą kont…';
+  window.dispatchEvent(new Event('kd-auth-submit'));
 };
-</script></body></html>
+</script><script src="biblioteka.js"></script><script type="module" src="konto.mjs"></script></body></html>
