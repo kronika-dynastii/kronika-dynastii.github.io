@@ -10,16 +10,14 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const shelf = byId('kampanie');
 const books = byId('books');
-const logout = document.createElement('button');
-logout.textContent = 'Wyloguj się';
-shelf.append(logout);
+const logout = byId('logout');
 logout.onclick = async () => {
   try { await signOut(auth); }
   catch { books.textContent = 'Wylogowanie nie powiodło się. Spróbuj ponownie.'; }
 };
 const pairing = document.createElement('button');
 pairing.textContent = 'Kopiuj kod do Analyzera';
-shelf.insertBefore(pairing, logout);
+shelf.append(pairing);
 pairing.onclick = async () => {
   const user = auth.currentUser;
   if (!user) return;
@@ -49,6 +47,7 @@ onAuthStateChanged(auth, user => {
   pairing.textContent = 'Kopiuj kod do Analyzera';
   books.replaceChildren();
   shelf.hidden = !user;
+  logout.hidden = !user;
   if (!user) {
     byId('account-open').textContent = 'Zaloguj / Zarejestruj';
     return;
