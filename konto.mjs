@@ -1,3 +1,4 @@
+import { pairingCode, matchesProfile } from './profil-analyzera.mjs';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
@@ -16,7 +17,23 @@ logout.onclick = async () => {
   try { await signOut(auth); }
   catch { books.textContent = 'Wylogowanie nie powiodło się. Spróbuj ponownie.'; }
 };
+const pairing = document.createElement('button');
+pairing.textContent = 'Kopiuj kod do Analyzera';
+shelf.insertBefore(pairing, logout);
+pairing.onclick = async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+  const code = await pairingCode(user.uid);
+  if (auth.currentUser?.uid !== user.uid) return;
+  try {
+    await navigator.clipboard.writeText(code);
+    pairing.textContent = 'Skopiowano kod do Analyzera';
+  } catch {
+    window.prompt('Skopiuj kod do Analyzera', code);
+  }
+};
 let unsubscribe;
+let timer;
 let registering = false;
 function showLibrary() {
   shelf.scrollIntoView();
@@ -28,6 +45,8 @@ function renderName(user) {
 }
 onAuthStateChanged(auth, user => {
   unsubscribe?.();
+  clearTimeout(timer);
+  pairing.textContent = 'Kopiuj kod do Analyzera';
   books.replaceChildren();
   shelf.hidden = !user;
   if (!user) {
@@ -37,21 +56,50 @@ onAuthStateChanged(auth, user => {
   renderName(user);
   if (!registering && account.open) account.close();
   books.textContent = 'Wczytywanie kampanii…';
-  unsubscribe = onSnapshot(collection(db, 'players', user.uid, 'campaigns'), snapshot => {
+  let assigned = new Set(), reported = new Set();
+  let dbFailed = false, reportFailed = false, dbReady = false, reportsReady = false;
+  function render() {
     if (auth.currentUser?.uid !== user.uid) return;
     books.replaceChildren();
-    for (const entry of snapshot.docs) {
-      const campaign = KD_LIBRARY.find(item => item.slug === entry.id);
-      if (!campaign) continue;
+    for (const campaign of KD_LIBRARY) {
+      if (!assigned.has(campaign.slug) && !reported.has(campaign.slug)) continue;
       const link = document.createElement('a');
       link.textContent = campaign.title;
       link.href = 'kronika.html?kampania=' + encodeURIComponent(campaign.slug);
       books.append(link);
     }
-    if (!books.childElementCount) books.textContent = 'Nie masz jeszcze przypisanych kampanii.';
-  }, () => {
-    if (auth.currentUser?.uid === user.uid) books.textContent = 'Nie udało się odczytać biblioteki.';
-  });
+    if (dbFailed || reportFailed) books.append(' Nie udało się odczytać części biblioteki.');
+    else if (!books.childElementCount) books.textContent = dbReady && reportsReady ? 'Nie masz jeszcze przypisanych kampanii.' : 'Wczytywanie kampanii…';
+  }
+  unsubscribe = onSnapshot(collection(db, 'players', user.uid, 'campaigns'), snapshot => {
+    assigned = new Set(snapshot.docs.map(doc => doc.id));
+    dbReady = true;
+    render();
+  }, () => { dbFailed = true; render(); });
+  async function refreshReports() {
+    if (auth.currentUser?.uid !== user.uid) return;
+    const code = await pairingCode(user.uid);
+    const results = await Promise.allSettled(KD_LIBRARY.map(async campaign => {
+      const response = await fetch(campaign.file, {cache:'no-cache'});
+      if (!response.ok) throw new Error('Błąd odczytu raportu');
+      const data = await response.json();
+      if (data.schema !== 2 || String(data.campaign?.id) !== String(campaign.id)) throw new Error('Inna kampania');
+      return matchesProfile(code, data.profile_participants);
+    }));
+    if (auth.currentUser?.uid !== user.uid) return;
+    reportFailed = results.some(result => result.status === 'rejected');
+    results.forEach((result, index) => {
+      if (result.status === 'fulfilled') {
+        const slug = KD_LIBRARY[index].slug;
+        if (result.value) reported.add(slug);
+        else reported.delete(slug);
+      }
+    });
+    reportsReady = true;
+    render();
+    timer = setTimeout(refreshReports, 60000);
+  }
+  refreshReports();
 });
 byId('choose').onclick = () => auth.currentUser ? showLibrary() : gate.showModal();
 byId('account-open').onclick = event => auth.currentUser ? showLibrary() : openAccount(event.currentTarget);
