@@ -2,7 +2,8 @@
 
 let campaignData = null;
 let analyzerData = null;
-const ANALYZER_STORAGE_KEY = 'kronikaDynastii.analyzerExport.v1';
+const selectedCampaign = KD_LIBRARY.find(entry => entry.slug === new URLSearchParams(location.search).get('kampania'));
+const ANALYZER_STORAGE_KEY = 'kronikaDynastii.analyzerExport.v2.' + (selectedCampaign?.slug || '');
 
 const formatNumber = new Intl.NumberFormat('pl-PL');
 const formatDecimal = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -239,30 +240,14 @@ function renderWars(d) {
 
 
 async function loadAnalyzerData() {
-  try {
-    const response = await fetch(`data/campaign.json?v=${Date.now()}`, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const published = validateAnalyzerExport(await response.json());
-    analyzerData = published;
-    analyzerData.__source = 'public';
-    return;
-  } catch (error) {
-    console.warn('Nie udało się pobrać data/campaign.json, używam pliku zapasowego:', error);
-  }
-
-  try {
-    if (window.KD_ANALYZER_DATA) {
-      analyzerData = validateAnalyzerExport(window.KD_ANALYZER_DATA);
-      analyzerData.__source = 'public';
-      return;
-    }
-    const raw = localStorage.getItem(ANALYZER_STORAGE_KEY);
-    analyzerData = raw ? validateAnalyzerExport(JSON.parse(raw)) : null;
-    if (analyzerData) analyzerData.__source = 'local';
-  } catch (error) {
-    console.warn('Nie udało się odczytać danych Analyzera:', error);
-    analyzerData = null;
-  }
+  if (!selectedCampaign) throw new Error('Nieznana kampania. Wybierz księgę w bibliotece.');
+  const response = await fetch(selectedCampaign.file, { cache: 'no-store' });
+  if (!response.ok) throw new Error('Nie udało się pobrać kroniki (' + response.status + ').');
+  const published = validateAnalyzerExport(await response.json());
+  if (String(published.campaign.id) !== selectedCampaign.id) throw new Error('Eksport należy do innej kampanii.');
+  analyzerData = published;
+  analyzerData.__source = 'public';
+  document.title = selectedCampaign.title + ' · Kronika Dynastii';
 }
 
 function validateAnalyzerExport(data) {
@@ -332,7 +317,7 @@ function renderPlayersData() {
   const total = p1.length + p2.length;
   const isPublic = analyzerData.__source === 'public';
   return pageHeader('Dane P1/P2', isPublic ? 'Wspólne dane kampanii opublikowane na stronie.' : 'Lokalny podgląd eksportu z Kronika Analyzer.') + `
-    <aside class="security-note"><strong>${isPublic ? 'Dane publiczne' : 'Podgląd lokalny'}</strong><p>${isPublic ? 'Te same wydarzenia widzą P1 i P2. Aktualizacja następuje automatycznie po opublikowaniu pliku data/campaign.json przez Kronika Analyzer.' : 'Ten import jest widoczny tylko w tej przeglądarce i nie zmienia publicznej strony.'}</p></aside>
+    <aside class="security-note"><strong>${isPublic ? 'Dane publiczne' : 'Podgląd lokalny'}</strong><p>${isPublic ? 'Te same wydarzenia widzą P1 i P2. Aktualizacja następuje automatycznie po opublikowaniu raportu tej kampanii przez Kronika Analyzer.' : 'Ten import jest widoczny tylko w tej przeglądarce i nie zmienia publicznej strony.'}</p></aside>
     <section class="player-summary-grid">
       <article class="stat-card campaign"><span class="eyebrow">Kampania</span><strong>${escapeHtml(campaign.name || 'Bez nazwy')}</strong><small>ID: ${escapeHtml(campaign.id ?? '—')}</small></article>
       <article class="stat-card"><span class="eyebrow">Gracz P1</span><strong>${p1.length}</strong><small>wydarzeń</small></article>
@@ -357,6 +342,7 @@ async function importAnalyzerFile(file) {
     if (!file) return;
     const text = await file.text();
     const parsed = validateAnalyzerExport(JSON.parse(text));
+    if (String(parsed.campaign.id) !== selectedCampaign.id) throw new Error('Wybierz eksport tej kampanii.');
     localStorage.setItem(ANALYZER_STORAGE_KEY, JSON.stringify(parsed));
     analyzerData = parsed;
     analyzerData.__source = 'local';
@@ -464,8 +450,7 @@ function bindDynamicActions() {
   const clearButton = document.getElementById('clear-analyzer-data');
   if (clearButton) clearButton.addEventListener('click', () => {
     localStorage.removeItem(ANALYZER_STORAGE_KEY);
-    analyzerData = null;
-    renderAll();
+    location.reload();
   });
 }
 
@@ -473,4 +458,9 @@ document.querySelectorAll('.nav-tabs [data-view]').forEach(button => button.addE
 document.querySelector('.mobile-menu').addEventListener('click', () => document.querySelector('.nav-tabs').classList.toggle('open'));
 window.addEventListener('hashchange', () => showView(location.hash.slice(1) || 'home'));
 
-loadAnalyzerData().finally(() => loadCampaign().then(() => showView(location.hash.slice(1) || 'home')));
+loadAnalyzerData().then(loadCampaign).then(() => showView(location.hash.slice(1) || 'home')).catch(error => {
+  document.getElementById('loading').hidden = true;
+  const box = document.getElementById('error');
+  box.hidden = false;
+  box.textContent = error.message;
+});
