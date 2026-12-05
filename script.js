@@ -360,25 +360,26 @@ async function importAnalyzerFile(file) {
 }
 
 function renderDownloads() {
-  const analyzerHash = '8d67c003f2c34b4e5cb2f0688d2159c2743d13a23856c35a315709fece8baa82';
+  const analyzerHash = 'ec96872a458103eedc97a553a6450280263156198ca9939f2321c417a1ffcc35';
   const modHash = '619bfc3ced7290a61f6e42605a30ec4012f90977d39aa8dfde918e7da4fbde4e';
   return pageHeader('Pobierz', 'Oficjalne pliki projektu Kronika Dynastii.') + `
     <section class="download-grid">
       <article class="download-card featured">
         <div class="download-icon">KA</div>
         <div class="download-content">
-          <span class="release-badge stable">Wersja stabilna</span>
+          <span class="release-badge beta">Wersja beta</span>
           <h2>Kronika Analyzer</h2>
-          <p class="version-line">Wersja 1.0.1 · Windows 10/11</p>
+          <p class="version-line">Wersja 0.1-beta · Windows x64</p>
           <p>Program automatycznie odczytuje raporty i wydarzenia z moda, zarządza kampaniami oraz eksportuje dane do JSON.</p>
           <ul>
             <li>Instalator Windows</li>
-            <li>Wybór katalogu instalacji</li>
+            <li>Instalacja dla bieżącego użytkownika</li>
             <li>Opcjonalny skrót na pulpicie</li>
             <li>Nie wymaga Pythona ani Inno Setup</li>
           </ul>
-          <a class="download-button" href="downloads/KronikaAnalyzer_Setup_1.0.1.exe" download>Pobierz Analyzer</a>
+          <a class="download-button" href="downloads/KronikaAnalyzer_Setup_0.1-beta.exe" download>Pobierz Analyzer 0.1 beta</a>
           <details class="checksum"><summary>SHA-256</summary><code>${analyzerHash}</code></details>
+          <a class="download-button secondary" href="downloads/KronikaAnalyzer_Setup_1.0.1.exe" download>Pobierz Analyzer 1.0.1 (wersja stabilna)</a>
           <a class="download-button secondary" href="downloads/KronikaAnalyzer_Setup_1.3.0-test14.exe" download>Pobierz Analyzer 1.3.0-test14 (wersja testowa)</a>
         </div>
       </article>
