@@ -11,6 +11,48 @@ const db = getFirestore(app);
 const shelf = byId('kampanie');
 const books = byId('books');
 const logout = byId('logout');
+const menu = byId('profile-menu');
+const settings = byId('profile-settings');
+const nicknameInput = byId('settings-name');
+const settingsStatus = byId('settings-status');
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) menu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
+byId('settings-open').onclick = () => {
+  if (!auth.currentUser) return;
+  menu.open = false;
+  nicknameInput.value = auth.currentUser.displayName || '';
+  settingsStatus.textContent = '';
+  settings.showModal();
+  nicknameInput.focus();
+};
+byId('settings-close').onclick = () => settings.close();
+settings.addEventListener('close', () => {
+  nicknameInput.value = '';
+  if (!menu.hidden) menu.querySelector('summary').focus();
+});
+byId('settings-form').onsubmit = async event => {
+  event.preventDefault();
+  const user = auth.currentUser;
+  const name = nicknameInput.value.trim();
+  if (!user || !name) { settingsStatus.textContent = 'Wpisz pseudonim.'; return; }
+  const save = event.currentTarget.querySelector('[type=submit]');
+  save.disabled = true;
+  try {
+    await updateProfile(user, {displayName: name});
+    if (auth.currentUser?.uid === user.uid) {
+      renderName(user);
+      settingsStatus.textContent = 'Zapisano pseudonim.';
+    }
+  } catch { settingsStatus.textContent = 'Nie udało się zapisać pseudonimu.'; }
+  finally { save.disabled = false; }
+};
 logout.onclick = async () => {
   try { await signOut(auth); }
   catch { books.textContent = 'Wylogowanie nie powiodło się. Spróbuj ponownie.'; }
@@ -47,7 +89,9 @@ onAuthStateChanged(auth, user => {
   pairing.textContent = 'Kopiuj kod do Analyzera';
   books.replaceChildren();
   shelf.hidden = !user;
-  logout.hidden = !user;
+  menu.open = false;
+  menu.hidden = !user;
+  if (settings.open) settings.close();
   if (!user) {
     byId('account-open').textContent = 'Zaloguj / Zarejestruj';
     return;
