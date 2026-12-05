@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function myCode() {
+      return hashing.sha256(('kronika:friend:v1:' + request.auth.uid).toUtf8())
+                    .toHexString().lower()[0:24];
+    }
+    function directory(code) {
+      return get(/databases/$(database)/documents/friendDirectory/$(code)).data;
+    }
+    match /friendDirectory/{code} {
+      allow get: if signedIn();
+      allow create, update: if signedIn() && code == myCode()
+        && request.resource.data.keys().hasOnly(['name'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40;
+      allow delete: if signedIn() && code == myCode();
+    }
+    match /friendships/{pair} {
+      function participant() {
+        return signedIn() && (resource.data.sender == myCode() || resource.data.recipient == myCode());
+      }
+      allow read: if signedIn() && resource.data.sender == myCode();
+      allow read: if signedIn() && resource.data.recipient == myCode();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['sender', 'recipient', 'senderName', 'recipientName', 'state'])
+        && request.resource.data.sender == myCode()
+        && request.resource.data.recipient.matches('[0-9a-f]{24}')
+        && request.resource.data.recipient != myCode()
+        && pair == (request.resource.data.sender < request.resource.data.recipient
+          ? request.resource.data.sender + '_' + request.resource.data.recipient
+          : request.resource.data.recipient + '_' + request.resource.data.sender)
+        && request.resource.data.senderName == directory(myCode()).name
+        && request.resource.data.recipientName == directory(request.resource.data.recipient).name
+        && request.resource.data.state == 'pending';
+      allow update: if participant() && resource.data.recipient == myCode()
+        && resource.data.state == 'pending' && request.resource.data.state == 'accepted'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state']);
+      allow delete: if participant() && resource.data.state == 'pending' && resource.data.recipient == myCode();
+    }
+    match /players/{uid}/campaigns/{campaign} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
+

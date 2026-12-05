@@ -41,3 +41,9 @@
 #portrait{object-fit:cover;border:2px solid var(--gold);border-radius:50%}
 #friend-code{display:block;color:var(--gold);margin-block:18px;font:1rem monospace;overflow-wrap:anywhere}
 .player-profile button{cursor:pointer}
+#friend-invite{display:grid;gap:8px;margin-block:22px}
+#friend-invite label{display:grid;gap:4px}
+#friend-invite input{width:100%;padding:8px;font:inherit}
+#friend-invite button{justify-self:start}
+#profile-content section h3{margin-top:16px}
+#profile-content section ul{padding-left:20px;overflow-wrap:anywhere}
