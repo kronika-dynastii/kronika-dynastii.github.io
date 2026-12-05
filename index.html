@@ -38,6 +38,7 @@ nav .profile-actions{display:inline-flex;align-items:center;gap:4px;position:rel
 </dialog>
 <dialog id="profile-settings" aria-labelledby="settings-title">
 <h2 id="settings-title">Ustawienia profilu</h2>
+<p><a href="profil.html">Profil</a></p>
 <form id="settings-form">
 <label>Pseudonim gracza<input id="settings-name" maxlength="40" required autocomplete="nickname"></label>
 <button type="submit">Zapisz</button> <button type="button" id="settings-close">Zamknij</button>
@@ -47,10 +48,11 @@ nav .profile-actions{display:inline-flex;align-items:center;gap:4px;position:rel
 <div class="account-heading"><img src="logo-kronika-dynastii.png" alt=""><h2 id="account-title">Konto gracza</h2><button type="button" aria-label="Zamknij okno konta" id="account-close">×</button></div>
 <div class="account-body"><div class="account-modes" role="group" aria-label="Wybór formularza">
 <button type="button" data-mode="login" aria-pressed="true">Logowanie</button><button type="button" data-mode="register" aria-pressed="false">Rejestracja</button></div>
-<form id="account-form" method="dialog">
-<label id="nick-label" hidden>Pseudonim<input id="nickname" maxlength="40" autocomplete="nickname" disabled></label><label>Adres e-mail<input id="account-email" type="email" autocomplete="email" required></label>
-<label>Hasło<input id="account-password" type="password" autocomplete="current-password" required></label>
+<form id="account-form" method="dialog" autocomplete="on">
+<label id="nick-label" hidden>Pseudonim<input id="nickname" maxlength="40" autocomplete="nickname" disabled></label><label>Adres e-mail<input id="account-email" name="username" type="email" autocomplete="username" required></label>
+<label>Hasło<input id="account-password" name="password" type="password" autocomplete="current-password" required></label>
 <label id="repeat-label" hidden>Powtórz hasło<input id="repeat-password" type="password" autocomplete="new-password" disabled></label>
+<label style="display:flex;align-items:center;gap:8px"><input style="width:auto" id="remember-session" type="checkbox">Zapamiętaj logowanie na tym urządzeniu</label>
 <button class="submit" id="account-submit">Zaloguj się</button>
 
 <p role="status" id="account-status"></p></form></div></dialog>
@@ -96,4 +98,4 @@ form.onsubmit = event => {
   statusText.textContent = 'Łączenie z usługą kont…';
   window.dispatchEvent(new Event('kd-auth-submit'));
 };
-</script><script src="biblioteka.js"></script><script type="module" src="konto.mjs?v=profile-routes"></script></body></html>
+</script><script src="biblioteka.js"></script><script type="module" src="konto.mjs?v=profil-1"></script></body></html>

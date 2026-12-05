@@ -1,6 +1,6 @@
 import { pairingCode, matchesProfile } from './profil-analyzera.mjs';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getAuth, setPersistence, browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const response = await fetch('./firebase-config.json', {cache: 'no-store'});
@@ -170,6 +170,7 @@ window.addEventListener('kd-auth-submit', async () => {
   const email = byId('account-email').value.trim();
   const nickname = byId('nickname').value.trim();
   const secret = password.value;
+  const remember = byId('remember-session').checked;
   registering = mode === 'register';
   if (registering && !nickname) {
     statusText.textContent = 'Wpisz pseudonim.';
@@ -178,6 +179,7 @@ window.addEventListener('kd-auth-submit', async () => {
   }
   button.disabled = true;
   try {
+    await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
     if (registering) {
       const {user} = await createUserWithEmailAndPassword(auth, email, secret);
       try { await updateProfile(user, {displayName: nickname}); }
@@ -188,6 +190,10 @@ window.addEventListener('kd-auth-submit', async () => {
     }
     if (account.open) account.close();
     showLibrary();
+    if (remember && window.PasswordCredential && navigator.credentials?.store) {
+      const credential = new PasswordCredential({id: email, password: secret});
+      navigator.credentials.store(credential).catch(() => {});
+    }
   } catch (error) {
     statusText.textContent = error.code === 'auth/weak-password' ? 'Wybierz silniejsze hasło.' : 'Operacja nie powiodła się. Sprawdź dane i spróbuj ponownie.';
   } finally {
