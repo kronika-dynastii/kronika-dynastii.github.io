@@ -18,3 +18,18 @@
 .files .notes article{padding:clamp(16px,3vw,32px);border:1px solid var(--line);border-top:4px solid #b19359;background:linear-gradient(135deg,#362629,#201e1c)}
 .files .notes article+article{background:linear-gradient(135deg,#25382f,#1d211e);border-top-color:#70947c}
 .files li+li{margin-top:8px}
+.folio-art{display:block;width:100%;height:auto;object-fit:cover;border:1px solid #8e7448}
+.project-story:has(.folio-art){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px)}
+.project-story .folio-art{grid-column:2;grid-row:1;box-shadow:0 12px 36px #0006}
+.project-story .folio-art+article{grid-column:1;grid-row:1}
+.files .folio-art{aspect-ratio:2.7;height:auto;margin-bottom:20px}
+.landing+.section-nav,.landing+main>.section-nav{background:linear-gradient(90deg,#211a17,#352923 50%,#211a17);border-block:1px solid #806c48}
+.landing+main>.section-nav a{display:inline-flex;align-items:center;gap:.55em}
+.landing+main>.section-nav a::before{content:"";width:1.75em;height:1.75em;background-size:cover;border:1px solid #a68b58;border-radius:50%}
+.landing+main>.section-nav a[href="o-projekcie.html"]::before{background-image:url("ilustracje/rodowod.jpg")}
+.landing+main>.section-nav a[href="aktualnosci.html"]::before{background-image:url("ilustracje/kroniki.jpg")}
+.landing+main>.section-nav a[href="pobierz.html"]::before{background-image:url("ilustracje/herby.jpg")}
+@media(max-width:740px){
+  .project-story:has(.folio-art){display:flex;flex-direction:column;align-items:stretch}
+  .project-story .folio-art{aspect-ratio:2.3;max-height:230px}
+}
