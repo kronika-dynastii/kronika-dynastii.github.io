@@ -49,7 +49,8 @@ document.getElementById('file').addEventListener('change', async e => {
     if (!file) return;
     const data = JSON.parse(await file.text());
     validate(data);
-    const entry = KD_LIBRARY.find(item => item.id === String(data.campaign.id));
+    const catalog = await loadCampaignCatalog();
+    const entry = catalog.find(item => item.id === campaignKey(data));
     if (!entry) throw new Error('Ta kampania nie ma jeszcze wpisu w bibliotece.');
     document.getElementById('target').textContent = entry.file;
     prepared = JSON.stringify(data, null, 2) + '\n';

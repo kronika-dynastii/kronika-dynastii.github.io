@@ -2,8 +2,9 @@
 
 let campaignData = null;
 let analyzerData = null;
-const selectedCampaign = KD_LIBRARY.find(entry => entry.slug === new URLSearchParams(location.search).get('kampania'));
-const ANALYZER_STORAGE_KEY = 'kronikaDynastii.analyzerExport.v2.' + (selectedCampaign?.slug || '');
+const requestedSlug = new URLSearchParams(location.search).get('kampania');
+let selectedCampaign;
+const ANALYZER_STORAGE_KEY = 'kronikaDynastii.analyzerExport.v2.' + (requestedSlug || '');
 
 const formatNumber = new Intl.NumberFormat('pl-PL');
 const formatDecimal = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -240,11 +241,13 @@ function renderWars(d) {
 
 
 async function loadAnalyzerData() {
+  const catalog = await loadCampaignCatalog();
+  selectedCampaign = catalog.find(entry => entry.slug === requestedSlug);
   if (!selectedCampaign) throw new Error('Nieznana kampania. Wybierz księgę w bibliotece.');
   const response = await fetch(selectedCampaign.file, { cache: 'no-store' });
   if (!response.ok) throw new Error('Nie udało się pobrać kroniki (' + response.status + ').');
   const published = validateAnalyzerExport(await response.json());
-  if (String(published.campaign.id) !== selectedCampaign.id) throw new Error('Eksport należy do innej kampanii.');
+  if (campaignKey(published) !== selectedCampaign.id) throw new Error('Eksport należy do innej kampanii.');
   analyzerData = published;
   analyzerData.__source = 'public';
   document.title = selectedCampaign.title + ' · Kronika Dynastii';
@@ -342,7 +345,7 @@ async function importAnalyzerFile(file) {
     if (!file) return;
     const text = await file.text();
     const parsed = validateAnalyzerExport(JSON.parse(text));
-    if (String(parsed.campaign.id) !== selectedCampaign.id) throw new Error('Wybierz eksport tej kampanii.');
+    if (campaignKey(parsed) !== selectedCampaign.id) throw new Error('Wybierz eksport tej kampanii.');
     localStorage.setItem(ANALYZER_STORAGE_KEY, JSON.stringify(parsed));
     analyzerData = parsed;
     analyzerData.__source = 'local';

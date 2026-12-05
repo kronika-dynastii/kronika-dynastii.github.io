@@ -78,19 +78,30 @@ onAuthStateChanged(auth, user => {
   }, () => { dbFailed = true; render(); });
   async function refreshReports() {
     if (auth.currentUser?.uid !== user.uid) return;
+    let catalog;
+    try {
+      catalog = await loadCampaignCatalog();
+    } catch {
+      if (auth.currentUser?.uid === user.uid) {
+        reportFailed = true;
+        render();
+        timer = setTimeout(refreshReports, 60000);
+      }
+      return;
+    }
     const code = await pairingCode(user.uid);
-    const results = await Promise.allSettled(KD_LIBRARY.map(async campaign => {
+    const results = await Promise.allSettled(catalog.map(async campaign => {
       const response = await fetch(campaign.file, {cache:'no-cache'});
       if (!response.ok) throw new Error('Błąd odczytu raportu');
       const data = await response.json();
-      if (data.schema !== 2 || String(data.campaign?.id) !== String(campaign.id)) throw new Error('Inna kampania');
+      if (data.schema !== 2 || campaignKey(data) !== String(campaign.id)) throw new Error('Inna kampania');
       return matchesProfile(code, data.profile_participants);
     }));
     if (auth.currentUser?.uid !== user.uid) return;
     reportFailed = results.some(result => result.status === 'rejected');
     results.forEach((result, index) => {
       if (result.status === 'fulfilled') {
-        const slug = KD_LIBRARY[index].slug;
+        const slug = catalog[index].slug;
         if (result.value) reported.add(slug);
         else reported.delete(slug);
       }

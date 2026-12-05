@@ -68,13 +68,12 @@ function validateCampaign(text) {
 }
 
 validateCampaign(campaignText);
-const vm = await import('node:vm');
-const catalog = vm.runInNewContext(await readFile(resolve(root, 'biblioteka.js'), 'utf8') + ';KD_LIBRARY');
+const catalog = JSON.parse(await readFile(resolve(root, 'data/katalog.json'), 'utf8'));
 assert(new Set(catalog.map(x => x.slug)).size === catalog.length, 'Powtórzony adres kroniki.');
 assert(new Set(catalog.map(x => x.file)).size === catalog.length, 'Kroniki współdzielą plik danych.');
 for (const entry of catalog) {
   const snapshot = validateCampaign(await readFile(resolve(root, entry.file), 'utf8'));
-  assert(String(snapshot.campaign.id) === entry.id, 'Eksport innej kampanii: ' + entry.slug);
+  assert(String(snapshot.campaign.public_id ?? snapshot.campaign.id) === entry.id, 'Eksport innej kampanii: ' + entry.slug);
 }
 assert(scriptJs.includes('fetch(selectedCampaign.file'), 'Kronika musi pobrać własny eksport.');
 assert(/validateAnalyzerExport/.test(scriptJs), 'script.js nie waliduje danych Analyzera.');
