@@ -1,3 +1,5 @@
+import {getFirestore} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {normalizeCode, startFriends} from './znajomi.mjs';
 import { getApps, initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, updateProfile } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { friendCode, thumbnail } from './profil-gracza.mjs';
@@ -9,9 +11,11 @@ const portrait = el('portrait');
 const picker = el('avatar-file');
 let currentPhoto = '';
 let revision = 0;
+let stopFriends;
 const fallback = 'logo-kronika-dynastii.png';
 
 onAuthStateChanged(auth, async user => {
+  stopFriends?.();
   revision++;
   form.reset();
   form.querySelector('button').disabled = picker.disabled = false;
@@ -26,7 +30,9 @@ onAuthStateChanged(auth, async user => {
   currentPhoto = user.photoURL || '';
   portrait.src = currentPhoto || fallback;
   const code = await friendCode(user.uid);
-  if (auth.currentUser?.uid === user.uid) el('friend-code').textContent = code;
+  if (auth.currentUser?.uid !== user.uid) return;
+  el('friend-code').textContent = code;
+  stopFriends = startFriends(getFirestore(auth.app), normalizeCode(code), () => user.displayName);
 });
 picker.onchange = async () => {
   const token = ++revision;
