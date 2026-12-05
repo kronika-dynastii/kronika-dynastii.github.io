@@ -1,0 +1,29 @@
+{
+  "schema": 2,
+  "campaign": {
+    "id": "6fcd41ac0a9143dea5e7c3e68094fa7b",
+    "name": "QA bibliotek 6fcd41ac"
+  },
+  "players": {
+    "P1": {
+      "profile": {},
+      "statistics": {},
+      "events": [],
+      "report_date": ""
+    },
+    "P2": {
+      "profile": {},
+      "statistics": {},
+      "events": [],
+      "report_date": ""
+    }
+  },
+  "events": [],
+  "profile_participants": [
+    {
+      "slot": "P1",
+      "nonce": "7bde034d05b816cda93f7eb3f66d79a1",
+      "proof": "f9e19ce500d291c28cbfd83e02f63d92932f21eccfc3ae59c0ea67f847555523"
+    }
+  ]
+}
