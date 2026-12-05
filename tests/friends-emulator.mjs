@@ -38,3 +38,23 @@ for(const [user,field,other] of [[a,'sender',b],[b,'recipient',a]]) {
 }
 console.log('PASS: odrzucenie, ponowne zaproszenie, akceptacja i dwie listy znajomych. Nadawca nie może sam zaakceptować; osoba trzecia nie ma dostępu.');
 
+const campaign = randomUUID();
+const hosts = '/campaignHosts/'+campaign, seat = '/campaignSeats/'+campaign;
+const grant = {fields:{host:{stringValue:a.code},available:{booleanValue:true}}};
+await request(a,hosts,'PATCH',grant,403);
+await request({token:'owner'},hosts,'PATCH',grant);
+const pending={sender:a.code,recipient:b.code,state:'pending'};
+await request(b,seat,'PATCH',fields({...pending,sender:b.code,recipient:a.code}),403);
+await request(a,seat,'PATCH',fields({...pending,recipient:outsider.code}),403);
+await request(a,seat,'PATCH',fields(pending));
+await request(a,seat,'PATCH',fields({...pending,state:'accepted'}),403);
+await request(b,seat,'DELETE');
+await request(a,seat,'PATCH',fields(pending));
+await request(b,seat,'PATCH',fields({...pending,state:'accepted'}));
+await request(outsider,seat,'GET',undefined,403);
+for(const [player,group,field] of [[a,'campaignHosts','host'],[b,'campaignSeats','recipient']]) {
+  const rows=await request(player,':runQuery','POST',{structuredQuery:{from:[{collectionId:group}],where:{fieldFilter:{field:{fieldPath:field},op:'EQUAL',value:{stringValue:player.code}}}}});
+  const entries=rows.filter(row=>row.document && (field==='host' || row.document.fields.state.stringValue==='accepted'));
+  assert.deepEqual(entries.map(row=>row.document.name.split('/').pop()),[campaign]);
+}
+console.log('PASS: P1 i P2 widzą ten sam identyfikator kampanii; sprawdzono odrzucenie i ochronę miejsca P2.');
