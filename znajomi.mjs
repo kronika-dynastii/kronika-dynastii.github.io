@@ -16,17 +16,22 @@ export function startFriends(db, me, name) {
   const displayName = () => name() || 'Gracz';
   const register = () => setDoc(doc(db, 'friendDirectory', me), {name:displayName()});
   const clear = () => ['incoming','outgoing','friends'].forEach(id => el(id).replaceChildren());
+  const loaded = new Set();
+  let readFailed = false;
+  const listState = el('friends-state');
+  listState.textContent = 'Wczytywanie listy…';
   clear();
   form.reset();
   submit.disabled = true;
   status('Wczytywanie znajomych…');
   function render() {
     clear();
+    const accepted = [];
     for (const [id, row] of records) {
       const received = row.recipient === me;
       const item = document.createElement('li');
       item.textContent = received ? row.senderName : row.recipientName;
-      if (row.state === 'accepted') { el('friends').append(item); continue; }
+      if (row.state === 'accepted') { accepted.push(item); continue; }
       el(received ? 'incoming' : 'outgoing').append(item);
       if (!received) continue;
       for (const [text, accept] of [['Przyjmij',true],['Odrzuć',false]]) {
@@ -44,6 +49,11 @@ export function startFriends(db, me, name) {
         item.append(' ',button);
       }
     }
+    accepted.sort((a,b) => a.textContent.localeCompare(b.textContent,'pl'));
+    el('friends').append(...accepted);
+    listState.textContent = readFailed ? 'Nie udało się odczytać całej listy znajomych.'
+      : loaded.size < 2 ? 'Wczytywanie listy…'
+      : accepted.length ? '' : 'Nie masz jeszcze znajomych.';
   }
   async function connect() {
     try {
@@ -51,18 +61,7 @@ export function startFriends(db, me, name) {
       if (!active) return;
       submit.disabled = false;
       status('');
-      for (const field of ['sender','recipient']) {
-        const requests = query(collection(db,'friendships'),where(field,'==',me));
-        subscriptions.push(onSnapshot(requests, snapshot => {
-          if (!active) return;
-          for (const change of snapshot.docChanges()) {
-            if (change.type === 'removed') records.delete(change.doc.id);
-            else records.set(change.doc.id, change.doc.data());
-          }
-          render();
-        }, () => status('Nie udało się odczytać listy znajomych.')));
-      }
-    } catch { status('Lista znajomych jest chwilowo niedostępna. Odśwież profil, aby spróbować ponownie.'); }
+    } catch { status('Nie udało się przygotować wysyłania zaproszeń. Odśwież profil, aby spróbować ponownie.'); }
   }
   form.onsubmit = async event => {
     event.preventDefault();
@@ -82,6 +81,18 @@ export function startFriends(db, me, name) {
     } catch { status('Nie udało się wysłać zaproszenia. Sprawdź listę i spróbuj ponownie.'); }
     finally { if (active) submit.disabled = false; }
   };
+  for (const field of ['sender','recipient']) {
+    const requests = query(collection(db,'friendships'),where(field,'==',me));
+    subscriptions.push(onSnapshot(requests, snapshot => {
+      if (!active) return;
+      for (const change of snapshot.docChanges()) {
+        if (change.type === 'removed') records.delete(change.doc.id);
+        else records.set(change.doc.id, change.doc.data());
+      }
+      loaded.add(field);
+      render();
+    }, () => { if (active) { readFailed = true; render(); } }));
+  }
   connect();
   return () => { active = false; subscriptions.forEach(stop => stop()); clear(); form.onsubmit = null; submit.disabled = true; };
 }
