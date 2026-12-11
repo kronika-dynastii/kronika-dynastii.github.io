@@ -1,5 +1,5 @@
 import {getFirestore} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-import {normalizeCode, startFriends} from './znajomi.mjs?v=2';
+import {normalizeCode, startFriends} from './znajomi.mjs?v=3';
 import { getApps, initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, updateProfile } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { friendCode, thumbnail } from './profil-gracza.mjs';

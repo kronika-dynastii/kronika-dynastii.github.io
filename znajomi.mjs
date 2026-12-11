@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, onSnapshot, query, setDoc, updateDoc, deleteDoc, where } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { collection, doc, getDoc, getDocs, onSnapshot, query, setDoc, updateDoc, deleteDoc, where } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 export function normalizeCode(value) {
   const match = /^KD-([A-F0-9]{6})-([A-F0-9]{6})-([A-F0-9]{6})-([A-F0-9]{6})$/i.exec(value.trim());
@@ -20,6 +20,52 @@ export function startFriends(db, me, name) {
   let readFailed = false;
   const listState = el('friends-state');
   listState.textContent = 'Wczytywanie listy…';
+  const dialog = el('campaign-picker');
+  const choice = el('campaign-choice');
+  const inviteForm = el('campaign-invite-form');
+  const send = inviteForm.querySelector('[type=submit]');
+  const feedback = el('campaign-invite-status');
+  let generation = 0;
+  let recipient = '';
+  async function pickCampaign(code, friendName) {
+    const current = ++generation;
+    recipient = code;
+    choice.replaceChildren();
+    send.disabled = true;
+    el('campaign-recipient').textContent = 'Gracz P2: ' + friendName;
+    feedback.textContent = 'Wczytywanie kampanii…';
+    dialog.showModal();
+    try {
+      const [catalog, hosts, seats] = await Promise.all([
+        loadCampaignCatalog(),
+        getDocs(query(collection(db,'campaignHosts'),where('host','==',me))),
+        getDocs(query(collection(db,'campaignSeats'),where('sender','==',me)))
+      ]);
+      if (!active || current !== generation || !dialog.open) return;
+      const available = new Set(hosts.docs.filter(d => d.data().available).map(d => d.id));
+      for (const seat of seats.docs) available.delete(seat.id);
+      for (const campaign of catalog) {
+        if (available.has(String(campaign.id))) choice.add(new Option(campaign.title,campaign.id));
+      }
+      send.disabled = choice.length === 0;
+      feedback.textContent = send.disabled ? 'Nie masz kampanii z wolnym miejscem P2.' : '';
+    } catch {
+      if (active && current === generation) feedback.textContent = 'Nie udało się wczytać kampanii.';
+    }
+  }
+  el('close-campaign-picker').onclick = () => dialog.close();
+  inviteForm.onsubmit = async event => {
+    event.preventDefault();
+    if (send.disabled || !choice.value) return;
+    const current = generation;
+    send.disabled = true;
+    try {
+      await setDoc(doc(db,'campaignSeats',choice.value),{sender:me,recipient,state:'pending'});
+      if (active && current === generation) feedback.textContent = 'Wysłano zaproszenie do kampanii.';
+    } catch {
+      if (active && current === generation) feedback.textContent = 'Nie udało się wysłać zaproszenia. Otwórz ponownie wybór kampanii, aby odświeżyć dostępne miejsca.';
+    }
+  };
   clear();
   form.reset();
   submit.disabled = true;
@@ -31,7 +77,16 @@ export function startFriends(db, me, name) {
       const received = row.recipient === me;
       const item = document.createElement('li');
       item.textContent = received ? row.senderName : row.recipientName;
-      if (row.state === 'accepted') { accepted.push(item); continue; }
+      if (row.state === 'accepted') {
+        const name = item.textContent;
+        const invite = document.createElement('button');
+        invite.type = 'button';
+        invite.textContent = 'Zaproś do kampanii';
+        invite.onclick = () => pickCampaign(received ? row.sender : row.recipient,name);
+        item.append(' ',invite);
+        accepted.push(item);
+        continue;
+      }
       el(received ? 'incoming' : 'outgoing').append(item);
       if (!received) continue;
       for (const [text, accept] of [['Przyjmij',true],['Odrzuć',false]]) {
@@ -94,5 +149,5 @@ export function startFriends(db, me, name) {
     }, () => { if (active) { readFailed = true; render(); } }));
   }
   connect();
-  return () => { active = false; subscriptions.forEach(stop => stop()); clear(); form.onsubmit = null; submit.disabled = true; };
+  return () => { active = false; if (dialog.open) dialog.close(); inviteForm.onsubmit = null; subscriptions.forEach(stop => stop()); clear(); form.onsubmit = null; submit.disabled = true; };
 }
