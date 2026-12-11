@@ -4,7 +4,7 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 23:32:31",
+    "last_import_at": "2026-12-11 23:32:36",
     "active_wars": []
   },
   "players": {
@@ -374,17 +374,12 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "31 sierpnia 889",
-      "report_number": "24",
+      "report_date": "31 sierpnia 890",
+      "report_number": "25",
       "house_crest": null,
-      "previous_report_date": "31 sierpnia 888",
-      "previous_report_number": "23",
-      "changes": {
-        "children_born": [
-          "2",
-          "3"
-        ]
-      },
+      "previous_report_date": "31 sierpnia 889",
+      "previous_report_number": "24",
+      "changes": {},
       "events": [
         {
           "event_id": "P2_birth_16800591",
