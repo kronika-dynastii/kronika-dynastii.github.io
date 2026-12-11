@@ -4,7 +4,7 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 21:32:40",
+    "last_import_at": "2026-12-11 21:36:27",
     "active_wars": [
       {
         "name": "roszczenie wobec miejsca znanego jako Opolszczyzna (strona atakująca: Najwyższe wodzostwo Śląsk)",
@@ -48,6 +48,56 @@
       "previous_report_number": "11",
       "changes": {},
       "events": [
+        {
+          "event_id": "P1_war_won_1",
+          "player": "P1",
+          "player_slot": "P1",
+          "type": "war_won",
+          "type_label": "Zwycięstwo w wojnie",
+          "category": "war",
+          "category_label": "Wojny",
+          "date": "27 maja 870",
+          "year": 870,
+          "month": 5,
+          "day": 27,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "war"
+          },
+          "chronicle": {
+            "title": "Zwycięstwo w wojnie — Gracz I",
+            "text": "27 maja 870 wojna zakończyła się zwycięstwem.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
+        {
+          "event_id": "P1_title_gained_1",
+          "player": "P1",
+          "player_slot": "P1",
+          "type": "title_gained",
+          "type_label": "Zdobycie tytułu",
+          "category": "titles",
+          "category_label": "Tytuły",
+          "date": "27 maja 870",
+          "year": 870,
+          "month": 5,
+          "day": 27,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "titles"
+          },
+          "chronicle": {
+            "title": "Zdobycie tytułu — Gracz I",
+            "text": "27 maja 870 Gracz I zdobył nowy tytuł.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
         {
           "event_id": "P1_birth_54380_870.5.15",
           "player": "P1",
@@ -265,6 +315,56 @@
     }
   },
   "events": [
+    {
+      "event_id": "P1_war_won_1",
+      "player": "P1",
+      "player_slot": "P1",
+      "type": "war_won",
+      "type_label": "Zwycięstwo w wojnie",
+      "category": "war",
+      "category_label": "Wojny",
+      "date": "27 maja 870",
+      "year": 870,
+      "month": 5,
+      "day": 27,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "war"
+      },
+      "chronicle": {
+        "title": "Zwycięstwo w wojnie — Gracz I",
+        "text": "27 maja 870 wojna zakończyła się zwycięstwem.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
+    {
+      "event_id": "P1_title_gained_1",
+      "player": "P1",
+      "player_slot": "P1",
+      "type": "title_gained",
+      "type_label": "Zdobycie tytułu",
+      "category": "titles",
+      "category_label": "Tytuły",
+      "date": "27 maja 870",
+      "year": 870,
+      "month": 5,
+      "day": 27,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "titles"
+      },
+      "chronicle": {
+        "title": "Zdobycie tytułu — Gracz I",
+        "text": "27 maja 870 Gracz I zdobył nowy tytuł.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
     {
       "event_id": "P1_birth_54380_870.5.15",
       "player": "P1",
