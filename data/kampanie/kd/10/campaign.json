@@ -296,7 +296,60 @@
           "2"
         ]
       },
-      "events": [],
+      "events": [
+        {
+          "player": "P2",
+          "player_slot": "P2",
+          "type": "child_born",
+          "type_label": "Narodziny dziecka",
+          "category": "family",
+          "category_label": "Family",
+          "event_id": "P2_birth_hook_25_maja_876",
+          "date": "25 maja 876",
+          "year": 876,
+          "month": 5,
+          "day": 25,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "family",
+            "source": "recovered_ck3_birth_hook"
+          },
+          "chronicle": {
+            "title": "Narodziny dziecka — Gracz II",
+            "text": "25 maja 876 w rodzinie gracza P2 urodziło się dziecko.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
+        {
+          "player": "P2",
+          "player_slot": "P2",
+          "type": "child_born",
+          "type_label": "Narodziny dziecka",
+          "category": "family",
+          "category_label": "Family",
+          "event_id": "P2_birth_hook_15_kwietnia_872",
+          "date": "15 kwietnia 872",
+          "year": 872,
+          "month": 4,
+          "day": 15,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "family",
+            "source": "recovered_ck3_birth_hook"
+          },
+          "chronicle": {
+            "title": "Narodziny dziecka — Gracz II",
+            "text": "15 kwietnia 872 w rodzinie gracza P2 urodziło się dziecko.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        }
+      ],
       "genealogy": {
         "name": "Ślężan",
         "as_of": "877.1.1",
@@ -407,6 +460,58 @@
     }
   },
   "events": [
+    {
+      "player": "P2",
+      "player_slot": "P2",
+      "type": "child_born",
+      "type_label": "Narodziny dziecka",
+      "category": "family",
+      "category_label": "Family",
+      "event_id": "P2_birth_hook_25_maja_876",
+      "date": "25 maja 876",
+      "year": 876,
+      "month": 5,
+      "day": 25,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "family",
+        "source": "recovered_ck3_birth_hook"
+      },
+      "chronicle": {
+        "title": "Narodziny dziecka — Gracz II",
+        "text": "25 maja 876 w rodzinie gracza P2 urodziło się dziecko.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
+    {
+      "player": "P2",
+      "player_slot": "P2",
+      "type": "child_born",
+      "type_label": "Narodziny dziecka",
+      "category": "family",
+      "category_label": "Family",
+      "event_id": "P2_birth_hook_15_kwietnia_872",
+      "date": "15 kwietnia 872",
+      "year": 872,
+      "month": 4,
+      "day": 15,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "family",
+        "source": "recovered_ck3_birth_hook"
+      },
+      "chronicle": {
+        "title": "Narodziny dziecka — Gracz II",
+        "text": "15 kwietnia 872 w rodzinie gracza P2 urodziło się dziecko.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
     {
       "event_id": "P1_war_won_1",
       "player": "P1",
