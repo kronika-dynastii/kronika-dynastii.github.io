@@ -4,8 +4,16 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 23:57:34",
-    "active_wars": []
+    "last_import_at": "2026-12-11 23:59:33",
+    "active_wars": [
+      {
+        "name": "Wojna",
+        "attacker": "Najwyższy wódz Gardomir (Śląsk)",
+        "defender": "Kocel",
+        "start_date": "20 listopada 899",
+        "as_of": "1 stycznia 900"
+      }
+    ]
   },
   "players": {
     "P1": {
@@ -33,10 +41,10 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "10 kwietnia 899",
+      "report_date": "10 kwietnia 900",
       "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "10 kwietnia 898",
+      "previous_report_date": "10 kwietnia 899",
       "previous_report_number": "26_plus",
       "changes": {},
       "events": [
@@ -289,7 +297,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "899.1.1",
+        "as_of": "900.1.1",
         "members": [
           {
             "id": "22017",
@@ -587,7 +595,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "899.1.1",
+        "as_of": "900.1.1",
         "members": [
           {
             "id": "22017",
