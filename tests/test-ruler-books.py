@@ -14,13 +14,13 @@ from ruler_books import collect
 base = json.loads(Path("data/kampanie/kd/10/campaign.json").read_text("utf-8-sig"))
 archive = {}
 for slot, player in base["players"].items():
-    player["events"] = [{"event_id": slot+"-1", "date": "1 maja 877", "type_label": "Pierwszy wpis "+slot}]
+    player["events"] = [{"event_id": slot+"-1", "type":"child_born","date": "1 maja 877", "type_label": "Pierwszy wpis "+slot}]
 collect(archive, base)
 latest = copy.deepcopy(base)
 for slot, player in latest["players"].items():
     player["profile"].update(character="Następca "+slot, character_id="nowy-"+slot)
     player["report_date"] = "2 maja 878"
-    player["events"].append({"event_id": slot+"-2", "date": player["report_date"], "type_label": "Drugi wpis "+slot})
+    player["events"].append({"event_id": slot+"-2", "type":"succession","date": player["report_date"], "type_label": "Drugi wpis "+slot})
 collect(archive, latest)
 collect(archive, latest)
 for slot, volumes in archive.items():
@@ -52,8 +52,15 @@ with sync_playwright() as pw:
                 page.locator("#next").click()
             assert label+" wpis "+slot in content and other+" wpis" not in content
             page.locator("#close").click()
+        page.locator("[data-id= dynasty]").click()
+        index=page.locator(".contents-link").filter(has_text="Drugi wpis "+slot)
+        assert index.count()==1 and not page.locator(".contents-link").filter(has_text="Pierwszy wpis").count()
+        index.click()
+        assert page.locator("article:focus h3").inner_text()=="Drugi wpis "+slot
+        page.locator("#close").click()
     assert not errors, errors
     browser.close()
 server.shutdown()
 print("PASS: P1 i P2, sukcesja, zachowanie wpisow, ponowny import, szeroki i waski ekran.")
+
 
