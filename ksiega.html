@@ -133,15 +133,28 @@ function chronicleDate(value){
   if(!(Number(day)>=1 && Number(day)<=31 && Number(month)>=1 && Number(month)<=12 && Number(year)>0))return null;
   return [year.padStart(4,'0'),String(month).padStart(2,'0'),day.padStart(2,'0')].join('-');
 }
-// These report types document a change to succession, rank or the family's lands.
-const dynasticTypes=new Set(['succession','heir_died','heir_changed','primary_title_changed',
-  'title_gained','title_created','title_lost','territory_gained','territory_lost','rank_promoted','rank_demoted']);
+// Each rule lists personal-only events followed by events recorded in both books.
+const eventRules=new Map();
+for(const [category,personal,shared] of [
+  ['Rodzina',['child_born','grandchild_born','child_married','child_died','grandchild_died','spouse_died'],[]],
+  ['Sukcesja',[],['succession','heir_died','heir_changed','dynasty_head_changed']],
+  ['Wojny',['war_started','war_ended','war_won','war_lost','white_peace','war_as_ally','war_as_attacker','war_as_defender'],[]],
+  ['Władztwo',[],['primary_title_changed','title_gained','title_created','title_granted','title_lost','territory_gained','territory_lost','rank_promoted','rank_demoted']],
+  ['Dwór i polityka',['council_joined','council_left','faction_joined','faction_left','player_imprisoned','player_released'],[]],
+  ['Wiara i kultura',['faith_changed','faith_created','culture_changed','culture_created'],[]],
+]){
+  for(const type of personal)eventRules.set(type,{category,shared:false});
+  for(const type of shared)eventRules.set(type,{category,shared:true});
+}
 function bookEvents(volume,kind){
-  return volume.events.filter(e=>!e.is_test && e.type!=='territory_unchanged' &&
-    (kind==='person' || dynasticTypes.has(e.type))).map(e=>({
-      date:chronicleDate(e.date),title:e.chronicle?.title||e.type_label,
-      text:e.chronicle?.text||'',indexed:true
-    }));
+  const entries=[];
+  for(const event of volume.events){
+    const rule=eventRules.get(event.type);
+    if(!rule || event.is_test || (kind==='dynasty' && !rule.shared))continue;
+    entries.push({date:chronicleDate(event.date),title:event.chronicle?.title||event.type_label,
+      text:event.chronicle?.text||'',category:rule.category,indexed:true});
+  }
+  return entries;
 }
 function draw(){
   const player=players['P'+slider.value];
@@ -167,7 +180,7 @@ function draw(){
       pages.push([]);
       period=start;
     }else if(pages.at(-1).length===3)pages.push([]);
-    if(entry.indexed)contents.push({label:entry.date.split('-').reverse().join('.')+' · '+entry.title,page:pages.length-1,article:pages.at(-1).length});
+    if(entry.indexed)contents.push({label:entry.date.split('-').reverse().join('.')+' · '+entry.category+' · '+entry.title,page:pages.length-1,article:pages.at(-1).length});
     pages.at(-1).push(entry);
   }  const spread=document.querySelector('.spread');
   spread.replaceChildren();
@@ -200,6 +213,7 @@ function draw(){
         article.tabIndex=-1;page.append(article);
         const date=appendText(article,'time',entry.date.split('-').reverse().join('.'));
         date.dateTime=entry.date;
+        if(entry.category)appendText(article,'small',' · '+entry.category);
         appendText(article,'h3',entry.title);
         if(entry.text)appendText(article,'p',entry.text);
       }

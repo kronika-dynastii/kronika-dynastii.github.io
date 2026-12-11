@@ -1,4 +1,4 @@
-"""Run from the repository root with Playwright and Chrome installed."""
+﻿"""Run from the repository root with Playwright and Chrome installed."""
 import copy
 import functools
 import http.server
@@ -25,6 +25,21 @@ collect(archive, latest)
 collect(archive, latest)
 for slot, volumes in archive.items():
     assert len(volumes)==2 and [len(v["events"]) for v in volumes]==[1,1]
+# Two reports for the same ruler can document a new heir and a new dynasty head.
+changes = copy.deepcopy(latest)
+for slot, player in changes["players"].items():
+    player["report_number"] = str(int(player["report_number"]) + 1)
+    player["profile"].update(heir_id="901", heir="Nowy dziedzic", dynasty_head_id="902", dynasty_head="Nowa głowa")
+    player["events"].extend([
+        {"event_id": slot+"-council", "type":"council_joined", "date":player["report_date"], "type_label":"Wejście do rady"},
+        {"event_id": slot+"-test", "type":"title_lost", "is_test":True, "date":player["report_date"], "type_label":"Test utraty"},
+    ])
+collect(archive, changes)
+collect(archive, changes)
+for slot, volumes in archive.items():
+    for kind in ["heir_changed", "dynasty_head_changed"]:
+        assert sum(e.get("type")==kind for e in volumes[-1]["events"])==1
+latest=changes
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),http.server.SimpleHTTPRequestHandler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 with sync_playwright() as pw:
@@ -45,6 +60,9 @@ with sync_playwright() as pw:
         assert books.count()==2
         for index,label,other in [(0,"Pierwszy","Drugi"),(1,"Drugi","Pierwszy")]:
             books.nth(index).click()
+            if index==1:
+                assert page.locator(".contents-link").filter(has_text="Dwór i polityka · Wejście do rady").count()==1
+                assert page.locator(".contents-link").filter(has_text="Test utraty").count()==0
             content=""
             while True:
                 content+=page.locator(".spread").inner_text()
@@ -55,6 +73,9 @@ with sync_playwright() as pw:
         page.locator("[data-id= dynasty]").click()
         index=page.locator(".contents-link").filter(has_text="Drugi wpis "+slot)
         assert index.count()==1 and not page.locator(".contents-link").filter(has_text="Pierwszy wpis").count()
+        for label in ["Zmiana dziedzica","Zmiana głowy dynastii"]:
+            assert page.locator(".contents-link").filter(has_text="Sukcesja · "+label).count()==1
+        assert page.locator(".contents-link").filter(has_text="Wejście do rady").count()==0
         index.click()
         assert page.locator("article:focus h3").inner_text()=="Drugi wpis "+slot
         page.locator("#close").click()
@@ -62,5 +83,3 @@ with sync_playwright() as pw:
     browser.close()
 server.shutdown()
 print("PASS: P1 i P2, sukcesja, zachowanie wpisow, ponowny import, szeroki i waski ekran.")
-
-
