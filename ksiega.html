@@ -92,30 +92,20 @@ function selectPlayer(value) {
       const profile=volume.profile;
       chapters.person=[['Władca',profile.character],['Władztwo',profile.primary_title],['Dziedzic',profile.heir],['Dynastia',profile.house||profile.dynasty],['Wiara',profile.faith],['Kultura',profile.culture]]
         .filter(([,text])=>text).map(([title,text])=>({date:chronicleDate(volume.last),title,text}));
-      for(const event of volume.events)chapters.person.push({date:chronicleDate(event.date),title:event.chronicle?.title||event.type_label,text:event.chronicle?.text||''});
+      chapters.person.push(...bookEvents(volume,'person'));
       document.querySelector('#book-title').textContent='Tom '+(index+1)+' · '+profile.character;
       draw();dialog.showModal();
     };
   });
   const realm=['Władztwo',p.realm];
   const heir=['Dziedzic',p.heir];
-  chapters={
-    person:[['Władca',p.title],realm,heir,['Dynastia',p.house],['Wiara',p.faith],['Kultura',p.culture]],
-    dynasty:[['Ród',p.house],['Głowa dynastii',report.head],heir,['Panujący władca',p.name],['Godność',p.title],realm]
-  };
-  for(const key of Object.keys(chapters)){
-    chapters[key]=chapters[key].map(([title,text])=>({date:chronicleDate(p.date),title,text}));
-    for(const event of report.events){
-      const date=chronicleDate(event.date);
-      if(date) chapters[key].push({date,title:event.chronicle?.title||event.type_label,text:event.chronicle?.text||''});
-    }
-  }  const reign={title:p.title.replace(/\s*\([^)]*\)\s*$/,''),start:chronicleDate(p.date),end:null};
+  chapters={person:[],dynasty:[['Ród',p.house],['Głowa dynastii',report.head],heir,['Panujący władca',p.name],['Godność',p.title],realm]
+    .map(([title,text])=>({date:chronicleDate(p.date),title,text}))};
   const reigns=report.volumes.map((v,i)=>({title:v.profile.character,start:chronicleDate(v.first),end:i===report.volumes.length-1?null:chronicleDate(v.last)}));
-  chapters.dynasty=chapters.dynasty.slice(0,6);
   for(const entry of chapters.dynasty)entry.reign=reigns.at(-1);
   report.volumes.forEach((v,i)=>{
     chapters.dynasty.push({date:chronicleDate(v.first),title:'Pierwszy raport w tomie',text:v.profile.character,reign:reigns[i]});
-    for(const e of v.events)chapters.dynasty.push({date:chronicleDate(e.date),title:e.chronicle?.title||e.type_label,text:e.chronicle?.text||'',reign:reigns[i]});
+    for(const entry of bookEvents(v,'dynasty'))chapters.dynasty.push({...entry,reign:reigns[i]});
   });  sections={
     home:['Informacje o królestwie','Główny tytuł: '+p.realm,'Władca: '+p.name,'Wiara: '+p.faith+' · Kultura: '+p.culture,'Data raportu: '+p.date],
     rody:['Statystyki'],
@@ -143,6 +133,29 @@ function chronicleDate(value){
   if(!(Number(day)>=1 && Number(day)<=31 && Number(month)>=1 && Number(month)<=12 && Number(year)>0))return null;
   return [year.padStart(4,'0'),String(month).padStart(2,'0'),day.padStart(2,'0')].join('-');
 }
+// Each rule lists personal-only events followed by events recorded in both books.
+const eventRules=new Map();
+for(const [category,personal,shared] of [
+  ['Rodzina',['child_born','grandchild_born','child_married','child_died','grandchild_died','spouse_died'],[]],
+  ['Sukcesja',[],['succession','heir_died','heir_changed','dynasty_head_changed']],
+  ['Wojny',['war_started','war_ended','war_won','war_lost','white_peace','war_as_ally','war_as_attacker','war_as_defender'],[]],
+  ['Władztwo',[],['primary_title_changed','title_gained','title_created','title_granted','title_lost','territory_gained','territory_lost','rank_promoted','rank_demoted']],
+  ['Dwór i polityka',['council_joined','council_left','faction_joined','faction_left','player_imprisoned','player_released'],[]],
+  ['Wiara i kultura',['faith_changed','faith_created','culture_changed','culture_created'],[]],
+]){
+  for(const type of personal)eventRules.set(type,{category,shared:false});
+  for(const type of shared)eventRules.set(type,{category,shared:true});
+}
+function bookEvents(volume,kind){
+  const entries=[];
+  for(const event of volume.events){
+    const rule=eventRules.get(event.type);
+    if(!rule || event.is_test || (kind==='dynasty' && !rule.shared))continue;
+    entries.push({date:chronicleDate(event.date),title:event.chronicle?.title||event.type_label,
+      text:event.chronicle?.text||'',category:rule.category,indexed:true});
+  }
+  return entries;
+}
 function draw(){
   const player=players['P'+slider.value];
   const entries=chapters[book].filter(entry=>entry.date).sort((a,b)=>a.date.localeCompare(b.date));
@@ -161,12 +174,13 @@ function draw(){
       previousReign=reign;
     }
     if(period!==start || newChapter){
-      const firstYear=reign?Math.max(start,Number(reign.start.slice(0,4))):(period===undefined?year:start);
-      const lastYear=reign?.end?Math.min(start+5,Number(reign.end.slice(0,4))):start+5;
+      const firstYear=year;
+      const lastYear=start+4;
       contents.push({label:firstYear+' r. – '+lastYear+' r.',page:pages.length});
       pages.push([]);
       period=start;
     }else if(pages.at(-1).length===3)pages.push([]);
+    if(entry.indexed)contents.push({label:entry.date.split('-').reverse().join('.')+' · '+entry.category+' · '+entry.title,page:pages.length-1,article:pages.at(-1).length});
     pages.at(-1).push(entry);
   }  const spread=document.querySelector('.spread');
   spread.replaceChildren();
@@ -183,20 +197,23 @@ function draw(){
     }else if(i===1){
       appendText(page,'h3','Spis treści');
       for(const item of contents){
-        if(headings.has(item.page))appendText(page,'h4',headings.get(item.page));
+        if(item.article===undefined && headings.has(item.page))appendText(page,'h4',headings.get(item.page));
         const link=appendText(page,'button','');
         appendText(link,'span',item.label);
         appendText(link,'span','s. '+(item.page+1)).className='page-reference';
         link.className=book==='dynasty'?'contents-link subchapter':'contents-link';
-        link.onclick=()=>{offset=item.page-item.page%2;draw()};
+        link.onclick=()=>{offset=item.page-item.page%2;draw();
+          if(item.article!==undefined)spread.children[item.page%2].querySelectorAll('article')[item.article]?.focus();
+        };
       }
     }else{
       if(headings.has(i))appendText(page,'h3',headings.get(i)).className='reign-opening';
       for(const entry of pages[i]||[]){
         const article=document.createElement('article');
-        page.append(article);
+        article.tabIndex=-1;page.append(article);
         const date=appendText(article,'time',entry.date.split('-').reverse().join('.'));
         date.dateTime=entry.date;
+        if(entry.category)appendText(article,'small',' · '+entry.category);
         appendText(article,'h3',entry.title);
         if(entry.text)appendText(article,'p',entry.text);
       }
