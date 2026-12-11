@@ -4,7 +4,7 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 23:28:52",
+    "last_import_at": "2026-12-11 23:31:28",
     "active_wars": []
   },
   "players": {
@@ -33,17 +33,12 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "10 kwietnia 888",
+      "report_date": "10 kwietnia 889",
       "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "10 kwietnia 887",
+      "previous_report_date": "10 kwietnia 888",
       "previous_report_number": "26_plus",
-      "changes": {
-        "grandchildren_born": [
-          "1",
-          "2"
-        ]
-      },
+      "changes": {},
       "events": [
         {
           "event_id": "P1_birth_33582976",
@@ -194,7 +189,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "888.1.1",
+        "as_of": "890.1.1",
         "members": [
           {
             "id": "22017",
@@ -369,7 +364,7 @@
         "culture": "Polska"
       },
       "statistics": {
-        "children_born": 2,
+        "children_born": 3,
         "grandchildren_born": 0,
         "successions": 0,
         "wars_won": 0,
@@ -379,13 +374,45 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "31 sierpnia 888",
-      "report_number": "23",
+      "report_date": "31 sierpnia 889",
+      "report_number": "24",
       "house_crest": null,
-      "previous_report_date": "31 sierpnia 887",
-      "previous_report_number": "22",
-      "changes": {},
+      "previous_report_date": "31 sierpnia 888",
+      "previous_report_number": "23",
+      "changes": {
+        "children_born": [
+          "2",
+          "3"
+        ]
+      },
       "events": [
+        {
+          "event_id": "P2_birth_16800591",
+          "player": "P2",
+          "player_slot": "P2",
+          "type": "child_born",
+          "type_label": "Narodziny dziecka",
+          "category": "family",
+          "category_label": "Family",
+          "date": "4 lutego 889",
+          "year": 889,
+          "month": 2,
+          "day": 4,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "family",
+            "character_id": "16800591",
+            "child_name": "\u0015ONCLICK:CHARACTER,16800591 \u0015TOOLTIP:CHARACTER,16800591 \u0015L Jaksa\u0015!\u0015!\u0015!"
+          },
+          "chronicle": {
+            "title": "Narodziny dziecka — Gracz II",
+            "text": "4 lutego 889 w rodzinie Gracz II urodził się dziecko — \u0015ONCLICK:CHARACTER,16800591 \u0015TOOLTIP:CHARACTER,16800591 \u0015L Jaksa\u0015!\u0015!\u0015!.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
         {
           "event_id": "P2_birth_hook_25_maja_876",
           "player": "P2",
@@ -441,7 +468,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "888.1.1",
+        "as_of": "890.1.1",
         "members": [
           {
             "id": "22017",
@@ -589,6 +616,33 @@
     }
   },
   "events": [
+    {
+      "event_id": "P2_birth_16800591",
+      "player": "P2",
+      "player_slot": "P2",
+      "type": "child_born",
+      "type_label": "Narodziny dziecka",
+      "category": "family",
+      "category_label": "Family",
+      "date": "4 lutego 889",
+      "year": 889,
+      "month": 2,
+      "day": 4,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "family",
+        "character_id": "16800591",
+        "child_name": "\u0015ONCLICK:CHARACTER,16800591 \u0015TOOLTIP:CHARACTER,16800591 \u0015L Jaksa\u0015!\u0015!\u0015!"
+      },
+      "chronicle": {
+        "title": "Narodziny dziecka — Gracz II",
+        "text": "4 lutego 889 w rodzinie Gracz II urodził się dziecko — \u0015ONCLICK:CHARACTER,16800591 \u0015TOOLTIP:CHARACTER,16800591 \u0015L Jaksa\u0015!\u0015!\u0015!.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
     {
       "event_id": "P1_birth_50354951_883.9.7",
       "player": "P1",
