@@ -4,7 +4,7 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 22:07:23",
+    "last_import_at": "2026-12-11 22:16:57",
     "active_wars": []
   },
   "players": {
@@ -33,11 +33,11 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "10 kwietnia 877",
-      "report_number": "20",
+      "report_date": "19 kwietnia 877",
+      "report_number": "21",
       "house_crest": null,
-      "previous_report_date": "10 kwietnia 876",
-      "previous_report_number": "19",
+      "previous_report_date": "10 kwietnia 877",
+      "previous_report_number": "20",
       "changes": {},
       "events": [
         {
@@ -140,7 +140,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "877.1.1",
+        "as_of": "877.4.19",
         "members": [
           {
             "id": "22017",
@@ -298,13 +298,13 @@
       },
       "events": [
         {
+          "event_id": "P2_birth_hook_25_maja_876",
           "player": "P2",
           "player_slot": "P2",
           "type": "child_born",
           "type_label": "Narodziny dziecka",
           "category": "family",
           "category_label": "Family",
-          "event_id": "P2_birth_hook_25_maja_876",
           "date": "25 maja 876",
           "year": 876,
           "month": 5,
@@ -318,19 +318,19 @@
           },
           "chronicle": {
             "title": "Narodziny dziecka — Gracz II",
-            "text": "25 maja 876 w rodzinie gracza P2 urodziło się dziecko.",
+            "text": "25 maja 876 w rodzinie Gracz II urodził się dziecko.",
             "style": "short_chronicle",
             "generator": "template-v0.1"
           }
         },
         {
+          "event_id": "P2_birth_hook_15_kwietnia_872",
           "player": "P2",
           "player_slot": "P2",
           "type": "child_born",
           "type_label": "Narodziny dziecka",
           "category": "family",
           "category_label": "Family",
-          "event_id": "P2_birth_hook_15_kwietnia_872",
           "date": "15 kwietnia 872",
           "year": 872,
           "month": 4,
@@ -344,7 +344,7 @@
           },
           "chronicle": {
             "title": "Narodziny dziecka — Gracz II",
-            "text": "15 kwietnia 872 w rodzinie gracza P2 urodziło się dziecko.",
+            "text": "15 kwietnia 872 w rodzinie Gracz II urodził się dziecko.",
             "style": "short_chronicle",
             "generator": "template-v0.1"
           }
@@ -352,7 +352,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "877.1.1",
+        "as_of": "877.4.19",
         "members": [
           {
             "id": "22017",
@@ -461,13 +461,13 @@
   },
   "events": [
     {
+      "event_id": "P2_birth_hook_25_maja_876",
       "player": "P2",
       "player_slot": "P2",
       "type": "child_born",
       "type_label": "Narodziny dziecka",
       "category": "family",
       "category_label": "Family",
-      "event_id": "P2_birth_hook_25_maja_876",
       "date": "25 maja 876",
       "year": 876,
       "month": 5,
@@ -481,19 +481,19 @@
       },
       "chronicle": {
         "title": "Narodziny dziecka — Gracz II",
-        "text": "25 maja 876 w rodzinie gracza P2 urodziło się dziecko.",
+        "text": "25 maja 876 w rodzinie Gracz II urodził się dziecko.",
         "style": "short_chronicle",
         "generator": "template-v0.1"
       }
     },
     {
+      "event_id": "P2_birth_hook_15_kwietnia_872",
       "player": "P2",
       "player_slot": "P2",
       "type": "child_born",
       "type_label": "Narodziny dziecka",
       "category": "family",
       "category_label": "Family",
-      "event_id": "P2_birth_hook_15_kwietnia_872",
       "date": "15 kwietnia 872",
       "year": 872,
       "month": 4,
@@ -507,7 +507,7 @@
       },
       "chronicle": {
         "title": "Narodziny dziecka — Gracz II",
-        "text": "15 kwietnia 872 w rodzinie gracza P2 urodziło się dziecko.",
+        "text": "15 kwietnia 872 w rodzinie Gracz II urodził się dziecko.",
         "style": "short_chronicle",
         "generator": "template-v0.1"
       }
