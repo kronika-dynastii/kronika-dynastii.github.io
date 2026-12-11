@@ -1,0 +1,239 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kronika kampanii</title><link rel="icon" href="favicon.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171916;color:#eee3c9;font:17px/1.5 Georgia,serif}header{background:#121410;border-block:1px solid #6b593e}header>div,main{max-width:1280px;margin:auto;padding:14px clamp(16px,4vw,48px)}header>div{display:flex;align-items:center;gap:12px}header img{width:42px;border-radius:4px}header a{margin-left:auto}a{color:#e2c48c;text-underline-offset:4px}main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:clamp(20px,4vw,55px);padding-block:32px}aside{background:#20231e;border:1px solid #62533d;align-self:start}aside figure{margin:0;position:relative;background:#141612}aside figure img:first-child{width:100%;height:220px;object-fit:contain;display:block}aside figure img+img{position:absolute;bottom:10px;right:14px;width:42px;clip-path:polygon(0 0,100% 0,96% 65%,50% 100%,4% 65%)}.signature,nav{padding:14px 18px}.signature small,.kicker,article small{color:#d5b77c;letter-spacing:.08em;font:600 13px/1.5 system-ui}.signature strong{display:block;font-size:27px;font-weight:400}nav{padding-top:0;display:grid}nav a{border-top:1px solid #494536;padding:9px 5px;text-decoration:none}nav a[aria-current]{color:#fff2cf;border-left:3px solid #d5ab62;padding-left:12px;background:#302d23}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:400;line-height:1.15}.banner{padding:clamp(24px,4vw,54px);background:linear-gradient(90deg,#161910ec,#15170e50),url(panorama-grodu.jpg) center/cover;border-bottom:2px solid #aa8751}.banner h1{font-size:clamp(36px,5vw,64px)}article{margin-top:24px}h2{font-size:32px;margin-bottom:16px}.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.book{position:relative;display:grid;align-content:center;justify-items:center;gap:12px;min-height:240px;padding:24px 18px 24px 26px;background:linear-gradient(90deg,#211710,#56252b 7%,#31191d 10%,#632930 13%,#402125);border:1px solid #ae8959;border-radius:3px 9px 7px 3px;color:#f7dfb0;box-shadow:3px 4px #b19d75,5px 7px #443622;cursor:pointer;font:inherit}.book+ .book{background:linear-gradient(90deg,#161f19,#284538 7%,#16261e 10%,#345441 13%,#22382e)}.book:before{content:"";position:absolute;inset:10px 9px 10px 18px;border:3px double #a28757;pointer-events:none}.book strong{font:500 clamp(22px,3vw,34px)/1.1 Georgia,serif}.book img{width:38px;clip-path:polygon(0 0,100% 0,96% 65%,50% 100%,4% 65%)}.scope{margin-top:20px;color:#cfc3aa}.info{padding:16px 20px;background:#23261f;border-left:3px solid #a68a58}.info p+p{margin-top:9px}dialog{width:min(850px,94vw);padding:0;border:5px solid #654933;border-radius:6px;color:#35291d;background:#ecddbc}dialog::backdrop{background:#0b0c0adb}dialog h2{font-size:26px;margin:0}dialog>div:first-child,.controls{padding:15px 20px;background:#29251f;color:#f0d7a3;display:flex;align-items:center;justify-content:space-between;gap:8px}.spread{display:grid;grid-template-columns:1fr 1fr}.page{padding:clamp(18px,3vw,38px);min-height:200px;background:linear-gradient(90deg,#cbb58e,#efe1c4 10%,#e6d4ad)}.page p{margin-top:12px}.page h3{margin-top:8px}.controls button,dialog button{font:inherit;color:#f1ddba;background:#44392c;border:1px solid #86724d;padding:5px 12px;cursor:pointer}button:disabled{opacity:.45}a:focus-visible,button:focus-visible{outline:3px solid #e8b960;outline-offset:3px}@media(prefers-reduced-motion:no-preference){dialog[open] .spread{animation:open .4s ease-out;transform-origin:left center}@keyframes open{from{transform:perspective(900px) rotateY(-19deg);opacity:.5}}}@media(max-width:740px){main{grid-template-columns:1fr}aside figure img:first-child{height:130px}aside figure{max-width:190px;margin:auto}nav{grid-template-columns:1fr 1fr}.signature{text-align:center}.shelf{gap:12px}.book{min-height:185px}.spread{grid-template-columns:1fr}.page{min-height:100px}}
+.player-picker{padding:10px 18px;text-align:center;border-bottom:1px solid #62533d}.player-picker>label{font-size:14px;color:#d4c3a6}.player-picker div{display:flex;align-items:center;justify-content:center;gap:12px}.player-picker input{width:80px;accent-color:#c49d60;cursor:pointer}.player-picker button{font:inherit;background:none;border:0;color:#cfbf9f;cursor:pointer}.player-picker button[aria-pressed=true]{color:#ffe1a1;font-weight:bold}#player-slot{width:64px;height:30px;padding:3px;border:1px solid #aa8959;background:#46302c;border-radius:20px;position:relative}#player-slot::after{content:"";position:absolute;inset:3px auto auto 3px;width:22px;height:22px;border-radius:50%;background:#ead3a6;transition:transform .18s ease}#player-slot[aria-checked=true]{background:#314b3f}#player-slot[aria-checked=true]::after{transform:translateX(34px)}@media(prefers-reduced-motion:reduce){#player-slot::after{transition:none}}.realm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin:16px 0}.realm-grid section{padding:14px;background:#302f26}.realm-grid img{float:left;width:60px;height:72px;object-fit:cover;margin:0 12px 6px 0}.info h3{margin:14px 0 6px;font-size:21px;color:#e3c88e}.realm-grid h3{margin-top:0}header .portal-brand{margin:0;display:inline-flex;align-items:center;gap:12px;color:#e5c27e;text-decoration:none;font-weight:bold}header .portal-brand img{width:37px;border-radius:4px}header .library-return{display:inline-flex;align-items:center;text-align:center;padding:8px 14px;border:1px solid #96774a;border-radius:4px;background:#30251e;color:#efd399;text-decoration:none}header .library-return:hover{background:#463529;border-color:#d4ae71}@media(max-width:480px){header>div{gap:8px}header .portal-brand{gap:7px}header .library-return{font-size:15px;padding:7px 10px}}
+.shelf{justify-items:center;align-items:start}
+.book{width:min(100%,290px);aspect-ratio:2/3;min-height:0;box-sizing:border-box}
+dialog{width:min(850px,94vw,calc(122dvh - 150px))}
+.spread{grid-template-columns:repeat(2,minmax(0,1fr))}
+.page{box-sizing:border-box;aspect-ratio:2/3;min-height:min-content;overflow-wrap:anywhere;position:relative;padding-bottom:3rem}
+.page:nth-child(even){background:linear-gradient(90deg,#bdaa86,#e6d4ad 8%,#efe1c4 90%,#cfbb99)}
+@media(max-width:600px){
+  .shelf{grid-template-columns:1fr}
+  .book{width:min(82%,260px)}
+  dialog{width:min(94vw,440px)}
+  .spread{grid-template-columns:1fr}
+}
+.title-leaf{display:grid;align-content:center;justify-items:center;text-align:center;gap:18px}
+.title-leaf img{width:24%;max-width:84px}
+.page article+article{border-top:1px solid #aa936b;margin-top:1em;padding-top:1em}
+.page article time{font-variant:small-caps;font-size:.88em;color:#654627}
+.page article h3,.page article p{margin:.28em 0}
+dialog .contents-link .page-reference{white-space:nowrap;font-variant-numeric:tabular-nums}
+dialog .contents-link{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;padding-inline-end:0;width:100%;margin-top:1em;text-align:left;background:transparent;color:#513820;border:0;border-bottom:1px dotted #967847}
+dialog .subchapter{padding-inline-start:1.6em}.page h4{margin:1.4em 0 .4em;color:#573a24}.page-number{position:absolute;inset:auto 0 .75rem;text-align:center;color:#654627;font:normal .9rem Georgia,serif;font-variant-numeric:tabular-nums}@font-face{font-family:Fondamento;src:url("fonts/Fondamento-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+dialog .page,dialog .page *{font-family:Fondamento,Georgia,serif}
+.page{
+  --outer:left;--seam:to right;
+  padding:clamp(28px,3vw,40px) clamp(38px,4vw,54px) 3rem;
+}
+.page:nth-child(even){--outer:right;--seam:to left}
+.page,.page:nth-child(even){
+  background:url("ornament-kroniki.svg") var(--outer) 8px top 18px / 22px 99px repeat-y,
+    radial-gradient(ellipse at 30% 16%,#fff5df99,transparent 65%),
+    linear-gradient(var(--seam),#dfc99e,#f2e3bf 12%,#f8ebcf 85%,#d1ba91);
+}
+.page::before{content:"";position:absolute;inset:10px 6px;border:1px solid #99503666;pointer-events:none}
+.page .reign-opening{display:flow-root;color:#752e32;line-height:1.35;margin:0 0 1em}
+.reign-opening::first-letter{
+  float:left;margin:.04em .14em 0 0;padding:.04em .13em .08em;
+  font-size:2.65em;font-weight:400;line-height:1;color:#ffdf89;
+  background:radial-gradient(ellipse at top left,#285d7c 25%,transparent 26%),
+    radial-gradient(ellipse at bottom right,#285d7c 25%,transparent 26%),#872f38;
+  border:3px double #dbb25d;outline:1px solid #723e25;text-shadow:1px 2px #4c271f;
+}
+.book::before{outline:1px solid #a2875770;outline-offset:3px}
+.book::after{content:"❦";position:absolute;bottom:8%;color:#dfbf77;font:1.65rem Georgia,serif}
+[hidden]{display:none!important}</style>
+<header><div><a class="portal-brand" href="index.html" aria-label="Kronika Dynastii — strona główna"><img src="logo-kronika-dynastii.png" alt=""><b>Kronika Dynastii</b></a><a class="library-return" href="index.html?widok=biblioteka">Powrót do biblioteki</a></div></header>
+<p id="loading" role="status">Wczytywanie kampanii…</p><main hidden><aside><div class="player-picker"><span>Widok gracza</span><div><button type="button" data-slot="1" aria-label="Pokaż gracza P1">P1</button><button id="player-slot" type="button" role="switch" aria-label="Widok gracza P2" aria-checked="false"></button><button type="button" data-slot="2" aria-label="Pokaż gracza P2">P2</button></div></div><figure><img  alt="Portret Gardomira z CK3"><img  alt="Herb Ślężan"></figure><div class="signature"><small>POSTAĆ GRACZA · P1</small><strong>Gardomir</strong>Najwyższy wódz Śląska</div><nav aria-label="Działy kampanii"><a href="#home">Informacje o królestwie</a><a href="#kroniki">Kroniki</a><a href="#rody">Statystyki</a><a href="#drzewo">Drzewo genealogiczne</a><a id="full-report">Pełne dane kampanii</a></nav></aside>
+<div><div class="banner"><span class="kicker">KAMPANIA</span><h1>Kronika Ślężan</h1></div>
+<article id="kroniki"><h2>Kroniki gracza</h2><div class="shelf"><button class="book" data-id="person"><img  alt=""><strong>Kronika postaci</strong>Gardomir</button><button class="book" data-id="dynasty"><img  alt=""><strong>Kronika dynastii</strong>Ród Ślężan</button></div><p class="scope">Pierwsza księga opisuje życie Gardomira. Druga zbiera panowania kolejnych postaci z tego rodu, którymi grasz w tej kampanii.</p></article>
+<article id="details" hidden><h2></h2><div class="info"></div></article></div></main>
+<dialog aria-labelledby="book-title"><div><h2 id="book-title"></h2><button id="close">Zamknij księgę</button></div><div class="spread"></div><div class="controls"><button id="prev">Poprzednie</button><span id="folio" aria-live="polite"></span><button id="next">Następne</button></div></dialog>
+<script src="biblioteka.js"></script><script src="widok-kampanii.js"></script><script>
+const players={}, reports={};
+const slider = document.querySelector('#player-slot');
+let chapters, sections;
+function selectPlayer(value) {
+  slider.value = value;
+  const slot = 'P'+slider.value;
+  const p = players[slot];
+  slider.setAttribute('aria-checked', String(slot === 'P2'));
+  for(const button of document.querySelectorAll('[data-slot]')) button.setAttribute('aria-pressed',String(button.dataset.slot===slider.value));
+  const [portrait, crest] = document.querySelectorAll('aside figure img');
+  portrait.hidden=!p.portrait;if(p.portrait)portrait.src=p.portrait; portrait.alt='Portret władcy: '+p.name;
+  crest.hidden=!p.crest;if(p.crest)crest.src=p.crest; crest.alt='Herb dynastii '+p.house;
+  const signature=document.querySelector('.signature');
+  signature.querySelector('small').textContent='POSTAĆ GRACZA · '+slot;
+  signature.querySelector('strong').textContent=p.name;
+  signature.lastChild.textContent=p.title;
+  for(const button of document.querySelectorAll('.book')) {
+    button.querySelector('img').hidden=!p.crest;if(p.crest)button.querySelector('img').src=p.crest;
+    button.lastChild.textContent=button.dataset.id==='person'?p.name:'Ród '+p.house;
+  }
+  document.querySelector('.scope').textContent='Kronika postaci opisuje życie jednego władcy. Kronika dynastii zbiera panowania członków rodu '+p.house+', których prowadzi gracz '+slot+'.';
+  const report=reports[slot];
+  const realm=['Władztwo',p.realm];
+  const heir=['Dziedzic',p.heir];
+  chapters={
+    person:[['Władca',p.title],realm,heir,['Dynastia',p.house],['Wiara',p.faith],['Kultura',p.culture]],
+    dynasty:[['Ród',p.house],['Głowa dynastii',report.head],heir,['Panujący władca',p.name],['Godność',p.title],realm]
+  };
+  for(const key of Object.keys(chapters)){
+    chapters[key]=chapters[key].map(([title,text])=>({date:chronicleDate(p.date),title,text}));
+    for(const event of report.events){
+      const date=chronicleDate(event.date);
+      if(date) chapters[key].push({date,title:event.chronicle?.title||event.type_label,text:event.chronicle?.text||''});
+    }
+  }  const reign={title:p.title.replace(/\s*\([^)]*\)\s*$/,''),start:chronicleDate(p.date),end:null};
+  for(const entry of chapters.dynasty)entry.reign=reign;  sections={
+    home:['Informacje o królestwie','Główny tytuł: '+p.realm,'Władca: '+p.name,'Wiara: '+p.faith+' · Kultura: '+p.culture,'Data raportu: '+p.date],
+    rody:['Statystyki'],
+    drzewo:['Drzewo genealogiczne']
+
+  };
+  navigate();
+}
+slider.onclick=()=>selectPlayer(slider.value==='1'?2:1);
+slider.onkeydown=event=>{
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    selectPlayer(event.key==='ArrowLeft'?1:2);
+  }
+};
+for(const button of document.querySelectorAll('[data-slot]')) button.onclick=()=>selectPlayer(button.dataset.slot);
+const dialog=document.querySelector('dialog');let book='person',offset=0;
+function chronicleDate(value){
+  const months='stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia'.split(' ');
+  const parts=String(value).trim().split(/[.\s/-]+/);
+  if(parts.length!==3)return null;
+  let [day,month,year]=parts;
+  if(day.length>=3)[year,month,day]=parts;
+  if(!Number(month))month=months.indexOf(month)+1;
+  if(!(Number(day)>=1 && Number(day)<=31 && Number(month)>=1 && Number(month)<=12 && Number(year)>0))return null;
+  return [year.padStart(4,'0'),String(month).padStart(2,'0'),day.padStart(2,'0')].join('-');
+}
+function draw(){
+  const player=players['P'+slider.value];
+  const entries=chapters[book].filter(entry=>entry.date).sort((a,b)=>a.date.localeCompare(b.date));
+  const pages=[[],[]],contents=[];
+  const headings=new Map();
+  let period,previousReign;
+  for(const entry of entries){
+    const reign=book==='dynasty'?entry.reign:null;
+    const year=Number(entry.date.slice(0,4)),start=year-year%5;
+    const newChapter=reign && reign!==previousReign;
+    if(newChapter){
+      const startYear=Number(reign.start.slice(0,4));
+      const endLabel=reign.end?Number(reign.end.slice(0,4))+' r.':'obecnie';
+      const heading=reign.title+' · '+startYear+' r. – '+endLabel;
+      headings.set(pages.length,heading);
+      previousReign=reign;
+    }
+    if(period!==start || newChapter){
+      const firstYear=reign?Math.max(start,Number(reign.start.slice(0,4))):(period===undefined?year:start);
+      const lastYear=reign?.end?Math.min(start+5,Number(reign.end.slice(0,4))):start+5;
+      contents.push({label:firstYear+' r. – '+lastYear+' r.',page:pages.length});
+      pages.push([]);
+      period=start;
+    }else if(pages.at(-1).length===3)pages.push([]);
+    pages.at(-1).push(entry);
+  }  const spread=document.querySelector('.spread');
+  spread.replaceChildren();
+  for(let i=offset;i<offset+2;i++){
+    const page=document.createElement('section');
+    page.className='page';
+    spread.append(page);
+    if(i===0){
+      page.classList.add('title-leaf');
+      const crest=document.createElement('img');
+      crest.hidden=!player.crest;if(player.crest)crest.src=player.crest;crest.alt='';
+      page.append(crest);
+      appendText(page,'h3',book==='person'?'Kronika '+player.name:'Kronika rodu '+player.house);
+    }else if(i===1){
+      appendText(page,'h3','Spis treści');
+      for(const item of contents){
+        if(headings.has(item.page))appendText(page,'h4',headings.get(item.page));
+        const link=appendText(page,'button','');
+        appendText(link,'span',item.label);
+        appendText(link,'span','s. '+(item.page+1)).className='page-reference';
+        link.className=book==='dynasty'?'contents-link subchapter':'contents-link';
+        link.onclick=()=>{offset=item.page-item.page%2;draw()};
+      }
+    }else{
+      if(headings.has(i))appendText(page,'h3',headings.get(i)).className='reign-opening';
+      for(const entry of pages[i]||[]){
+        const article=document.createElement('article');
+        page.append(article);
+        const date=appendText(article,'time',entry.date.split('-').reverse().join('.'));
+        date.dateTime=entry.date;
+        appendText(article,'h3',entry.title);
+        if(entry.text)appendText(article,'p',entry.text);
+      }
+    }
+    if(i<pages.length)appendText(page,'span',String(i+1)).className='page-number';
+  }
+  document.querySelector('#folio').textContent=(offset+1)+'–'+Math.min(offset+2,pages.length)+' / '+pages.length;
+  document.querySelector('#prev').disabled=offset===0;
+  document.querySelector('#next').disabled=offset+2>=pages.length;
+  document.querySelector('dialog').scrollTop=0;
+}for(const button of document.querySelectorAll('.book'))button.onclick=()=>{book=button.dataset.id;offset=0;document.querySelector('#book-title').textContent=button.querySelector('strong').textContent;draw();dialog.showModal()};
+document.querySelector('#close').onclick=()=>dialog.close();document.querySelector('#prev').onclick=()=>{offset-=2;draw()};document.querySelector('#next').onclick=()=>{offset+=2;draw()};
+function appendText(parent, tag, text) {
+  const element=document.createElement(tag);
+  element.textContent=text;
+  parent.append(element);
+  return element;
+}
+function navigate(){
+  const id=location.hash.slice(1) || 'home', data=sections[id];
+  document.querySelector('#kroniki').hidden=!!data;
+  const details=document.querySelector('#details');
+  details.hidden=!data;
+  for(const link of document.querySelectorAll('nav a')){
+    if(link.hash==='#'+(data?id:'kroniki'))link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if(!data)return;
+  details.querySelector('h2').textContent=data[0];
+  const box=details.querySelector('.info'),slot='P'+slider.value,p=players[slot],r=reports[slot];
+  box.replaceChildren();
+  if(id==='home'){
+    for(const text of data.slice(1))appendText(box,'p',text);
+    const grid=appendText(box,'div','');grid.className='realm-grid';
+    for(const [role,name,image] of [['Władca',p.title,p.portrait],['Głowa dynastii',r.head,r.headPhoto],['Dziedzic',p.heir,r.heirPhoto]]){
+      const card=appendText(grid,'section','');
+      if(image){const img=document.createElement('img');img.src=image;img.alt='';card.append(img)}
+      appendText(card,'h3',role);appendText(card,'p',name);
+    }
+    appendText(box,'h3','Najnowsze wydarzenia');
+    if(!r.events.length)appendText(box,'p','Brak wydarzeń w raporcie '+slot+'.');
+    for(const event of r.events)appendText(box,'p',[event.date,event.chronicle?.title||event.type_label].filter(Boolean).join(' · '));
+    appendText(box,'h3','Aktualne wojny kampanii');
+    if(!r.wars?.length)appendText(box,'p',Array.isArray(r.wars)?'Brak aktywnych wojen.':'Brak danych o wojnach.');
+    for(const war of r.wars||[])appendText(box,'p',typeof war==='string'?war:war.name);
+  }else if(id==='rody'){
+    appendText(box,'h3','Ród '+p.house+' · raport '+slot+' nr '+r.report);
+    for(const [key,label] of Object.entries({children_born:'Urodzone dzieci',grandchildren_born:'Urodzone wnuki',successions:'Sukcesje',faith_changes:'Zmiany wiary',culture_changes:'Zmiany kultury',wars_declared:'Wypowiedziane wojny',wars_won:'Wygrane wojny',wars_lost:'Przegrane wojny',white_peace:'Białe pokoje',titles_created:'Utworzone tytuły',titles_gained:'Zdobyte tytuły'}))appendText(box,'p',label+': '+(r.stats[key]??'Brak danych'));
+  }else{
+    appendText(box,'h3','Ród '+p.house);
+    const names=new Map(r.members.map(m=>[String(m.id),m.name]));
+    if(!r.members.length)appendText(box,'p','Brak drzewa genealogicznego w raporcie.');
+    for(const member of r.members){
+      const parents=(member.parents||[]).map(id=>names.get(String(id))).filter(Boolean);
+      const row=appendText(box,'div','');
+      if(r.portraits[member.id]){
+        const img=document.createElement('img');img.src=r.portraits[member.id];img.alt='';img.width=64;row.append(img);
+      }
+      appendText(row,'p',member.name+(parents.length?' · rodzice: '+parents.join(', '):''));
+    }
+  }
+}
+loadBookCampaign(players,reports).then(slot=>{
+  selectPlayer(slot);
+  document.querySelector('main').hidden=false;
+  document.querySelector('#loading').hidden=true;
+  window.addEventListener('hashchange',navigate);
+}).catch(error=>{console.error(error);document.querySelector('#loading').textContent='Nie udało się odczytać raportu tej kampanii.';});
+</script></html>

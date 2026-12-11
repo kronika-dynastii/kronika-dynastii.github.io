@@ -1,0 +1,20 @@
+#books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+#books .campaign-card{position:relative;display:grid;gap:12px;align-content:center;min-height:122px;padding:20px 24px 20px 34px;border:1px solid #816347;border-left:7px solid #85434a;background:linear-gradient(112deg,#3b282a,#27231f);color:#f0dfc1;text-decoration:none;box-shadow:inset 4px 0 #29221c}
+#books .campaign-card:nth-child(even){border-left-color:#537a68;background:linear-gradient(112deg,#263a32,#222621)}
+#books .campaign-card strong{font:500 clamp(23px,2.4vw,32px)/1.12 Georgia,serif;overflow-wrap:anywhere}
+#books .campaign-card span{font:600 15px Georgia,serif;color:#e3c48a}
+#books .campaign-card:hover,#books .campaign-card:focus-visible{border-color:#d6b479}
+@media(max-width:680px){body:has(#kampanie:not([hidden])) .hero{padding-block:100px 24px}#books{grid-template-columns:1fr}}
+#books .campaign-card{padding:0;gap:0;align-content:stretch;overflow:hidden;border-radius:4px}
+.card-profile,.card-foot{display:flex;align-items:center;gap:clamp(12px,2vw,24px);padding:20px}
+.card-profile img{flex:none;width:clamp(68px,8vw,90px);height:auto;aspect-ratio:5/6;object-fit:cover;border:1px solid #977749;background:#181b18}
+.card-profile p{color:#d7c8ae;margin-top:6px;line-height:1.35}
+.card-foot{justify-content:space-between;border-top:1px solid #66573e;background:#15171370;padding-block:12px;flex-wrap:wrap}
+.card-foot small,.card-foot time{display:block}.card-foot small{color:#bfb09a;font:13px/1.5 system-ui}.card-foot time{font:16px/1.5 Georgia,serif;color:#f1dfbf;letter-spacing:0}
+#books .campaign-card{grid-template-rows:auto 1fr auto}.card-title{padding:18px 20px 0}.card-rulers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));align-content:start;padding:16px 20px;gap:14px}.card-rulers .card-profile{padding:0;gap:10px;align-items:center}.card-profile small{color:#e4c283;font:600 14px Georgia,serif}.card-rulers img{width:64px}.card-rulers p{margin:3px 0 0;color:#f1dfbf}
+.ruler-arms{position:relative;display:inline-flex;flex:none;margin-right:8px}.ruler-arms .shield{position:absolute;bottom:-3px;right:-10px;width:32px;height:38px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,96% 60%,83% 80%,50% 100%,17% 80%,4% 60%);background:#d7b57b}
+.shield::after{content:"";position:absolute;inset:2px;clip-path:inherit}
+.shield-slezanie::after{background:center/100% 100% no-repeat url("heraldry/dynastia-slezanie.png")}
+.shield-leczyca::after{background:center/100% 100% no-repeat url("heraldry/dynastia-leczyca.png")}
+.shield-wislanie::after{background:center/100% 100% no-repeat url("heraldry/dynastia-wislanie.png")}
+
