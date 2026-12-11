@@ -4,14 +4,14 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 23:46:05",
+    "last_import_at": "2026-12-11 23:47:36",
     "active_wars": [
       {
         "name": "Wojna",
         "attacker": "Najwyższy wódz Gardomir (Śląsk)",
         "defender": "BorzysL_aw",
         "start_date": "10 grudnia 895",
-        "as_of": "1 stycznia 896"
+        "as_of": "1 stycznia 897"
       }
     ]
   },
@@ -222,7 +222,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "896.1.1",
+        "as_of": "897.1.1",
         "members": [
           {
             "id": "22017",
@@ -423,10 +423,10 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "31 sierpnia 895",
+      "report_date": "31 sierpnia 896",
       "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "31 sierpnia 894",
+      "previous_report_date": "31 sierpnia 895",
       "previous_report_number": "26_plus",
       "changes": {},
       "events": [
@@ -512,7 +512,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "896.1.1",
+        "as_of": "897.1.1",
         "members": [
           {
             "id": "22017",
