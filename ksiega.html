@@ -44,14 +44,16 @@ dialog .page,dialog .page *{font-family:Fondamento,Georgia,serif}
 }
 .book::before{outline:1px solid #a2875770;outline-offset:3px}
 .book::after{content:"❦";position:absolute;bottom:8%;color:#dfbf77;font:1.65rem Georgia,serif}
-[hidden]{display:none!important}</style>
+[hidden]{display:none!important}.family-panel{min-width:0}.tree-scroll{max-width:100%;overflow:auto;background:#23241e;border:1px solid #695536;padding:12px}.tree-canvas{position:relative;margin:auto}.tree-canvas svg{position:absolute;inset:0;fill:none;stroke:#c6a363;stroke-width:2}.tree-canvas ul{list-style:none;padding:0;margin:0}.tree-canvas li{position:absolute;width:180px;height:60px;box-sizing:border-box;display:grid;align-content:center;text-align:center;border:1px solid #a48a56;border-top:3px solid #824349;background:#e4d4b4;color:#30251e;border-radius:4px;padding:3px 6px}.tree-canvas strong{overflow:auto;font:600 18px Georgia,serif}.tree-canvas li span{font-size:14px}.tree-reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.tree-canvas li{height:154px;align-content:center;justify-items:center;gap:4px}.tree-canvas li img{display:block;width:76px;height:76px;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid #9e7947}.family-panel+.page-header{margin-top:24px}
+main>div,.info{min-width:0}</style>
 <header><div><a class="portal-brand" href="index.html" aria-label="Kronika Dynastii — strona główna"><img src="logo-kronika-dynastii.png" alt=""><b>Kronika Dynastii</b></a><a class="library-return" href="index.html?widok=biblioteka">Powrót do biblioteki</a></div></header>
 <p id="loading" role="status">Wczytywanie kampanii…</p><main hidden><aside><div class="player-picker"><span>Widok gracza</span><div><button type="button" data-slot="1" aria-label="Pokaż gracza P1">P1</button><button id="player-slot" type="button" role="switch" aria-label="Widok gracza P2" aria-checked="false"></button><button type="button" data-slot="2" aria-label="Pokaż gracza P2">P2</button></div></div><figure><img  alt="Portret Gardomira z CK3"><img  alt="Herb Ślężan"></figure><div class="signature"><small>POSTAĆ GRACZA · P1</small><strong>Gardomir</strong>Najwyższy wódz Śląska</div><nav aria-label="Działy kampanii"><a href="#home">Informacje o królestwie</a><a href="#kroniki">Kroniki</a><a href="#rody">Statystyki</a><a href="#drzewo">Drzewo genealogiczne</a><a id="full-report">Pełne dane kampanii</a></nav></aside>
 <div><div class="banner"><span class="kicker">KAMPANIA</span><h1>Kronika Ślężan</h1></div>
 <article id="kroniki"><h2>Kroniki gracza</h2><div class="shelf"><button class="book" data-id="person"><img  alt=""><strong>Kronika postaci</strong>Gardomir</button><button class="book" data-id="dynasty"><img  alt=""><strong>Kronika dynastii</strong>Ród Ślężan</button></div><p class="scope">Pierwsza księga opisuje życie Gardomira. Druga zbiera panowania kolejnych postaci z tego rodu, którymi grasz w tej kampanii.</p></article>
 <article id="details" hidden><h2></h2><div class="info"></div></article></div></main>
 <dialog aria-labelledby="book-title"><div><h2 id="book-title"></h2><button id="close">Zamknij księgę</button></div><div class="spread"></div><div class="controls"><button id="prev">Poprzednie</button><span id="folio" aria-live="polite"></span><button id="next">Następne</button></div></dialog>
-<script src="biblioteka.js"></script><script src="widok-kampanii.js"></script><script>
+<script src="drzewo.js"></script><script src="biblioteka.js"></script><script src="widok-kampanii.js"></script><script>
 const players={}, reports={};
 const slider = document.querySelector('#player-slot');
 let chapters, sections;
@@ -203,6 +205,7 @@ function navigate(){
     for(const text of data.slice(1))appendText(box,'p',text);
     const grid=appendText(box,'div','');grid.className='realm-grid';
     for(const [role,name,image] of [['Władca',p.title,p.portrait],['Głowa dynastii',r.head,r.headPhoto],['Dziedzic',p.heir,r.heirPhoto]]){
+      if(role==='Głowa dynastii' && r.sameHead)continue;
       const card=appendText(grid,'section','');
       if(image){const img=document.createElement('img');img.src=image;img.alt='';card.append(img)}
       appendText(card,'h3',role);appendText(card,'p',name);
@@ -218,16 +221,10 @@ function navigate(){
     for(const [key,label] of Object.entries({children_born:'Urodzone dzieci',grandchildren_born:'Urodzone wnuki',successions:'Sukcesje',faith_changes:'Zmiany wiary',culture_changes:'Zmiany kultury',wars_declared:'Wypowiedziane wojny',wars_won:'Wygrane wojny',wars_lost:'Przegrane wojny',white_peace:'Białe pokoje',titles_created:'Utworzone tytuły',titles_gained:'Zdobyte tytuły'}))appendText(box,'p',label+': '+(r.stats[key]??'Brak danych'));
   }else{
     appendText(box,'h3','Ród '+p.house);
-    const names=new Map(r.members.map(m=>[String(m.id),m.name]));
-    if(!r.members.length)appendText(box,'p','Brak drzewa genealogicznego w raporcie.');
-    for(const member of r.members){
-      const parents=(member.parents||[]).map(id=>names.get(String(id))).filter(Boolean);
-      const row=appendText(box,'div','');
-      if(r.portraits[member.id]){
-        const img=document.createElement('img');img.src=r.portraits[member.id];img.alt='';img.width=64;row.append(img);
-      }
-      appendText(row,'p',member.name+(parents.length?' · rodzice: '+parents.join(', '):''));
-    }
+    if(!r.members.length){appendText(box,'p','Brak drzewa genealogicznego w raporcie.');return;}
+    const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    box.insertAdjacentHTML('beforeend',familyTreeMarkup(slot,{members:r.members},false,id=>
+      r.portraits[id]?'<img loading="lazy" src="'+escape(r.portraits[id])+'" alt="">':'','',escape));
   }
 }
 loadBookCampaign(players,reports).then(slot=>{

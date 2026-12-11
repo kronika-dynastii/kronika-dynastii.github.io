@@ -42,7 +42,10 @@ async function loadBookCampaign(players,reports){
     players[slot]={name:member?.name || p.character,title:p.character,realm:p.primary_title,
       house:p.house||p.dynasty,faith:p.faith,culture:p.culture,date:player.report_date,
       portrait:pics[p.character_id],crest:knownCrest?'heraldry/dynastia-'+knownCrest+'.png':'',heir:p.heir||'Brak danych'};
-    reports[slot]={head:p.dynasty_head||'Brak danych',headPhoto:pics[p.dynasty_head_id],
+    const sameHead=p.character_id && p.dynasty_head_id
+      ? String(p.character_id)===String(p.dynasty_head_id)
+      : Boolean(p.character && p.dynasty_head && p.character.trim()===p.dynasty_head.trim());
+    reports[slot]={sameHead,head:p.dynasty_head||'Brak danych',headPhoto:pics[p.dynasty_head_id],
       heirPhoto:pics[p.heir_id],events:player.events||[],wars:player.active_wars ?? data.campaign.active_wars,
       portraits:pics,members:player.genealogy?.members||[],report:player.report_number,stats:player.statistics||{}};
   }
