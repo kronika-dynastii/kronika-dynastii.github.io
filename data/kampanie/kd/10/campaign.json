@@ -4,8 +4,16 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 23:44:35",
-    "active_wars": []
+    "last_import_at": "2026-12-11 23:45:56",
+    "active_wars": [
+      {
+        "name": "Wojna",
+        "attacker": "Najwyższy wódz Gardomir (Śląsk)",
+        "defender": "BorzysL_aw",
+        "start_date": "10 grudnia 895",
+        "as_of": "1 stycznia 896"
+      }
+    ]
   },
   "players": {
     "P1": {
@@ -45,6 +53,31 @@
         ]
       },
       "events": [
+        {
+          "event_id": "P1_war_started_2",
+          "player": "P1",
+          "player_slot": "P1",
+          "type": "war_started",
+          "type_label": "Rozpoczęcie wojny",
+          "category": "war",
+          "category_label": "Wojny",
+          "date": "11 grudnia 895",
+          "year": 895,
+          "month": 12,
+          "day": 11,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "war"
+          },
+          "chronicle": {
+            "title": "Rozpoczęcie wojny — Gracz I",
+            "text": "11 grudnia 895 Gracz I rozpoczął udział w wojnie.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
         {
           "event_id": "P1_birth_33582976",
           "player": "P1",
@@ -194,7 +227,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "895.1.1",
+        "as_of": "896.1.1",
         "members": [
           {
             "id": "22017",
@@ -344,6 +377,14 @@
             "parents": [
               "22017"
             ]
+          },
+          {
+            "id": "70241",
+            "name": "Jolanta",
+            "birth": "895.2.25",
+            "parents": [
+              "54380"
+            ]
           }
         ]
       },
@@ -387,10 +428,10 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "31 sierpnia 894",
+      "report_date": "31 sierpnia 895",
       "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "31 sierpnia 893",
+      "previous_report_date": "31 sierpnia 894",
       "previous_report_number": "26_plus",
       "changes": {},
       "events": [
@@ -476,7 +517,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "895.1.1",
+        "as_of": "896.1.1",
         "members": [
           {
             "id": "22017",
@@ -626,12 +667,45 @@
             "parents": [
               "22017"
             ]
+          },
+          {
+            "id": "70241",
+            "name": "Jolanta",
+            "birth": "895.2.25",
+            "parents": [
+              "54380"
+            ]
           }
         ]
       }
     }
   },
   "events": [
+    {
+      "event_id": "P1_war_started_2",
+      "player": "P1",
+      "player_slot": "P1",
+      "type": "war_started",
+      "type_label": "Rozpoczęcie wojny",
+      "category": "war",
+      "category_label": "Wojny",
+      "date": "11 grudnia 895",
+      "year": 895,
+      "month": 12,
+      "day": 11,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "war"
+      },
+      "chronicle": {
+        "title": "Rozpoczęcie wojny — Gracz I",
+        "text": "11 grudnia 895 Gracz I rozpoczął udział w wojnie.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
     {
       "event_id": "P2_birth_16800591",
       "player": "P2",
