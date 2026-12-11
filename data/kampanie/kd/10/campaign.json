@@ -4,7 +4,7 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 23:41:59",
+    "last_import_at": "2026-12-11 23:44:35",
     "active_wars": []
   },
   "players": {
@@ -24,7 +24,7 @@
       },
       "statistics": {
         "children_born": 2,
-        "grandchildren_born": 4,
+        "grandchildren_born": 5,
         "successions": 0,
         "wars_won": 1,
         "white_peace": 0,
@@ -33,12 +33,17 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "10 kwietnia 894",
+      "report_date": "10 kwietnia 895",
       "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "10 kwietnia 893",
+      "previous_report_date": "10 kwietnia 894",
       "previous_report_number": "26_plus",
-      "changes": {},
+      "changes": {
+        "grandchildren_born": [
+          "4",
+          "5"
+        ]
+      },
       "events": [
         {
           "event_id": "P1_birth_33582976",
@@ -189,7 +194,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "894.1.1",
+        "as_of": "895.1.1",
         "members": [
           {
             "id": "22017",
@@ -471,7 +476,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "894.1.1",
+        "as_of": "895.1.1",
         "members": [
           {
             "id": "22017",
