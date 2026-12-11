@@ -46,17 +46,17 @@ dialog .page,dialog .page *{font-family:Fondamento,Georgia,serif}
 .book::after{content:"❦";position:absolute;bottom:8%;color:#dfbf77;font:1.65rem Georgia,serif}
 [hidden]{display:none!important}.family-panel{min-width:0}.tree-scroll{max-width:100%;overflow:auto;background:#23241e;border:1px solid #695536;padding:12px}.tree-canvas{position:relative;margin:auto}.tree-canvas svg{position:absolute;inset:0;fill:none;stroke:#c6a363;stroke-width:2}.tree-canvas ul{list-style:none;padding:0;margin:0}.tree-canvas li{position:absolute;width:180px;height:60px;box-sizing:border-box;display:grid;align-content:center;text-align:center;border:1px solid #a48a56;border-top:3px solid #824349;background:#e4d4b4;color:#30251e;border-radius:4px;padding:3px 6px}.tree-canvas strong{overflow:auto;font:600 18px Georgia,serif}.tree-canvas li span{font-size:14px}.tree-reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .tree-canvas li{height:154px;align-content:center;justify-items:center;gap:4px}.tree-canvas li img{display:block;width:76px;height:76px;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid #9e7947}.family-panel+.page-header{margin-top:24px}
-main>div,.info{min-width:0}</style>
+main>div,.info{min-width:0}aside figure img{pointer-events:none}.player-picker{position:relative;z-index:1}</style>
 <header><div><a class="portal-brand" href="index.html" aria-label="Kronika Dynastii — strona główna"><img src="logo-kronika-dynastii.png" alt=""><b>Kronika Dynastii</b></a><a class="library-return" href="index.html?widok=biblioteka">Powrót do biblioteki</a></div></header>
 <p id="loading" role="status">Wczytywanie kampanii…</p><main hidden><aside><div class="player-picker"><span>Widok gracza</span><div><button type="button" data-slot="1" aria-label="Pokaż gracza P1">P1</button><button id="player-slot" type="button" role="switch" aria-label="Widok gracza P2" aria-checked="false"></button><button type="button" data-slot="2" aria-label="Pokaż gracza P2">P2</button></div></div><figure><img  alt="Portret Gardomira z CK3"><img  alt="Herb Ślężan"></figure><div class="signature"><small>POSTAĆ GRACZA · P1</small><strong>Gardomir</strong>Najwyższy wódz Śląska</div><nav aria-label="Działy kampanii"><a href="#home">Informacje o królestwie</a><a href="#kroniki">Kroniki</a><a href="#rody">Statystyki</a><a href="#drzewo">Drzewo genealogiczne</a><a id="full-report">Pełne dane kampanii</a></nav></aside>
 <div><div class="banner"><span class="kicker">KAMPANIA</span><h1>Kronika Ślężan</h1></div>
-<article id="kroniki"><h2>Kroniki gracza</h2><div class="shelf"><button class="book" data-id="person"><img  alt=""><strong>Kronika postaci</strong>Gardomir</button><button class="book" data-id="dynasty"><img  alt=""><strong>Kronika dynastii</strong>Ród Ślężan</button></div><p class="scope">Pierwsza księga opisuje życie Gardomira. Druga zbiera panowania kolejnych postaci z tego rodu, którymi grasz w tej kampanii.</p></article>
+<article id="kroniki"><h2>Kroniki gracza</h2><h3>Księgi władców</h3><div class="shelf" id="volumes"></div><h3>Księga dynastii</h3><div class="shelf"><button class="book" data-id="dynasty"><img  alt=""><strong>Kronika dynastii</strong>Ród Ślężan</button></div><p class="scope">Pierwsza księga opisuje życie Gardomira. Druga zbiera panowania kolejnych postaci z tego rodu, którymi grasz w tej kampanii.</p></article>
 <article id="details" hidden><h2></h2><div class="info"></div></article></div></main>
 <dialog aria-labelledby="book-title"><div><h2 id="book-title"></h2><button id="close">Zamknij księgę</button></div><div class="spread"></div><div class="controls"><button id="prev">Poprzednie</button><span id="folio" aria-live="polite"></span><button id="next">Następne</button></div></dialog>
 <script src="drzewo.js"></script><script src="biblioteka.js"></script><script src="widok-kampanii.js"></script><script>
 const players={}, reports={};
 const slider = document.querySelector('#player-slot');
-let chapters, sections;
+let chapters, sections, selectedVolume;
 function selectPlayer(value) {
   slider.value = value;
   const slot = 'P'+slider.value;
@@ -70,12 +70,33 @@ function selectPlayer(value) {
   signature.querySelector('small').textContent='POSTAĆ GRACZA · '+slot;
   signature.querySelector('strong').textContent=p.name;
   signature.lastChild.textContent=p.title;
-  for(const button of document.querySelectorAll('.book')) {
+  for(const button of document.querySelectorAll('.book[data-id=dynasty]')) {
     button.querySelector('img').hidden=!p.crest;if(p.crest)button.querySelector('img').src=p.crest;
     button.lastChild.textContent=button.dataset.id==='person'?p.name:'Ród '+p.house;
   }
   document.querySelector('.scope').textContent='Kronika postaci opisuje życie jednego władcy. Kronika dynastii zbiera panowania członków rodu '+p.house+', których prowadzi gracz '+slot+'.';
   const report=reports[slot];
+  const shelf=document.querySelector('#volumes');
+  shelf.replaceChildren();
+  report.volumes.forEach((volume,index)=>{
+    const current=index===report.volumes.length-1;
+    const button=appendText(shelf,'button','');button.className='book';
+    if(volume.portrait || (current && p.portrait)){
+      const img=document.createElement('img');img.src=volume.portrait||p.portrait;img.alt='';button.append(img);
+    }
+    appendText(button,'small','Tom '+(index+1)+(current?' · obecny władca':' · archiwum'));
+    appendText(button,'strong',volume.profile.character);
+    appendText(button,'small','Raporty od '+volume.first+' do '+volume.last);
+    button.onclick=()=>{
+      selectedVolume=volume;book='person';offset=0;
+      const profile=volume.profile;
+      chapters.person=[['Władca',profile.character],['Władztwo',profile.primary_title],['Dziedzic',profile.heir],['Dynastia',profile.house||profile.dynasty],['Wiara',profile.faith],['Kultura',profile.culture]]
+        .filter(([,text])=>text).map(([title,text])=>({date:chronicleDate(volume.last),title,text}));
+      for(const event of volume.events)chapters.person.push({date:chronicleDate(event.date),title:event.chronicle?.title||event.type_label,text:event.chronicle?.text||''});
+      document.querySelector('#book-title').textContent='Tom '+(index+1)+' · '+profile.character;
+      draw();dialog.showModal();
+    };
+  });
   const realm=['Władztwo',p.realm];
   const heir=['Dziedzic',p.heir];
   chapters={
@@ -89,7 +110,13 @@ function selectPlayer(value) {
       if(date) chapters[key].push({date,title:event.chronicle?.title||event.type_label,text:event.chronicle?.text||''});
     }
   }  const reign={title:p.title.replace(/\s*\([^)]*\)\s*$/,''),start:chronicleDate(p.date),end:null};
-  for(const entry of chapters.dynasty)entry.reign=reign;  sections={
+  const reigns=report.volumes.map((v,i)=>({title:v.profile.character,start:chronicleDate(v.first),end:i===report.volumes.length-1?null:chronicleDate(v.last)}));
+  chapters.dynasty=chapters.dynasty.slice(0,6);
+  for(const entry of chapters.dynasty)entry.reign=reigns.at(-1);
+  report.volumes.forEach((v,i)=>{
+    chapters.dynasty.push({date:chronicleDate(v.first),title:'Pierwszy raport w tomie',text:v.profile.character,reign:reigns[i]});
+    for(const e of v.events)chapters.dynasty.push({date:chronicleDate(e.date),title:e.chronicle?.title||e.type_label,text:e.chronicle?.text||'',reign:reigns[i]});
+  });  sections={
     home:['Informacje o królestwie','Główny tytuł: '+p.realm,'Władca: '+p.name,'Wiara: '+p.faith+' · Kultura: '+p.culture,'Data raportu: '+p.date],
     rody:['Statystyki'],
     drzewo:['Drzewo genealogiczne']
@@ -150,9 +177,9 @@ function draw(){
     if(i===0){
       page.classList.add('title-leaf');
       const crest=document.createElement('img');
-      crest.hidden=!player.crest;if(player.crest)crest.src=player.crest;crest.alt='';
+      crest.hidden=!player.crest || (book==='person' && selectedVolume.profile.house!==player.house);if(player.crest)crest.src=player.crest;crest.alt='';
       page.append(crest);
-      appendText(page,'h3',book==='person'?'Kronika '+player.name:'Kronika rodu '+player.house);
+      appendText(page,'h3',book==='person'?'Kronika · '+selectedVolume.profile.character:'Kronika rodu '+player.house);
     }else if(i===1){
       appendText(page,'h3','Spis treści');
       for(const item of contents){
@@ -234,3 +261,4 @@ loadBookCampaign(players,reports).then(slot=>{
   window.addEventListener('hashchange',navigate);
 }).catch(error=>{console.error(error);document.querySelector('#loading').textContent='Nie udało się odczytać raportu tej kampanii.';});
 </script></html>
+

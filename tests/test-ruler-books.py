@@ -1,0 +1,59 @@
+"""Run from the repository root with Playwright and Chrome installed."""
+import copy
+import functools
+import http.server
+import json
+import sys
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path("scripts").resolve()))
+from ruler_books import collect
+
+base = json.loads(Path("data/kampanie/kd/10/campaign.json").read_text("utf-8-sig"))
+archive = {}
+for slot, player in base["players"].items():
+    player["events"] = [{"event_id": slot+"-1", "date": "1 maja 877", "type_label": "Pierwszy wpis "+slot}]
+collect(archive, base)
+latest = copy.deepcopy(base)
+for slot, player in latest["players"].items():
+    player["profile"].update(character="Następca "+slot, character_id="nowy-"+slot)
+    player["report_date"] = "2 maja 878"
+    player["events"].append({"event_id": slot+"-2", "date": player["report_date"], "type_label": "Drugi wpis "+slot})
+collect(archive, latest)
+collect(archive, latest)
+for slot, volumes in archive.items():
+    assert len(volumes)==2 and [len(v["events"]) for v in volumes]==[1,1]
+server=http.server.ThreadingHTTPServer(("127.0.0.1",0),http.server.SimpleHTTPRequestHandler)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(channel="chrome")
+    page=browser.new_page()
+    errors=[]
+    page.on("pageerror",lambda error: errors.append(str(error)))
+    for name,payload in [("campaign.json",latest),("ksiegi.json",archive)]:
+        page.route("**/10/"+name,lambda route,request,payload=payload: route.fulfill(json=payload))
+    page.goto(f"http://127.0.0.1:{server.server_port}/ksiega.html?kampania=slezanie#kroniki")
+    for number in [1,2]:
+        if number==2:
+            page.set_viewport_size({"width":390,"height":844})
+            page.locator('[data-slot="2"]').click()
+        slot="P"+str(number)
+        books=page.locator("#volumes button")
+        books.first.wait_for()
+        assert books.count()==2
+        for index,label,other in [(0,"Pierwszy","Drugi"),(1,"Drugi","Pierwszy")]:
+            books.nth(index).click()
+            content=""
+            while True:
+                content+=page.locator(".spread").inner_text()
+                if page.locator("#next").is_disabled():break
+                page.locator("#next").click()
+            assert label+" wpis "+slot in content and other+" wpis" not in content
+            page.locator("#close").click()
+    assert not errors, errors
+    browser.close()
+server.shutdown()
+print("PASS: P1 i P2, sukcesja, zachowanie wpisow, ponowny import, szeroki i waski ekran.")
+
