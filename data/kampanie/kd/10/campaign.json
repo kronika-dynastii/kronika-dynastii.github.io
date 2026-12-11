@@ -4,7 +4,7 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 23:14:11",
+    "last_import_at": "2026-12-11 23:16:12",
     "active_wars": []
   },
   "players": {
@@ -24,7 +24,7 @@
       },
       "statistics": {
         "children_born": 1,
-        "grandchildren_born": 0,
+        "grandchildren_born": 1,
         "successions": 0,
         "wars_won": 1,
         "white_peace": 0,
@@ -33,12 +33,17 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "10 kwietnia 882",
+      "report_date": "10 kwietnia 883",
       "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "17 lutego 882",
+      "previous_report_date": "10 kwietnia 882",
       "previous_report_number": "26_plus",
-      "changes": {},
+      "changes": {
+        "grandchildren_born": [
+          "0",
+          "1"
+        ]
+      },
       "events": [
         {
           "event_id": "P1_war_won_1",
@@ -140,7 +145,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "882.1.1",
+        "as_of": "883.1.1",
         "members": [
           {
             "id": "22017",
@@ -239,6 +244,22 @@
             "id": "58057",
             "name": "SlezasL_aw",
             "birth": "876.3.14",
+            "parents": [
+              "20223"
+            ]
+          },
+          {
+            "id": "33580369",
+            "name": "Pechna",
+            "birth": "882.11.7",
+            "parents": [
+              "22222"
+            ]
+          },
+          {
+            "id": "16836130",
+            "name": "ZwinisL_awa",
+            "birth": "882.4.13",
             "parents": [
               "20223"
             ]
@@ -347,7 +368,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "882.1.1",
+        "as_of": "883.1.1",
         "members": [
           {
             "id": "22017",
@@ -446,6 +467,22 @@
             "id": "58057",
             "name": "SlezasL_aw",
             "birth": "876.3.14",
+            "parents": [
+              "20223"
+            ]
+          },
+          {
+            "id": "33580369",
+            "name": "Pechna",
+            "birth": "882.11.7",
+            "parents": [
+              "22222"
+            ]
+          },
+          {
+            "id": "16836130",
+            "name": "ZwinisL_awa",
+            "birth": "882.4.13",
             "parents": [
               "20223"
             ]
