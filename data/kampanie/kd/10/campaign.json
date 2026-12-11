@@ -4,7 +4,7 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 23:08:26",
+    "last_import_at": "2026-12-11 23:10:02",
     "active_wars": []
   },
   "players": {
@@ -33,11 +33,11 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "10 kwietnia 881",
-      "report_number": "25",
+      "report_date": "17 lutego 882",
+      "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "10 kwietnia 880",
-      "previous_report_number": "24",
+      "previous_report_date": "10 kwietnia 881",
+      "previous_report_number": "25",
       "changes": {},
       "events": [
         {
@@ -140,7 +140,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "881.1.1",
+        "as_of": "882.1.1",
         "members": [
           {
             "id": "22017",
@@ -347,7 +347,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "881.1.1",
+        "as_of": "882.1.1",
         "members": [
           {
             "id": "22017",
