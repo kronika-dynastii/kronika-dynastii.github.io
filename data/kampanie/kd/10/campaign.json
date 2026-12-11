@@ -4,7 +4,7 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 21:52:01",
+    "last_import_at": "2026-12-11 21:53:34",
     "active_wars": []
   },
   "players": {
@@ -277,17 +277,12 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "31 sierpnia 872",
-      "report_number": "7",
+      "report_date": "31 sierpnia 873",
+      "report_number": "8",
       "house_crest": null,
-      "previous_report_date": "31 sierpnia 871",
-      "previous_report_number": "6",
-      "changes": {
-        "children_born": [
-          "0",
-          "1"
-        ]
-      },
+      "previous_report_date": "31 sierpnia 872",
+      "previous_report_number": "7",
+      "changes": {},
       "events": [],
       "genealogy": {
         "name": "Ślężan",
