@@ -52,3 +52,4 @@
 #profile-content #friends{list-style:none;padding:0}
 #friends li{padding:.65rem 0;border-bottom:1px solid var(--line)}
 #profile-editor label{min-width:0;grid-template-columns:minmax(0,1fr)}
+#friends li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap} #campaign-picker{max-width:min(30rem,94vw);color:var(--ink);background:#22251e;border:1px solid var(--line);padding:1.5rem} #campaign-picker::backdrop{background:#0009} #campaign-picker label{display:grid;gap:.4rem;margin:1rem 0} #campaign-choice{min-width:0;width:100%;font:inherit} #campaign-invite-status{margin-bottom:1rem}
