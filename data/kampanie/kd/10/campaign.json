@@ -4,7 +4,7 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-11 23:45:56",
+    "last_import_at": "2026-12-11 23:46:05",
     "active_wars": [
       {
         "name": "Wojna",
@@ -41,17 +41,12 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "10 kwietnia 895",
+      "report_date": "10 kwietnia 896",
       "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "10 kwietnia 894",
+      "previous_report_date": "10 kwietnia 895",
       "previous_report_number": "26_plus",
-      "changes": {
-        "grandchildren_born": [
-          "4",
-          "5"
-        ]
-      },
+      "changes": {},
       "events": [
         {
           "event_id": "P1_war_started_2",
