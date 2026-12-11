@@ -35,6 +35,13 @@ async function loadBookCampaign(players,reports){
   document.title=campaign.title+' · Kronika Dynastii';
   document.querySelector('.banner h1').textContent=campaign.title;
   document.querySelector('#full-report').href='kronika.html?kampania='+encodeURIComponent(slug);
+  const archivePath=campaign.file.replace(/campaign\.json$/, 'ksiegi.json');
+  const archiveUrl=location.hostname==='kronika-dynastii.github.io'
+    ? 'https://raw.githubusercontent.com/kronika-dynastii/kronika-dynastii.github.io/main/'+new URL(archivePath,location.href).pathname.slice(1)
+    : archivePath;
+  const archiveResponse=await fetch(archiveUrl,{cache:'no-cache'});
+  if(!archiveResponse.ok && archiveResponse.status!==404)throw Error('Nie udało się odczytać półki');
+  const archive=archiveResponse.ok?await archiveResponse.json():{};
   for(const [slot,player] of campaignSlots(data)){
     const p=player.profile, pics=player.portraits || {};
     const member=player.genealogy?.members?.find(m=>String(m.id)===String(p.character_id));
@@ -45,7 +52,16 @@ async function loadBookCampaign(players,reports){
     const sameHead=p.character_id && p.dynasty_head_id
       ? String(p.character_id)===String(p.dynasty_head_id)
       : Boolean(p.character && p.dynasty_head && p.character.trim()===p.dynasty_head.trim());
-    reports[slot]={sameHead,head:p.dynasty_head||'Brak danych',headPhoto:pics[p.dynasty_head_id],
+    const volumes=archive[slot]||[];
+    const id=String(p.character_id||p.character);
+    let current=volumes.at(-1);
+    if(!current || current.id!==id){
+      current={id,first:player.report_date,events:[]};volumes.push(current);
+    }
+    Object.assign(current,{profile:p,last:player.report_date});
+    const seen=new Set(volumes.flatMap(v=>v.events.map(e=>e.event_id)));
+    for(const e of player.events||[])if(!seen.has(e.event_id)){current.events.push(e);seen.add(e.event_id);}
+    reports[slot]={volumes,sameHead,head:p.dynasty_head||'Brak danych',headPhoto:pics[p.dynasty_head_id],
       heirPhoto:pics[p.heir_id],events:player.events||[],wars:player.active_wars ?? data.campaign.active_wars,
       portraits:pics,members:player.genealogy?.members||[],report:player.report_number,stats:player.statistics||{}};
   }
