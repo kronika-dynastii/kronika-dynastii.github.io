@@ -1,0 +1,54 @@
+function campaignSlots(data) {
+  return Object.entries(data?.players || {}).filter(([,player]) => player?.profile?.character);
+}
+
+function campaignCard(campaign,data) {
+  const link=document.createElement('a');
+  link.className='campaign-card';
+  link.href='ksiega.html?kampania='+encodeURIComponent(campaign.slug);
+  const heading=document.createElement('h3');
+  heading.textContent=campaign.title;
+  link.append(heading);
+  for(const [slot,player] of campaignSlots(data)){
+    const row=document.createElement('div');
+    const portrait=player.portraits?.[player.profile.character_id];
+    if(portrait){
+      const img=document.createElement('img');
+      img.src=portrait; img.alt=''; img.width=56; img.height=68;
+      img.style.objectFit='cover'; row.append(img);
+    }
+    row.append(' '+slot+' · '+player.profile.character);
+    link.append(row);
+  }
+  link.append('Otwórz kronikę');
+  return link;
+}
+
+async function loadBookCampaign(players,reports){
+  const slug=new URLSearchParams(location.search).get('kampania');
+  const campaign=(await loadCampaignCatalog()).find(entry=>entry.slug===slug);
+  if(!campaign) throw Error('Brak kampanii');
+  const response=await fetch(campaign.file,{cache:'no-cache'});
+  if(!response.ok) throw Error('Brak raportu');
+  const data=await response.json();
+  if(data.schema!==2 || campaignKey(data)!==String(campaign.id)) throw Error('Inna kampania');
+  document.title=campaign.title+' · Kronika Dynastii';
+  document.querySelector('.banner h1').textContent=campaign.title;
+  document.querySelector('#full-report').href='kronika.html?kampania='+encodeURIComponent(slug);
+  for(const [slot,player] of campaignSlots(data)){
+    const p=player.profile, pics=player.portraits || {};
+    const member=player.genealogy?.members?.find(m=>String(m.id)===String(p.character_id));
+    const knownCrest={'Ślężan':'slezanie','Wiślan':'wislanie','Łęczycy':'leczyca'}[p.house];
+    players[slot]={name:member?.name || p.character,title:p.character,realm:p.primary_title,
+      house:p.house||p.dynasty,faith:p.faith,culture:p.culture,date:player.report_date,
+      portrait:pics[p.character_id],crest:knownCrest?'heraldry/dynastia-'+knownCrest+'.png':'',heir:p.heir||'Brak danych'};
+    reports[slot]={head:p.dynasty_head||'Brak danych',headPhoto:pics[p.dynasty_head_id],
+      heirPhoto:pics[p.heir_id],events:player.events||[],wars:player.active_wars ?? data.campaign.active_wars,
+      portraits:pics,members:player.genealogy?.members||[],report:player.report_number,stats:player.statistics||{}};
+  }
+  const slots=Object.keys(players);
+  if(!slots.length)throw Error('Brak raportu gracza');
+  document.querySelector('.player-picker').hidden=slots.length<2;
+  return slots[0].slice(1);
+}
+

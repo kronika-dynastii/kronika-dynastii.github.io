@@ -65,19 +65,22 @@ onAuthStateChanged(auth, user => {
   shelf.hidden = true;
   menu.open = false;
   menu.hidden = !user;
+  const libraryRoute = new URLSearchParams(location.search).get('widok') === 'biblioteka';
+  document.body.classList.toggle('library-view',libraryRoute);
   const destination = location.hash;
   const profileRoute = ['#profil', '#ustawienia'].includes(destination);
   if (profileRoute) history.replaceState(null, '', location.pathname + location.search);
   if (!user) {
-    if (profileRoute && !account.open) openAccount(byId('account-open'));
+    if ((profileRoute || libraryRoute) && !account.open) openAccount(byId('account-open'));
     byId('account-open').textContent = 'Zaloguj / Zarejestruj';
     return;
   }
   renderName(user);
   if (!registering && account.open) account.close();
   if (destination === '#ustawienia') location.replace('profil.html');
-  else if (destination === '#profil') showLibrary();
+  else if (destination === '#profil' || libraryRoute) showLibrary();
   books.textContent = 'Wczytywanie kampanii…';
+  const snapshots = new Map();
   let shared = new Set();
   let assigned = new Set(), reported = new Set();
   let dbFailed = false, reportFailed = false, dbReady = false, reportsReady = false;
@@ -86,10 +89,7 @@ onAuthStateChanged(auth, user => {
     books.replaceChildren();
     for (const campaign of KD_LIBRARY) {
       if (!shared.has(campaign.slug) && !assigned.has(campaign.slug) && !reported.has(campaign.slug)) continue;
-      const link = document.createElement('a');
-      link.textContent = campaign.title;
-      link.href = 'kronika.html?kampania=' + encodeURIComponent(campaign.slug);
-      books.append(link);
+      books.append(campaignCard(campaign,snapshots.get(campaign.slug)));
     }
     if (dbFailed || reportFailed) books.append(' Nie udało się odczytać części biblioteki.');
     else if (!books.childElementCount) books.textContent = dbReady && reportsReady ? 'Nie masz jeszcze przypisanych kampanii.' : 'Wczytywanie kampanii…';
@@ -119,6 +119,7 @@ onAuthStateChanged(auth, user => {
       if (!response.ok) throw new Error('Błąd odczytu raportu');
       const data = await response.json();
       if (data.schema !== 2 || campaignKey(data) !== String(campaign.id)) throw new Error('Inna kampania');
+      snapshots.set(campaign.slug,data);
       return matchesProfile(code, data.profile_participants);
     }));
     if (auth.currentUser?.uid !== user.uid) return;
@@ -137,7 +138,7 @@ onAuthStateChanged(auth, user => {
   }
   refreshReports();
 });
-byId('choose').onclick = () => auth.currentUser ? showLibrary() : gate.showModal();
+byId('choose').onclick = () => auth.currentUser ? location.assign('index.html?widok=biblioteka') : gate.showModal();
 byId('account-open').onclick = event => auth.currentUser ? showLibrary() : openAccount(event.currentTarget);
 window.addEventListener('kd-auth-submit', async () => {
   const button = byId('account-submit');
