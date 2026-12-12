@@ -136,7 +136,7 @@ function chronicleDate(value){
 // Each rule lists personal-only events followed by events recorded in both books.
 const eventRules=new Map();
 for(const [category,personal,shared] of [
-  ['Rodzina',['child_born','grandchild_born','child_married','child_died','grandchild_died','spouse_died'],[]],
+  ['Rodzina',['married','child_born','grandchild_born','child_married','child_died','grandchild_died','spouse_died'],[]],
   ['Sukcesja',[],['succession','heir_died','heir_changed','dynasty_head_changed']],
   ['Wojny',['war_started','war_ended','war_won','war_lost','white_peace','war_as_ally','war_as_attacker','war_as_defender'],[]],
   ['Władztwo',[],['primary_title_changed','title_gained','title_created','title_granted','title_lost','territory_gained','territory_lost','rank_promoted','rank_demoted']],
@@ -150,6 +150,7 @@ function bookEvents(volume,kind){
   const entries=[];
   for(const event of volume.events){
     const rule=eventRules.get(event.type);
+    if(event.attributes?.between_rulers)continue;
     if(!rule || event.is_test || (kind==='dynasty' && !rule.shared))continue;
     entries.push({date:chronicleDate(event.date),title:event.chronicle?.title||event.type_label,
       text:event.chronicle?.text||'',category:rule.category,indexed:true});
@@ -256,13 +257,20 @@ function navigate(){
     }
     appendText(box,'h3','Najnowsze wydarzenia');
     if(!r.events.length)appendText(box,'p','Brak wydarzeń w raporcie '+slot+'.');
-    for(const event of r.events)appendText(box,'p',[event.date,event.chronicle?.title||event.type_label].filter(Boolean).join(' · '));
+    const recent=[...r.events].sort((a,b)=>(chronicleDate(b.date)||'').localeCompare(chronicleDate(a.date)||''));
+    for(const event of recent){
+      const summary=event.attributes?.source==='report_delta'?event.chronicle?.text:'';
+      appendText(box,'p',[event.date,event.chronicle?.title||event.type_label,summary].filter(Boolean).join(' · '));
+    }
     appendText(box,'h3','Aktualne wojny kampanii');
     if(!r.wars?.length)appendText(box,'p',Array.isArray(r.wars)?'Brak aktywnych wojen.':'Brak danych o wojnach.');
     for(const war of r.wars||[])appendText(box,'p',typeof war==='string'?war:war.name);
   }else if(id==='rody'){
-    appendText(box,'h3','Ród '+p.house+' · raport '+slot+' nr '+r.report);
-    for(const [key,label] of Object.entries({children_born:'Urodzone dzieci',grandchildren_born:'Urodzone wnuki',successions:'Sukcesje',faith_changes:'Zmiany wiary',culture_changes:'Zmiany kultury',wars_declared:'Wypowiedziane wojny',wars_won:'Wygrane wojny',wars_lost:'Przegrane wojny',white_peace:'Białe pokoje',titles_created:'Utworzone tytuły',titles_gained:'Zdobyte tytuły'}))appendText(box,'p',label+': '+(r.stats[key]??'Brak danych'));
+    appendText(box,'h3','Ród '+p.house+' · raport '+slot+' · '+p.date+(r.report==='26_plus'?' · raport 26 lub późniejszy':' · nr '+r.report));
+    for(const [key,label] of Object.entries({children_born:'Urodzone dzieci',grandchildren_born:'Urodzone wnuki',successions:'Sukcesje',faith_changes:'Zmiany wiary',culture_changes:'Zmiany kultury',marriages:'Małżeństwa władcy',children_married:'Małżeństwa dzieci',child_deaths:'Zgony dzieci',grandchild_deaths:'Zgony wnuków',
+      spouse_deaths:'Zgony małżonków',heir_deaths:'Zgony dziedziców',wars_started:'Rozpoczęte wojny',wars_ended:'Zakończone wojny',
+      rank_promotions:'Awanse rangi',rank_demotions:'Spadki rangi',titles_granted:'Nadane tytuły',titles_lost:'Utracone tytuły',primary_title_changes:'Zmiany głównego tytułu',
+      imprisonments:'Uwięzienia',prison_releases:'Zwolnienia z więzienia',council_appointments:'Wejścia do rady',council_departures:'Odejścia z rady',wars_won:'Wygrane wojny',wars_lost:'Przegrane wojny',white_peace:'Białe pokoje',titles_created:'Utworzone tytuły',titles_gained:'Zdobyte tytuły'}))appendText(box,'p',label+': '+(r.stats[key]??'Brak danych'));
   }else{
     appendText(box,'h3','Ród '+p.house);
     if(!r.members.length){appendText(box,'p','Brak drzewa genealogicznego w raporcie.');return;}
@@ -276,6 +284,24 @@ loadBookCampaign(players,reports).then(slot=>{
   document.querySelector('main').hidden=false;
   document.querySelector('#loading').hidden=true;
   window.addEventListener('hashchange',navigate);
+  let refreshing=false;
+  async function refreshCampaign(){
+    if(document.hidden || dialog.open || refreshing)return;
+    refreshing=true;
+    try{
+      const latestPlayers={},latestReports={};
+      const first=await loadBookCampaign(latestPlayers,latestReports);
+      if(dialog.open)return;
+      const slot='P'+slider.value;
+      if(JSON.stringify(latestReports)===JSON.stringify(reports) && JSON.stringify(latestPlayers)===JSON.stringify(players))return;
+      Object.assign(players,latestPlayers);
+      Object.assign(reports,latestReports);
+      selectPlayer(latestPlayers[slot]?slider.value:first);
+    }catch(error){console.warn('Oczekiwanie na kolejny odczyt kampanii',error)}
+    finally{refreshing=false}
+  }
+  setInterval(refreshCampaign,60000);
+  document.addEventListener('visibilitychange',refreshCampaign);
 }).catch(error=>{console.error(error);document.querySelector('#loading').textContent='Nie udało się odczytać raportu tej kampanii.';});
 </script></html>
 

@@ -9,6 +9,52 @@ def git(*args):
     return subprocess.check_output(["git", *args])
 
 
+MONTHS = "stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia".split()
+
+
+def report_day(value):
+    parts = str(value).split()
+    if len(parts) == 3 and parts[1] in MONTHS and parts[0].isdigit() and parts[2].isdigit():
+        return int(parts[2]), MONTHS.index(parts[1])+1, int(parts[0])
+    return ()
+
+
+COUNTERS = {
+    "grandchildren_born": ("grandchild_born", "Narodziny wnuków"),
+    "children_married": ("child_married", "Małżeństwa dzieci"),
+    "child_deaths": ("child_died", "Zgony dzieci"),
+    "grandchild_deaths": ("grandchild_died", "Zgony wnuków"),
+    "marriages": ("married", "Małżeństwa władcy"),
+    "spouse_deaths": ("spouse_died", "Zgony małżonków"),
+    "heir_deaths": ("heir_died", "Zgony dziedziców"),
+    "faith_changes": ("faith_changed", "Zmiany wiary"),
+    "culture_changes": ("culture_changed", "Zmiany kultury"),
+    "titles_created": ("title_created", "Utworzone tytuły"),
+    "titles_gained": ("title_gained", "Zdobyte tytuły"),
+    "wars_won": ("war_won", "Wygrane wojny"),
+    "wars_lost": ("war_lost", "Przegrane wojny"),
+    "successions": ("succession", "Sukcesja"),
+}
+
+
+def report_changes(slot, player, previous, events):
+    """Use report dates for undated changes, never infer an exact event date."""
+    for field, (kind, label) in COUNTERS.items():
+        before = previous.get("statistics", {}).get(field)
+        after = player.get("statistics", {}).get(field)
+        if not isinstance(before, int) or not isinstance(after, int) or after <= before:
+            continue
+        if any(event.get("type") == kind and report_day(previous["last"]) < report_day(event.get("date")) <= report_day(player["report_date"]) for event in events):
+            continue
+        date = player["report_date"]
+        yield {
+            "event_id": f"{slot}:counter:{field}:{date}", "type": kind, "date": date,
+            "type_label": label, "attributes": {"source": "report_delta", "between_rulers": previous["id"] != str(player["profile"]["character_id"]) and kind != "succession"},
+            "chronicle": {"title": label + " · stan z raportu",
+                          "text": f"Od raportu z {previous['last']} licznik wzrósł z {before} do {after}. Dokładna data zdarzenia jest nieznana."},
+        }
+
+
 def collect(archive, data):
     for slot, player in data["players"].items():
         profile = player.get("profile") or {}
@@ -16,6 +62,9 @@ def collect(archive, data):
         if not identifier:
             continue
         volumes = archive.setdefault(slot, [])
+        prior = volumes[-1] if volumes else None
+        if prior and report_day(player["report_date"]) < report_day(prior["last"]):
+            continue
         if not volumes or volumes[-1]["id"] != identifier:
             volumes.append({"id": identifier, "first": player["report_date"], "events": []})
         volume = volumes[-1]
@@ -26,7 +75,14 @@ def collect(archive, data):
         events = list(player.get("events", []))
         seen = {e["event_id"] for v in volumes for e in v["events"]}
         incoming_types = {e.get("type") for e in events if e["event_id"] not in seen}
-        if isinstance(number, int) and isinstance(previous_number, int) and number > previous_number:
+        day = report_day(player["report_date"])
+        last_day = report_day(volume.get("last"))
+        numbered = number is not None and previous_number is not None
+        newer = number > previous_number if numbered else day > last_day and bool(last_day)
+        if prior and day > report_day(prior["last"]):
+            events.extend(report_changes(slot, player, prior, events.copy()))
+        volume["statistics"] = player.get("statistics", {})
+        if newer:
             for field, event_type, label in [
                 ("heir", "heir_changed", "Zmiana dziedzica"),
                 ("dynasty_head", "dynasty_head_changed", "Zmiana głowy dynastii"),
@@ -35,7 +91,7 @@ def collect(archive, data):
                 old, new = previous.get(key), profile.get(key)
                 if old and new and str(old) != str(new) and event_type not in incoming_types:
                     events.append({
-                        "event_id": f"{slot}:report:{number}:{identifier}:{event_type}",
+                        "event_id": f"{slot}:report:{number if numbered else day}:{identifier}:{event_type}",
                         "type": event_type, "date": player["report_date"], "type_label": label,
                         "chronicle": {"title": label, "text": (
                             f'W poprzednim raporcie: {previous.get(field) or old}. '

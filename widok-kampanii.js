@@ -28,7 +28,8 @@ async function loadBookCampaign(players,reports){
   const slug=new URLSearchParams(location.search).get('kampania');
   const campaign=(await loadCampaignCatalog()).find(entry=>entry.slug===slug);
   if(!campaign) throw Error('Brak kampanii');
-  const response=await fetch(campaign.file,{cache:'no-cache'});
+  const version='?v='+Date.now();
+  const response=await fetch(campaign.file+version,{cache:'no-store'});
   if(!response.ok) throw Error('Brak raportu');
   const data=await response.json();
   if(data.schema!==2 || campaignKey(data)!==String(campaign.id)) throw Error('Inna kampania');
@@ -39,11 +40,18 @@ async function loadBookCampaign(players,reports){
   const archiveUrl=location.hostname==='kronika-dynastii.github.io'
     ? 'https://raw.githubusercontent.com/kronika-dynastii/kronika-dynastii.github.io/main/'+new URL(archivePath,location.href).pathname.slice(1)
     : archivePath;
-  const archiveResponse=await fetch(archiveUrl,{cache:'no-cache'});
+  let archiveResponse;
+  try {
+    archiveResponse=await fetch(archiveUrl+version,{cache:'no-store'});
+    if(!archiveResponse.ok)throw Error('Archiwum niedostępne');
+  }catch{
+    archiveResponse=await fetch(archivePath+version,{cache:'no-store'});
+  }
   if(!archiveResponse.ok && archiveResponse.status!==404)throw Error('Nie udało się odczytać półki');
   const archive=archiveResponse.ok?await archiveResponse.json():{};
+  const campaignPortraits=Object.assign({},...campaignSlots(data).map(([,player])=>player.portraits||{}));
   for(const [slot,player] of campaignSlots(data)){
-    const p=player.profile, pics=player.portraits || {};
+    const p=player.profile, pics={...campaignPortraits,...player.portraits};
     const member=player.genealogy?.members?.find(m=>String(m.id)===String(p.character_id));
     const knownCrest={'Ślężan':'slezanie','Wiślan':'wislanie','Łęczycy':'leczyca'}[p.house];
     players[slot]={name:member?.name || p.character,title:p.character,realm:p.primary_title,
@@ -62,7 +70,7 @@ async function loadBookCampaign(players,reports){
     const seen=new Set(volumes.flatMap(v=>v.events.map(e=>e.event_id)));
     for(const e of player.events||[])if(!seen.has(e.event_id)){current.events.push(e);seen.add(e.event_id);}
     reports[slot]={volumes,sameHead,head:p.dynasty_head||'Brak danych',headPhoto:pics[p.dynasty_head_id],
-      heirPhoto:pics[p.heir_id],events:player.events||[],wars:player.active_wars ?? data.campaign.active_wars,
+      heirPhoto:pics[p.heir_id],events:volumes.flatMap(v=>v.events).filter(e=>!e.is_test),wars:player.active_wars ?? data.campaign.active_wars,
       portraits:pics,members:player.genealogy?.members||[],report:player.report_number,stats:player.statistics||{}};
   }
   const slots=Object.keys(players);

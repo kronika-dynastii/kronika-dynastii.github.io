@@ -14,10 +14,12 @@ from ruler_books import collect
 base = json.loads(Path("data/kampanie/kd/10/campaign.json").read_text("utf-8-sig"))
 archive = {}
 for slot, player in base["players"].items():
+    player["report_date"]="1 maja 877"
     player["events"] = [{"event_id": slot+"-1", "type":"child_born","date": "1 maja 877", "type_label": "Pierwszy wpis "+slot}]
 collect(archive, base)
 latest = copy.deepcopy(base)
 for slot, player in latest["players"].items():
+    player["report_number"]="26_plus"
     player["profile"].update(character="Następca "+slot, character_id="nowy-"+slot)
     player["report_date"] = "2 maja 878"
     player["events"].append({"event_id": slot+"-2", "type":"succession","date": player["report_date"], "type_label": "Drugi wpis "+slot})
@@ -28,7 +30,9 @@ for slot, volumes in archive.items():
 # Two reports for the same ruler can document a new heir and a new dynasty head.
 changes = copy.deepcopy(latest)
 for slot, player in changes["players"].items():
-    player["report_number"] = str(int(player["report_number"]) + 1)
+    player["report_number"] = "26_plus"
+    player["report_date"]="3 maja 878"
+    player["statistics"]["grandchildren_born"]+=1
     player["profile"].update(heir_id="901", heir="Nowy dziedzic", dynasty_head_id="902", dynasty_head="Nowa głowa")
     player["events"].extend([
         {"event_id": slot+"-council", "type":"council_joined", "date":player["report_date"], "type_label":"Wejście do rady"},
@@ -37,7 +41,7 @@ for slot, player in changes["players"].items():
 collect(archive, changes)
 collect(archive, changes)
 for slot, volumes in archive.items():
-    for kind in ["heir_changed", "dynasty_head_changed"]:
+    for kind in ["heir_changed", "dynasty_head_changed","grandchild_born"]:
         assert sum(e.get("type")==kind for e in volumes[-1]["events"])==1
 latest=changes
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),http.server.SimpleHTTPRequestHandler)
@@ -48,7 +52,7 @@ with sync_playwright() as pw:
     errors=[]
     page.on("pageerror",lambda error: errors.append(str(error)))
     for name,payload in [("campaign.json",latest),("ksiegi.json",archive)]:
-        page.route("**/10/"+name,lambda route,request,payload=payload: route.fulfill(json=payload))
+        page.route("**/10/"+name+"*",lambda route,request,payload=payload: route.fulfill(json=payload))
     page.goto(f"http://127.0.0.1:{server.server_port}/ksiega.html?kampania=slezanie#kroniki")
     for number in [1,2]:
         if number==2:
