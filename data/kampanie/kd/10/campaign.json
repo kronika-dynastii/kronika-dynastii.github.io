@@ -4,7 +4,7 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-12 00:19:27",
+    "last_import_at": "2026-12-12 00:19:35",
     "active_wars": []
   },
   "players": {
@@ -628,10 +628,10 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "31 sierpnia 905",
+      "report_date": "31 sierpnia 906",
       "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "31 sierpnia 904",
+      "previous_report_date": "31 sierpnia 905",
       "previous_report_number": "26_plus",
       "changes": {},
       "events": [
