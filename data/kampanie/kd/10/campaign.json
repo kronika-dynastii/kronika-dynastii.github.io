@@ -4,16 +4,8 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-12 00:17:36",
-    "active_wars": [
-      {
-        "name": "Wojna",
-        "attacker": "Najwyższy wódz Gardomir (Śląsk)",
-        "defender": "KrzesL_aw",
-        "start_date": "16 czerwca 904",
-        "as_of": "1 stycznia 905"
-      }
-    ]
+    "last_import_at": "2026-12-12 00:19:27",
+    "active_wars": []
   },
   "players": {
     "P1": {
@@ -32,21 +24,34 @@
       },
       "statistics": {
         "children_born": 2,
-        "grandchildren_born": 10,
+        "grandchildren_born": 11,
         "successions": 0,
-        "wars_won": 2,
+        "wars_won": 3,
         "white_peace": 0,
-        "titles_gained": 2,
+        "titles_gained": 3,
         "titles_created": 0,
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "10 kwietnia 905",
+      "report_date": "10 kwietnia 906",
       "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "10 kwietnia 904",
+      "previous_report_date": "10 kwietnia 905",
       "previous_report_number": "26_plus",
-      "changes": {},
+      "changes": {
+        "grandchildren_born": [
+          "10",
+          "11"
+        ],
+        "wars_won": [
+          "2",
+          "3"
+        ],
+        "titles_gained": [
+          "2",
+          "3"
+        ]
+      },
       "events": [
         {
           "event_id": "P1_war_won_3",
@@ -372,7 +377,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "905.1.1",
+        "as_of": "906.1.1",
         "members": [
           {
             "id": "22017",
@@ -570,6 +575,15 @@
             "birth": "903.4.26",
             "parents": [
               "22222"
+            ]
+          },
+          {
+            "id": "77329",
+            "name": "MirosL_aw",
+            "birth": "905.4.26",
+            "parents": [
+              "16836130",
+              "33582976"
             ]
           }
         ]
@@ -703,7 +717,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "905.1.1",
+        "as_of": "906.1.1",
         "members": [
           {
             "id": "22017",
@@ -901,6 +915,15 @@
             "birth": "903.4.26",
             "parents": [
               "22222"
+            ]
+          },
+          {
+            "id": "77329",
+            "name": "MirosL_aw",
+            "birth": "905.4.26",
+            "parents": [
+              "16836130",
+              "33582976"
             ]
           }
         ]
