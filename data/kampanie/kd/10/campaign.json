@@ -4,14 +4,14 @@
     "id": 10,
     "name": "test ślężan",
     "created_at": "2026-12-04 22:35:11",
-    "last_import_at": "2026-12-12 00:01:08",
+    "last_import_at": "2026-12-12 00:04:01",
     "active_wars": [
       {
         "name": "Wojna",
         "attacker": "Najwyższy wódz Gardomir (Śląsk)",
         "defender": "Kocel",
         "start_date": "20 listopada 899",
-        "as_of": "1 stycznia 900"
+        "as_of": "1 stycznia 901"
       }
     ]
   },
@@ -22,8 +22,8 @@
         "character_id": "19797",
         "dynasty_head": "Najwyższy wódz Gardomir (Śląsk)",
         "dynasty_head_id": "19797",
-        "heir": "Uniedrog",
-        "heir_id": "22017",
+        "heir": "Gardomir",
+        "heir_id": "16845186",
         "dynasty": "Ślężan",
         "house": "Ślężan",
         "primary_title": "Śląsk",
@@ -32,7 +32,7 @@
       },
       "statistics": {
         "children_born": 2,
-        "grandchildren_born": 6,
+        "grandchildren_born": 7,
         "successions": 0,
         "wars_won": 2,
         "white_peace": 0,
@@ -41,12 +41,17 @@
         "faith_changes": 0,
         "culture_changes": 0
       },
-      "report_date": "10 kwietnia 900",
+      "report_date": "10 kwietnia 901",
       "report_number": "26_plus",
       "house_crest": null,
-      "previous_report_date": "10 kwietnia 899",
+      "previous_report_date": "10 kwietnia 900",
       "previous_report_number": "26_plus",
-      "changes": {},
+      "changes": {
+        "grandchildren_born": [
+          "6",
+          "7"
+        ]
+      },
       "events": [
         {
           "event_id": "P1_war_started_3",
@@ -297,7 +302,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "900.1.1",
+        "as_of": "901.1.1",
         "members": [
           {
             "id": "22017",
@@ -462,6 +467,14 @@
             "birth": "897.1.13",
             "parents": [
               "22017"
+            ]
+          },
+          {
+            "id": "16803440",
+            "name": "Magdalena",
+            "birth": "900.5.11",
+            "parents": [
+              "22222"
             ]
           }
         ]
@@ -595,7 +608,7 @@
       ],
       "genealogy": {
         "name": "Ślężan",
-        "as_of": "900.1.1",
+        "as_of": "901.1.1",
         "members": [
           {
             "id": "22017",
@@ -760,6 +773,14 @@
             "birth": "897.1.13",
             "parents": [
               "22017"
+            ]
+          },
+          {
+            "id": "16803440",
+            "name": "Magdalena",
+            "birth": "900.5.11",
+            "parents": [
+              "22222"
             ]
           }
         ]
