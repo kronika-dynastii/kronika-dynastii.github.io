@@ -2,7 +2,7 @@ function campaignSlots(data) {
   return Object.entries(data?.players || {}).filter(([,player]) => player?.profile?.character);
 }
 
-function campaignCard(campaign,data) {
+function campaignCard(campaign,data,names={}) {
   const link=document.createElement('a');
   link.className='campaign-card';
   link.href='ksiega.html?kampania='+encodeURIComponent(campaign.slug);
@@ -11,17 +11,52 @@ function campaignCard(campaign,data) {
   link.append(heading);
   for(const [slot,player] of campaignSlots(data)){
     const row=document.createElement('div');
-    const portrait=player.portraits?.[player.profile.character_id];
+    const id=player.profile.character_id;
+    const portrait=id && (player.portraits?.[id] || campaignSlots(data).map(([,other])=>other.portraits?.[id]).find(Boolean));
     if(portrait){
       const img=document.createElement('img');
       img.src=portrait; img.alt=''; img.width=56; img.height=68;
       img.style.objectFit='cover'; row.append(img);
     }
-    row.append(' '+slot+' · '+player.profile.character);
+    row.append(' '+(names[slot]||slot)+' · '+player.profile.character);
     link.append(row);
   }
   link.append('Otwórz kronikę');
   return link;
+}
+
+async function campaignCrest(player) {
+  const design = player.house_crest;
+  const house = player.profile.house || player.profile.dynasty;
+  if (design?.design === 'piast-eagle-red') return 'heraldry/piast-eagle-red.png';
+  if (design === 'rurikid-blue-yellow') return 'herb-rurykowicz.png';
+  if (design == null) {
+    const historic = new Map([['Ślężan','slezanie'],['Wiślan','wislanie'],['Łęczycy','leczyca']]);
+    if (historic.has(house)) return 'heraldry/dynastia-'+historic.get(house)+'.png';
+    if (['Rurykowicz','Rurikid'].includes(house)) return 'herb-rurykowicz.png';
+    return '';
+  }
+  const color = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+  if (!color(design.background)) return '';
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  if (design.emblem) {
+    const masks = ['ce_rurikid','ce_ordinary_chevron_3','ce_ordinary_cross_5',
+                   'ce_ordinary_cross_4','ce_ordinary_bend_sinister_5'];
+    if (!masks.includes(design.emblem) || !color(design.foreground)) return '';
+    const img = new Image();
+    img.src = 'heraldry/'+design.emblem+'.png';
+    try { await img.decode(); } catch { return ''; }
+    ctx.drawImage(img, 0, 0, 256, 256);
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = design.foreground;
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.globalCompositeOperation = 'destination-over';
+  }
+  ctx.fillStyle = design.background;
+  ctx.fillRect(0, 0, 256, 256);
+  return canvas.toDataURL();
 }
 
 async function loadBookCampaign(players,reports){
@@ -53,23 +88,36 @@ async function loadBookCampaign(players,reports){
   for(const [slot,player] of campaignSlots(data)){
     const p=player.profile, pics={...campaignPortraits,...player.portraits};
     const member=player.genealogy?.members?.find(m=>String(m.id)===String(p.character_id));
-    const knownCrest={'Ślężan':'slezanie','Wiślan':'wislanie','Łęczycy':'leczyca'}[p.house];
+    const crest = await campaignCrest(player);
     players[slot]={name:member?.name || p.character,title:p.character,realm:p.primary_title,
       house:p.house||p.dynasty,faith:p.faith,culture:p.culture,date:player.report_date,
-      portrait:pics[p.character_id],crest:knownCrest?'heraldry/dynastia-'+knownCrest+'.png':'',heir:p.heir||'Brak danych'};
+      portrait:pics[p.character_id],crest,heir:p.heir||'Brak danych'};
     const sameHead=p.character_id && p.dynasty_head_id
       ? String(p.character_id)===String(p.dynasty_head_id)
       : Boolean(p.character && p.dynasty_head && p.character.trim()===p.dynasty_head.trim());
-    const volumes=archive[slot]||[];
+    const index=new Map((player.events||[]).filter(e=>e.event_id).map(e=>[e.event_id,e]));
+    const volumes=player.volumes?.length ? player.volumes.map(v=>({
+      ...v,events:v.event_ids.map(key=>index.get(key)).filter(Boolean)
+    })) : archive[slot]||[];
     const id=String(p.character_id||p.character);
     let current=volumes.at(-1);
     if(!current || current.id!==id){
       current={id,first:player.report_date,events:[]};volumes.push(current);
     }
     Object.assign(current,{profile:p,last:player.report_date});
+    // Update corrected events in their original volume, including after succession.
+    const fixes=new Map((player.events||[]).filter(e=>(e.war || e.marriage || e.birth || e.prison || e.grant || e.revocation || e.title_detail) && e.event_id && !e.is_test)
+      .map(e=>[e.event_id,e]));
+    for(const volume of volumes){
+      volume.events=volume.events.map(event=>{
+        const fix=fixes.get(event.event_id);
+        return fix && event.type===fix.type && [fix.source_date,fix.date].includes(event.date)
+          ? {...event,...fix} : event;
+      });
+    }
     const seen=new Set(volumes.flatMap(v=>v.events.map(e=>e.event_id)));
     for(const e of player.events||[])if(!seen.has(e.event_id)){current.events.push(e);seen.add(e.event_id);}
-    reports[slot]={volumes,sameHead,head:p.dynasty_head||'Brak danych',headPhoto:pics[p.dynasty_head_id],
+    reports[slot]={previous:player.previous_report_number,changes:player.changes,localOnly:!data.campaign.public_id && location.hostname==='127.0.0.1',campaignId:String(campaign.id),participants:data.profile_participants||[],law:player.succession_law,prison:player.prison_history,domain:player.domain?.holder===p.character_id?player.domain:null,volumes,sameHead,head:p.dynasty_head||'Brak danych',headPhoto:pics[p.dynasty_head_id],
       heirPhoto:pics[p.heir_id],events:volumes.flatMap(v=>v.events).filter(e=>!e.is_test),wars:player.active_wars ?? data.campaign.active_wars,
       portraits:pics,members:player.genealogy?.members||[],report:player.report_number,stats:player.statistics||{}};
   }

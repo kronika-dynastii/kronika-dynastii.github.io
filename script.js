@@ -2,6 +2,8 @@
 
 let campaignData = null;
 let analyzerData = null;
+let accountLabels = {};
+const playerCaption = slot => accountLabels[slot] || 'Gracz '+slot;
 const requestedSlug = new URLSearchParams(location.search).get('kampania');
 let selectedCampaign;
 const ANALYZER_STORAGE_KEY = 'kronikaDynastii.analyzerExport.v2.' + (requestedSlug || '');
@@ -66,7 +68,7 @@ function currentRulerProfile(players, slot) {
 function playerDynastyCardMarkup(playerId, playerData = {}) {
   const profile = playerData.profile || {};
   const statistics = playerData.statistics || {};
-  const dynasty = profile.dynasty || `Dynastia gracza ${playerId}`;
+  const dynasty = profile.dynasty || `Dynastia · ${playerCaption(playerId)}`;
   const ruler = profile.character || 'Dane władcy pojawią się po wygenerowaniu nowego raportu CK3.';
   const houseCrest = playerHouseCrest(playerData);
   const metrics = [
@@ -81,7 +83,7 @@ function playerDynastyCardMarkup(playerId, playerData = {}) {
     <article class="dynasty-profile-card ${playerId.toLowerCase()}">
       <div class="dynasty-profile-heading">
         ${houseCrest}
-        <div><span class="eyebrow">Gracz ${playerId}</span><h2>${escapeHtml(dynasty)}</h2><p>${escapeHtml(ruler)}</p></div>
+        <div><span class="eyebrow">${escapeHtml(playerCaption(playerId))}</span><h2>${escapeHtml(dynasty)}</h2><p>${escapeHtml(ruler)}</p></div>
       </div>
       <dl class="dynasty-profile-details">
         <div><dt>Ród</dt><dd>${escapeHtml(profile.house || '—')}</dd></div>
@@ -97,7 +99,7 @@ function playerDynastyCardMarkup(playerId, playerData = {}) {
 function renderAll() {
   const d = campaignData;
   const liveRulerName = currentRulerProfile(analyzerData?.players, 'P1').character;
-  const rulerName = liveRulerName || (analyzerData ? 'Gracz P1' : d.ruler.name);
+  const rulerName = liveRulerName || (analyzerData ? playerCaption('P1') : d.ruler.name);
   document.getElementById('ruler-name').textContent = rulerName;
   document.getElementById('ruler-initial').textContent =
     (rulerName.trim().charAt(0) || d.ruler.initial).toUpperCase();
@@ -192,7 +194,7 @@ function renderCampaignHome(data) {
       <h4>${escapeHtml(event.chronicle?.title || event.type_label || event.type || 'Wydarzenie')}</h4>
       <p>${escapeHtml(event.chronicle?.text || '')}</p></div>`).join('');
   return pageHeader('Aktywna kampania', escapeHtml(data.campaign?.name || 'Kampania P1'))
-    + panel(escapeHtml(profile.primary_title || 'Gracz P1'),
+    + panel(escapeHtml(profile.primary_title || playerCaption('P1')),
       `<p>${[profile.character, profile.dynasty].filter(Boolean).map(escapeHtml).join(' · ')}</p>
        <p>${player.report_date || number != null ? report : 'Brak datowanego raportu P1.'}</p>`)
     + panel('Od ostatniego raportu', changes)
@@ -202,7 +204,7 @@ function renderCampaignHome(data) {
 
 function renderDynasties(d) {
   if (analyzerData && analyzerData.players) {
-    const cards = ['P1', 'P2']
+    const cards = ['P1', 'P2'].filter(hasCampaignPlayer)
       .map(playerId => playerDynastyCardMarkup(playerId, analyzerData.players[playerId]))
       .join('');
     return pageHeader('Karty dynastii', 'Rzeczywiste dane z ostatnich raportów CK3.') + `<div class="dynasty-profile-grid">${cards}</div>`;
@@ -249,6 +251,13 @@ async function loadAnalyzerData() {
   const published = validateAnalyzerExport(await response.json());
   if (campaignKey(published) !== selectedCampaign.id) throw new Error('Eksport należy do innej kampanii.');
   analyzerData = published;
+  import('./nazwa-gracza.mjs').then(m=>m.observePlayer(()=>({
+    participants:analyzerData.profile_participants,campaignId:String(selectedCampaign.id)
+  }),names=>{
+    if(JSON.stringify(names)===JSON.stringify(accountLabels))return;
+    accountLabels=names;
+    if(document.getElementById('loading').hidden)showView(location.hash.slice(1)||'home');
+  })).catch(()=>console.warn('Tryb bez nazwy profilu'));
   analyzerData.__source = 'public';
   document.title = selectedCampaign.title + ' · Kronika Dynastii';
 }
@@ -319,12 +328,12 @@ function renderPlayersData() {
   const p2 = p2Data.events || [];
   const total = p1.length + p2.length;
   const isPublic = analyzerData.__source === 'public';
-  return pageHeader('Dane P1/P2', isPublic ? 'Wspólne dane kampanii opublikowane na stronie.' : 'Lokalny podgląd eksportu z Kronika Analyzer.') + `
+  return pageHeader(hasCampaignPlayer('P2')?'Dane P1/P2':'Dane P1', isPublic ? 'Wspólne dane kampanii opublikowane na stronie.' : 'Lokalny podgląd eksportu z Kronika Analyzer.') + `
     <aside class="security-note"><strong>${isPublic ? 'Dane publiczne' : 'Podgląd lokalny'}</strong><p>${isPublic ? 'Te same wydarzenia widzą P1 i P2. Aktualizacja następuje automatycznie po opublikowaniu raportu tej kampanii przez Kronika Analyzer.' : 'Ten import jest widoczny tylko w tej przeglądarce i nie zmienia publicznej strony.'}</p></aside>
     <section class="player-summary-grid">
       <article class="stat-card campaign"><span class="eyebrow">Kampania</span><strong>${escapeHtml(campaign.name || 'Bez nazwy')}</strong><small>ID: ${escapeHtml(campaign.id ?? '—')}</small></article>
-      <article class="stat-card"><span class="eyebrow">Gracz P1</span><strong>${p1.length}</strong><small>wydarzeń</small></article>
-      <article class="stat-card"><span class="eyebrow">Gracz P2</span><strong>${p2.length}</strong><small>wydarzeń</small></article>
+      <article class="stat-card"><span class="eyebrow">${escapeHtml(playerCaption('P1'))}</span><strong>${p1.length}</strong><small>wydarzeń</small></article>
+      ${hasCampaignPlayer('P2') ? `<article class="stat-card"><span class="eyebrow">${escapeHtml(playerCaption('P2'))}</span><strong>${p2.length}</strong><small>wydarzeń</small></article>` : ''}
       <article class="stat-card"><span class="eyebrow">Łącznie</span><strong>${total}</strong><small>ostatni import: ${escapeHtml(campaign.last_import_at || '—')}</small></article>
     </section>
     <div class="player-toolbar">
@@ -334,8 +343,8 @@ function renderPlayersData() {
     </div>
     <div id="import-message" class="import-message" aria-live="polite"></div>
     <section class="players-columns">
-      <article class="panel player-panel"><div class="panel-title"><h3>Gracz P1</h3><span>${p1.length} wydarzeń</span></div>${playerDynastyCardMarkup('P1', p1Data)}<div class="player-events">${playerEventsMarkup('P1', p1)}</div></article>
-      <article class="panel player-panel"><div class="panel-title"><h3>Gracz P2</h3><span>${p2.length} wydarzeń</span></div>${playerDynastyCardMarkup('P2', p2Data)}<div class="player-events">${playerEventsMarkup('P2', p2)}</div></article>
+      <article class="panel player-panel"><div class="panel-title"><h3>${escapeHtml(playerCaption('P1'))}</h3><span>${p1.length} wydarzeń</span></div>${playerDynastyCardMarkup('P1', p1Data)}<div class="player-events">${playerEventsMarkup('P1', p1)}</div></article>
+      ${hasCampaignPlayer('P2') ? `<article class="panel player-panel"><div class="panel-title"><h3>${escapeHtml(playerCaption('P2'))}</h3><span>${p2.length} wydarzeń</span></div>${playerDynastyCardMarkup('P2', p2Data)}<div class="player-events">${playerEventsMarkup('P2', p2)}</div></article>` : ''}
     </section>`;
 }
 
@@ -434,6 +443,10 @@ function pageHeader(title, subtitle) {
   return `<header class="page-header"><span class="eyebrow">Archiwum kampanii</span><h2>${title}</h2><p>${subtitle}</p></header>`;
 }
 
+function hasCampaignPlayer(slot){
+  const player=analyzerData?.players?.[slot];
+  return !analyzerData || Boolean(player?.profile?.character || player?.report_number || player?.events?.length);
+}
 function showView(viewName) {
   document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === `view-${viewName}`));
   document.querySelectorAll('.nav-tabs [data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === viewName));

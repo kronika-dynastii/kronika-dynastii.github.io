@@ -1,0 +1,33 @@
+@import 'section.css';
+#kroniki #volumes{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:26px;padding:24px 0;border-block:4px double #a77c49}
+#kroniki #volumes .book{display:block;position:relative;max-width:252px;box-shadow:none;aspect-ratio:auto;transform:none;text-align:center;border-radius:0}
+#volumes .book:before,#volumes .book:after{display:none}
+#volumes .book:hover .binding{transform:translateY(-5px)}
+#volumes .book .crest{object-fit:contain;position:static;height:41cqw;width:41cqw;padding:4cqw;border:0;border-radius:50%}
+#volumes .writer{font-size:8cqw;overflow-wrap:anywhere}
+#volumes .period{font-size:6cqw}
+#volumes .book small{font:16px/1.35 Georgia;display:block}
+#volumes .book strong{font:21px/1.2 Fondamento;display:block}
+#volumes .binding{margin-bottom:16px}
+aside{background:linear-gradient(145deg,#321c15,#15140f 45%);border:1px solid #927244}
+aside nav a{font-family:Fondamento,Georgia}
+aside nav a[aria-current]{background:linear-gradient(90deg,#77221d,#401c14);color:#ffe8b7}
+#details .info h3,.signature strong,#kroniki h3{font-family:Fondamento,Georgia;color:#ecc586}
+.tree-canvas li img{outline:2px solid #b69158;outline-offset:2px}
+dialog .spread{background:#edd6ac url(grain.svg);color:#342619}
+@media(max-width:560px){#kroniki #volumes{grid-template-columns:1fr}}
+
+dialog .page :is(h2,h3){color:#67282a}
+dialog .page article:first-of-type p:first-of-type:first-letter{font-size:1.55em;color:#81251e}
+@media(prefers-reduced-motion:no-preference){
+ .spread .page{animation:leaf .24s ease-out;transform-origin:left center}
+ @keyframes leaf{from{transform:perspective(1100px) rotateY(-12deg);opacity:.72}}
+}
+.tree-canvas li[role=button]{cursor:pointer;border:2px solid #926533;background:linear-gradient(130deg,#35231b,#15130f);color:#ffeac4}
+.tree-canvas li[role=button]:is(:focus-visible,:hover){outline:3px solid #ebc785;outline-offset:3px}
+.tree-canvas li[role=button] strong{font:18px Fondamento,Georgia;color:#ffe4ac}
+#family-card{width:min(94vw,560px);max-height:88dvh;padding:28px;background:radial-gradient(ellipse,#fff1ce,#dbc18e);color:#382119;border:5px double #855627;overflow-wrap:anywhere}
+#family-card::backdrop{background:#12150fe0}
+#family-card h2{color:#702323;font:32px Fondamento,Georgia}
+#family-card img{float:left;width:32%;margin:0 24px 12px 0;border:4px double #87582c}
+#family-card button{background:#5e2219;color:#ffeac8;border:3px double #b58c53;padding:9px 18px;font:18px Fondamento,Georgia}

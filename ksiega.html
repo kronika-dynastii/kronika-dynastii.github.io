@@ -6,7 +6,7 @@
 .book{width:min(100%,290px);aspect-ratio:2/3;min-height:0;box-sizing:border-box}
 dialog{width:min(850px,94vw,calc(122dvh - 150px))}
 .spread{grid-template-columns:repeat(2,minmax(0,1fr))}
-.page{box-sizing:border-box;aspect-ratio:2/3;min-height:min-content;overflow-wrap:anywhere;position:relative;padding-bottom:3rem}
+.page{box-sizing:border-box;min-height:min(630px,70vh);overflow-wrap:anywhere;position:relative;padding-bottom:3rem}
 .page:nth-child(even){background:linear-gradient(90deg,#bdaa86,#e6d4ad 8%,#efe1c4 90%,#cfbb99)}
 @media(max-width:600px){
   .shelf{grid-template-columns:1fr}
@@ -45,18 +45,22 @@ dialog .page,dialog .page *{font-family:Fondamento,Georgia,serif}
 .book::before{outline:1px solid #a2875770;outline-offset:3px}
 .book::after{content:"❦";position:absolute;bottom:8%;color:#dfbf77;font:1.65rem Georgia,serif}
 [hidden]{display:none!important}.family-panel{min-width:0}.tree-scroll{max-width:100%;overflow:auto;background:#23241e;border:1px solid #695536;padding:12px}.tree-canvas{position:relative;margin:auto}.tree-canvas svg{position:absolute;inset:0;fill:none;stroke:#c6a363;stroke-width:2}.tree-canvas ul{list-style:none;padding:0;margin:0}.tree-canvas li{position:absolute;width:180px;height:60px;box-sizing:border-box;display:grid;align-content:center;text-align:center;border:1px solid #a48a56;border-top:3px solid #824349;background:#e4d4b4;color:#30251e;border-radius:4px;padding:3px 6px}.tree-canvas strong{overflow:auto;font:600 18px Georgia,serif}.tree-canvas li span{font-size:14px}.tree-reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.tree-canvas li{height:154px;align-content:center;justify-items:center;gap:4px}.tree-canvas li img{display:block;width:76px;height:76px;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid #9e7947}.family-panel+.page-header{margin-top:24px}
-main>div,.info{min-width:0}aside figure img{pointer-events:none}.player-picker{position:relative;z-index:1}</style>
+.tree-canvas li{height:154px;align-content:center;justify-items:center;gap:4px}.tree-canvas li img{display:block;width:76px;height:76px;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid #9e7947}.tree-canvas .portrait-pending{display:grid;place-items:center;width:76px;height:76px;border:1px dashed #9e7947;border-radius:50%;font-size:12px}.family-panel+.page-header{margin-top:24px}
+main>div,.info{min-width:0}aside figure img{pointer-events:none}.player-picker{position:relative;z-index:1}.page article.royal-foundation{padding:1em;border:2px solid #906023;background:#fae3aa70;color:#542317}
+.page .royal-foundation strong{display:block;color:#752918;letter-spacing:.06em;margin-bottom:.6em}
+.tree-canvas li:has(.heir-note) img{width:55px;height:55px}.tree-canvas .heir-note{font-size:12px;line-height:14px;color:#ffd88a;text-align:center;white-space:normal}</style>
 <header><div><a class="portal-brand" href="index.html" aria-label="Kronika Dynastii — strona główna"><img src="logo-kronika-dynastii.png" alt=""><b>Kronika Dynastii</b></a><a class="library-return" href="index.html?widok=biblioteka">Powrót do biblioteki</a></div></header>
-<p id="loading" role="status">Wczytywanie kampanii…</p><main hidden><aside><div class="player-picker"><span>Widok gracza</span><div><button type="button" data-slot="1" aria-label="Pokaż gracza P1">P1</button><button id="player-slot" type="button" role="switch" aria-label="Widok gracza P2" aria-checked="false"></button><button type="button" data-slot="2" aria-label="Pokaż gracza P2">P2</button></div></div><figure><img  alt="Portret Gardomira z CK3"><img  alt="Herb Ślężan"></figure><div class="signature"><small>POSTAĆ GRACZA · P1</small><strong>Gardomir</strong>Najwyższy wódz Śląska</div><nav aria-label="Działy kampanii"><a href="#home">Informacje o królestwie</a><a href="#kroniki">Kroniki</a><a href="#rody">Statystyki</a><a href="#drzewo">Drzewo genealogiczne</a><a id="full-report">Pełne dane kampanii</a></nav></aside>
+<link rel="stylesheet" href="szata/covers.css"><link rel="stylesheet" href="szata/chronicle.css"><link rel="stylesheet" href="szata/layout.css"><script src="szata/views.js"></script><script src="szata/binding.js"></script><p id="loading" role="status">Wczytywanie kampanii…</p><main hidden><aside><div class="player-picker"><span>Widok gracza</span><div><button type="button" data-slot="1" aria-label="Pokaż gracza P1">P1</button><button id="player-slot" type="button" role="switch" aria-label="Widok gracza P2" aria-checked="false"></button><button type="button" data-slot="2" aria-label="Pokaż gracza P2">P2</button></div></div><figure><img  alt="Portret Gardomira z CK3"><img  alt="Herb Ślężan"></figure><div class="signature"><small>POSTAĆ GRACZA · P1</small><strong>Gardomir</strong>Najwyższy wódz Śląska</div><button id="nav-toggle" aria-expanded="false"></button><nav aria-label="Działy kampanii"><a href="#home">Informacje o królestwie</a><a href="#kroniki">Kroniki</a><a href="#rody">Statystyki</a><a href="#drzewo">Drzewo genealogiczne</a><a id="full-report">Pełne dane kampanii</a></nav></aside>
 <div><div class="banner"><span class="kicker">KAMPANIA</span><h1>Kronika Ślężan</h1></div>
 <article id="kroniki"><h2>Kroniki gracza</h2><h3>Księgi władców</h3><div class="shelf" id="volumes"></div><h3>Księga dynastii</h3><div class="shelf"><button class="book" data-id="dynasty"><img  alt=""><strong>Kronika dynastii</strong>Ród Ślężan</button></div><p class="scope">Pierwsza księga opisuje życie Gardomira. Druga zbiera panowania kolejnych postaci z tego rodu, którymi grasz w tej kampanii.</p></article>
 <article id="details" hidden><h2></h2><div class="info"></div></article></div></main>
-<dialog aria-labelledby="book-title"><div><h2 id="book-title"></h2><button id="close">Zamknij księgę</button></div><div class="spread"></div><div class="controls"><button id="prev">Poprzednie</button><span id="folio" aria-live="polite"></span><button id="next">Następne</button></div></dialog>
+<dialog aria-labelledby="book-title"><div><h2 id="book-title"></h2><button id="close">Zamknij księgę</button></div><div id="reading-tools"></div><div class="spread"></div><div class="controls"><button id="prev">Poprzednie</button><span id="folio" aria-live="polite"></span><button id="next">Następne</button></div></dialog>
 <script src="drzewo.js"></script><script src="biblioteka.js"></script><script src="widok-kampanii.js"></script><script>
 const players={}, reports={};
 const slider = document.querySelector('#player-slot');
 let chapters, sections, selectedVolume;
+let playerNames={};
+const labelFor=slot=>playerNames[slot]||slot;
 function selectPlayer(value) {
   slider.value = value;
   const slot = 'P'+slider.value;
@@ -67,17 +71,17 @@ function selectPlayer(value) {
   portrait.hidden=!p.portrait;if(p.portrait)portrait.src=p.portrait; portrait.alt='Portret władcy: '+p.name;
   crest.hidden=!p.crest;if(p.crest)crest.src=p.crest; crest.alt='Herb dynastii '+p.house;
   const signature=document.querySelector('.signature');
-  signature.querySelector('small').textContent='POSTAĆ GRACZA · '+slot;
+  signature.querySelector('small').textContent='POSTAĆ GRACZA · '+labelFor(slot);
   signature.querySelector('strong').textContent=p.name;
   signature.lastChild.textContent=p.title;
   for(const button of document.querySelectorAll('.book[data-id=dynasty]')) {
     button.querySelector('img').hidden=!p.crest;if(p.crest)button.querySelector('img').src=p.crest;
     button.lastChild.textContent=button.dataset.id==='person'?p.name:'Ród '+p.house;
   }
-  document.querySelector('.scope').textContent='Kronika postaci opisuje życie jednego władcy. Kronika dynastii zbiera panowania członków rodu '+p.house+', których prowadzi gracz '+slot+'.';
+  document.querySelector('.scope').textContent='Kronika postaci opisuje życie jednego władcy. Kronika dynastii zbiera panowania członków rodu '+p.house+', których prowadzi '+labelFor(slot)+'.';
   const report=reports[slot];
   const shelf=document.querySelector('#volumes');
-  shelf.replaceChildren();
+  shelf.replaceChildren(); shelf.classList.add('tomes','royalBooks'); shelf.dataset.cover='B';
   report.volumes.forEach((volume,index)=>{
     const current=index===report.volumes.length-1;
     const button=appendText(shelf,'button','');button.className='book';
@@ -86,7 +90,8 @@ function selectPlayer(value) {
     }
     appendText(button,'small','Tom '+(index+1)+(current?' · obecny władca':' · archiwum'));
     appendText(button,'strong',volume.profile.character);
-    appendText(button,'small','Raporty od '+volume.first+' do '+volume.last);
+    appendText(button,'small',(volume.closed?'Tom zamknięty · ':'Od ')+volume.first+' – '+volume.last);
+    decorate(button,index,current,p.crest,volume);
     button.onclick=()=>{
       selectedVolume=volume;book='person';offset=0;
       const profile=volume.profile;
@@ -97,6 +102,7 @@ function selectPlayer(value) {
       draw();dialog.showModal();
     };
   });
+  racks(shelf,p,report);
   const realm=['Władztwo',p.realm];
   const heir=['Dziedzic',p.heir];
   chapters={person:[],dynasty:[['Ród',p.house],['Głowa dynastii',report.head],heir,['Panujący władca',p.name],['Godność',p.title],realm]
@@ -104,7 +110,7 @@ function selectPlayer(value) {
   const reigns=report.volumes.map((v,i)=>({title:v.profile.character,start:chronicleDate(v.first),end:i===report.volumes.length-1?null:chronicleDate(v.last)}));
   for(const entry of chapters.dynasty)entry.reign=reigns.at(-1);
   report.volumes.forEach((v,i)=>{
-    chapters.dynasty.push({date:chronicleDate(v.first),title:'Pierwszy raport w tomie',text:v.profile.character,reign:reigns[i]});
+    chapters.dynasty.push({date:chronicleDate(v.first),title:'Początek tomu',text:v.profile.character,reign:reigns[i]});
     for(const entry of bookEvents(v,'dynasty'))chapters.dynasty.push({...entry,reign:reigns[i]});
   });  sections={
     home:['Informacje o królestwie','Główny tytuł: '+p.realm,'Władca: '+p.name,'Wiara: '+p.faith+' · Kultura: '+p.culture,'Data raportu: '+p.date],
@@ -137,23 +143,34 @@ function chronicleDate(value){
 const eventRules=new Map();
 for(const [category,personal,shared] of [
   ['Rodzina',['married','child_born','grandchild_born','child_married','child_died','grandchild_died','spouse_died'],[]],
-  ['Sukcesja',[],['succession','heir_died','heir_changed','dynasty_head_changed']],
-  ['Wojny',['war_started','war_ended','war_won','war_lost','white_peace','war_as_ally','war_as_attacker','war_as_defender'],[]],
-  ['Władztwo',[],['primary_title_changed','title_gained','title_created','title_granted','title_lost','territory_gained','territory_lost','rank_promoted','rank_demoted']],
-  ['Dwór i polityka',['council_joined','council_left','faction_joined','faction_left','player_imprisoned','player_released'],[]],
-  ['Wiara i kultura',['faith_changed','faith_created','culture_changed','culture_created'],[]],
+  ['Sukcesja',[],['succession_law_changed','succession','ruler_death','heir_died','heir_changed','dynasty_head_changed']],
+  ['Wojny',['war_started','war_ended','war_won','war_lost','white_peace','war_as_ally','war_as_attacker','war_as_defender'],['battle']],
+  ['Władztwo',[],['primary_title_changed','title_gained','title_created','title_granted','vassal_death','title_lost','territory_gained','territory_lost','rank_promoted','rank_demoted']],
+  ['Dwór i polityka',['council_joined','council_left','faction_joined','faction_left','player_imprisoned','player_released'],['captive_imprisoned','captive_released','captive_executed']],
+  ['Wiara i kultura',['faith_created','culture_created'],['faith_changed','culture_changed','vassal_faith_changed','vassal_conversion_refused']],
 ]){
   for(const type of personal)eventRules.set(type,{category,shared:false});
   for(const type of shared)eventRules.set(type,{category,shared:true});
 }
+function distinctTitleGroups(events){
+  const shown=new Set();
+  return events.filter(e=>{
+    const ids=e.title_detail?.group;
+    if(!ids?.length)return true;
+    const key=JSON.stringify(ids);
+    if(shown.has(key))return false;
+    shown.add(key);
+    return true;
+  });
+}
 function bookEvents(volume,kind){
   const entries=[];
-  for(const event of volume.events){
+  for(const event of distinctTitleGroups(volume.events)){
     const rule=eventRules.get(event.type);
     if(event.attributes?.between_rulers)continue;
-    if(!rule || event.is_test || (kind==='dynasty' && !rule.shared))continue;
+    if(!rule || event.is_test || (kind==='dynasty' && !rule.shared && !(['war_started','war_won','war_lost','child_married','grandchild_born'].includes(event.type) && event.dynasty_significant===true)))continue;
     entries.push({date:chronicleDate(event.date),title:event.chronicle?.title||event.type_label,
-      text:event.chronicle?.text||'',category:rule.category,indexed:true});
+      peace:event.war?.suppressed,featured:event.title_detail?.featured,text:event.chronicle?.text||'',category:rule.category,indexed:true});
   }
   return entries;
 }
@@ -180,12 +197,16 @@ function draw(){
       contents.push({label:firstYear+' r. – '+lastYear+' r.',page:pages.length});
       pages.push([]);
       period=start;
-    }else if(pages.at(-1).length===3)pages.push([]);
+    }else{
+      const current=pages.at(-1);
+      const weight=x=>120+(x.title||'').length+(x.text||'').length;
+      if(current.length===3 || (entries.some(x=>x.peace) && current.length && current.reduce((n,x)=>n+weight(x),weight(entry))>670))pages.push([]);
+    }
     if(entry.indexed)contents.push({label:entry.date.split('-').reverse().join('.')+' · '+entry.category+' · '+entry.title,page:pages.length-1,article:pages.at(-1).length});
     pages.at(-1).push(entry);
   }  const spread=document.querySelector('.spread');
   spread.replaceChildren();
-  for(let i=offset;i<offset+2;i++){
+  for(let i=offset;i<offset+stride();i++){
     const page=document.createElement('section');
     page.className='page';
     spread.append(page);
@@ -203,14 +224,18 @@ function draw(){
         appendText(link,'span',item.label);
         appendText(link,'span','s. '+(item.page+1)).className='page-reference';
         link.className=book==='dynasty'?'contents-link subchapter':'contents-link';
-        link.onclick=()=>{offset=item.page-item.page%2;draw();
-          if(item.article!==undefined)spread.children[item.page%2].querySelectorAll('article')[item.article]?.focus();
+        link.onclick=()=>{openLeaf(item.page);
+          if(item.article!==undefined)spread.children[item.page%stride()].querySelectorAll('article')[item.article]?.focus();
         };
       }
     }else{
       if(headings.has(i))appendText(page,'h3',headings.get(i)).className='reign-opening';
       for(const entry of pages[i]||[]){
         const article=document.createElement('article');
+        if(entry.featured){
+          article.classList.add('royal-foundation');
+          appendText(article,'strong','♛  Powstanie królestwa');
+        }
         article.tabIndex=-1;page.append(article);
         const date=appendText(article,'time',entry.date.split('-').reverse().join('.'));
         date.dateTime=entry.date;
@@ -221,18 +246,19 @@ function draw(){
     }
     if(i<pages.length)appendText(page,'span',String(i+1)).className='page-number';
   }
-  document.querySelector('#folio').textContent=(offset+1)+'–'+Math.min(offset+2,pages.length)+' / '+pages.length;
+  readingTools(pages);document.querySelector('#folio').textContent=(offset+1)+(stride()===1?'':'–'+Math.min(offset+2,pages.length))+' / '+pages.length;
   document.querySelector('#prev').disabled=offset===0;
-  document.querySelector('#next').disabled=offset+2>=pages.length;
+  document.querySelector('#next').disabled=offset+stride()>=pages.length;
   document.querySelector('dialog').scrollTop=0;
 }for(const button of document.querySelectorAll('.book'))button.onclick=()=>{book=button.dataset.id;offset=0;document.querySelector('#book-title').textContent=button.querySelector('strong').textContent;draw();dialog.showModal()};
-document.querySelector('#close').onclick=()=>dialog.close();document.querySelector('#prev').onclick=()=>{offset-=2;draw()};document.querySelector('#next').onclick=()=>{offset+=2;draw()};
+document.querySelector('#close').onclick=()=>dialog.close();document.querySelector('#prev').onclick=()=>{offset-=stride();draw()};document.querySelector('#next').onclick=()=>{offset+=stride();draw()};
 function appendText(parent, tag, text) {
   const element=document.createElement(tag);
   element.textContent=text;
   parent.append(element);
   return element;
 }
+document.querySelector('#nav-toggle').onclick=function(){this.setAttribute('aria-expanded',String(this.getAttribute('aria-expanded')!=='true'))};
 function navigate(){
   const id=location.hash.slice(1) || 'home', data=sections[id];
   document.querySelector('#kroniki').hidden=!!data;
@@ -242,7 +268,7 @@ function navigate(){
     if(link.hash==='#'+(data?id:'kroniki'))link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  if(!data)return;
+  if(!data){campaignView('kroniki',null,null,null);return;}
   details.querySelector('h2').textContent=data[0];
   const box=details.querySelector('.info'),slot='P'+slider.value,p=players[slot],r=reports[slot];
   box.replaceChildren();
@@ -255,32 +281,252 @@ function navigate(){
       if(image){const img=document.createElement('img');img.src=image;img.alt='';card.append(img)}
       appendText(card,'h3',role);appendText(card,'p',name);
     }
+    if(r.law){
+      appendText(box,'h3','Prawo sukcesyjne · '+r.law.label);
+      appendText(box,'p',r.law.description);
+      if(r.law.gender)appendText(box,'p',r.law.gender);
+      if(r.law.order?.length){
+        appendText(box,'h4','Kolejność dziedziczenia · '+r.law.date);
+        const order=appendText(box,'ol','');
+        for(const heir of r.law.order)appendText(order,'li',heir.name);
+      }
+    }
+    if(r.domain){
+      const {counties,history,date}=r.domain;
+      if(Number.isInteger(r.domain.realm_count))appendText(box,'h3','Hrabstwa w państwie · '+r.domain.realm_count);
+      appendText(box,'h3','Domena władcy · '+counties.length);
+      appendText(box,'p','Stan na '+date+' · '+(counties.map(c=>c.name).join(' · ')||'Brak hrabstw'));
+      if(Array.isArray(r.domain.higher_grants)){
+        appendText(box,'h3','Historia nadań księstw i królestw');
+        for(const grant of r.domain.higher_grants){
+          const rank=grant.rank==='duchies'?'Księstwo':'Królestwo';
+          appendText(box,'p',grant.date+' · '+rank+' '+grant.title.name+' · Nowy władca — '+(grant.other||'brak danych'));
+        }
+        if(!r.domain.higher_grants.length)appendText(box,'p','Brak nadań wyższych tytułów w tym panowaniu.');
+      }
+      if(r.domain.vassal_history?.length){
+        appendText(box,'h3','Historia wasali');
+        const careers=new Map();
+        for(const entry of r.domain.vassal_history){
+          if(!careers.has(entry.id))careers.set(entry.id,[]);
+          careers.get(entry.id).push(entry);
+        }
+        for(const entries of careers.values()){
+          appendText(box,'h4',(entries[0].name || 'Wasal')+(entries.some(e=>e.closed)?' · historia zamknięta':''));
+          for(const row of entries)appendText(box,'p',row.text);
+        }
+      }
+      appendText(box,'h3','Historia zmian domeny');
+      for(const c of history){
+        const action=c.kind==='inherited'?'Dziedziczenie':c.kind==='revoked'&&c.direction==='in'?'Odebranie':c.direction==='in'?'Przejęcie':c.kind==='granted'?'Nadanie':'Utrata';
+        const who=c.other?' · '+(c.direction==='in'?'Poprzedni władca':'Nowy władca')+' — '+c.other:'';
+        appendText(box,'p',c.date+' · '+action+' · '+c.county.name+who);
+      }
+      if(!history.length)appendText(box,'p','Brak zmian w historii tego panowania.');
+    }
+    if(r.prison?.length){
+      appendText(box,'h3','Historia więźniów');
+      for(const row of r.prison){
+        appendText(box,'h4',row.name+(row.title?' · '+row.title:''));
+        if(row.revolt_id)appendText(box,'p','Areszt po stłumieniu buntu · '+row.since);
+        if(row.battle_title)appendText(box,'p','Pojmanie – '+row.battle_title);
+        if((row.execution_text||row.terms_text||row.payment_text)){
+          appendText(box,'p',(row.execution_text||row.terms_text||row.payment_text));
+          continue;
+        }
+        const period=row.until?'uwolnienie '+row.until:row.active?'nadal w niewoli':'brak potwierdzenia uwolnienia';
+        appendText(box,'p',row.actor+' · '+row.form+' · od '+row.since+' · '+period);
+        if(row.until||row.active)appendText(box,'p','Czas w niewoli: '+row.days+(row.days===1?' dzień':' dni'));
+        if(row.opinion!=null)appendText(box,'p','Opinia o władcy za uwolnienie: '+(row.opinion>0?'+':'')+row.opinion);
+      }
+    }
     appendText(box,'h3','Najnowsze wydarzenia');
     if(!r.events.length)appendText(box,'p','Brak wydarzeń w raporcie '+slot+'.');
-    const recent=[...r.events].sort((a,b)=>(chronicleDate(b.date)||'').localeCompare(chronicleDate(a.date)||''));
+    const recent=distinctTitleGroups(r.events).sort((a,b)=>(chronicleDate(b.date)||'').localeCompare(chronicleDate(a.date)||''));
     for(const event of recent){
-      const summary=event.attributes?.source==='report_delta'?event.chronicle?.text:'';
+      const summary=event.battle || event.war?.end_date || event.war?.civil_war ? event.chronicle?.text : event.war ? [event.war.attacker,event.war.defender].join(' przeciwko ') :
+        (event.title_detail || event.attributes?.source==='report_delta')?event.chronicle?.text:'';
       appendText(box,'p',[event.date,event.chronicle?.title||event.type_label,summary].filter(Boolean).join(' · '));
     }
     appendText(box,'h3','Aktualne wojny kampanii');
     if(!r.wars?.length)appendText(box,'p',Array.isArray(r.wars)?'Brak aktywnych wojen.':'Brak danych o wojnach.');
-    for(const war of r.wars||[])appendText(box,'p',typeof war==='string'?war:war.name);
+    for(const war of r.wars||[]){
+      if(typeof war==='string'){appendText(box,'p',war);continue;}
+      appendText(box,'h4',war.name);
+      if(war.civil_war && war.description){
+        appendText(box,'p',war.description);
+        appendText(box,'p','Początek wojny – '+war.start_date+' · Stan na '+war.as_of);
+        continue;
+      }
+      const list=appendText(box,'dl','');
+      for(const [label,value] of [['Atakujący',war.attacker],['Obrońca',war.defender],
+          ['Cel wojenny',war.target],['Początek wojny',war.start_date],['Stan zapisu',war.as_of]]){
+        if(!value)continue;
+        appendText(list,'dt',label);
+        appendText(list,'dd',value);
+      }
+    }
+    const battles=r.events.filter(e=>e.type==='battle' && e.battle);
+    if(battles.length)appendText(box,'h3','Historia bitew');
+    for(const entry of battles){
+      appendText(box,'h4',entry.battle.title+' · '+(entry.battle.won?'Zwycięstwo':'Porażka'));
+      const conflict=r.wars?.find(w=>w.war_id===entry.battle.war_id) ||
+        r.events.find(e=>e.war?.war_id===entry.battle.war_id)?.war;
+      if(conflict || entry.battle.war_name)appendText(box,'p',conflict?.name||entry.battle.war_name);
+      appendText(box,'p',entry.battle.text);
+    }
+    const ended=r.events.filter(e=>e.war?.end_date && ['war_won','war_lost'].includes(e.type));
+    if(ended.length)appendText(box,'h3','Zakończone wojny');
+    for(const e of ended){
+      if(e.war.suppressed){
+        appendText(box,'h3',e.war.name);
+        appendText(box,'p',e.war.description);
+        for(const b of r.events.filter(x=>x.battle && e.war.battle_ids.includes(x.battle.id))){
+          appendText(box,'h4',b.battle.title);
+          appendText(box,'p',b.battle.text);
+        }
+      }
+      appendText(box,'h4',e.chronicle.title);
+      appendText(box,'p',e.war.start_date+' – '+e.war.end_date);
+      appendText(box,'p',e.chronicle.text);
+      if(e.war.suppressed){
+        const freed=(r.prison||[]).filter(x=>x.terms_text && (String(x.revolt_id)===String(e.war.war_id) ||
+          (x.battle_id && e.war.battle_ids?.includes(x.battle_id))));
+        if(freed.length)appendText(box,'h4','Uwolnienia po wojnie');
+        for(const row of freed)appendText(box,'p',row.terms_text);
+      }
+      if(e.war.confiscations?.length){
+        appendText(box,'h4','Konfiskaty po stłumieniu buntu');
+        for(const c of e.war.confiscations)appendText(box,'p',c.date+' · '+c.county.name+' · '+c.other+' → '+e.war.winner);
+      }
+    }
   }else if(id==='rody'){
-    appendText(box,'h3','Ród '+p.house+' · raport '+slot+' · '+p.date+(r.report==='26_plus'?' · raport 26 lub późniejszy':' · nr '+r.report));
+    appendText(box,'h3','Ród '+p.house+' · raport '+labelFor(slot)+' · '+p.date+(r.report==='26_plus'?' · raport 26 lub późniejszy':' · nr '+r.report));
     for(const [key,label] of Object.entries({children_born:'Urodzone dzieci',grandchildren_born:'Urodzone wnuki',successions:'Sukcesje',faith_changes:'Zmiany wiary',culture_changes:'Zmiany kultury',marriages:'Małżeństwa władcy',children_married:'Małżeństwa dzieci',child_deaths:'Zgony dzieci',grandchild_deaths:'Zgony wnuków',
       spouse_deaths:'Zgony małżonków',heir_deaths:'Zgony dziedziców',wars_started:'Rozpoczęte wojny',wars_ended:'Zakończone wojny',
-      rank_promotions:'Awanse rangi',rank_demotions:'Spadki rangi',titles_granted:'Nadane tytuły',titles_lost:'Utracone tytuły',primary_title_changes:'Zmiany głównego tytułu',
-      imprisonments:'Uwięzienia',prison_releases:'Zwolnienia z więzienia',council_appointments:'Wejścia do rady',council_departures:'Odejścia z rady',wars_won:'Wygrane wojny',wars_lost:'Przegrane wojny',white_peace:'Białe pokoje',titles_created:'Utworzone tytuły',titles_gained:'Zdobyte tytuły'}))appendText(box,'p',label+': '+(r.stats[key]??'Brak danych'));
+      rank_promotions:'Awanse rangi',rank_demotions:'Spadki rangi',titles_granted:'Nadane tytuły w kampanii',titles_lost:'Utracone tytuły',primary_title_changes:'Zmiany głównego tytułu',
+      imprisonments:'Uwięzienia władcy',prison_releases:'Zwolnienia władcy z więzienia',council_appointments:'Wejścia do rady',council_departures:'Odejścia z rady',wars_won:'Wygrane wojny',wars_lost:'Przegrane wojny',white_peace:'Białe pokoje',titles_created:'Utworzone tytuły',titles_gained:'Zdobyte tytuły',personal_counties:'Hrabstwa osobiste',realm_counties:'Hrabstwa w całym państwie',titles_revoked:'Odebrane tytuły (hrabstwa w tym panowaniu)'}))appendText(box,'p',label+': '+(r.stats[key]??'Brak danych'));
+    if(r.stats.vassal_faith_changes!=null){
+      appendText(box,'h3','Wiara wasali i podwasali');
+      appendText(box,'p','Zmiany wiary wasali w tym panowaniu: '+r.stats.vassal_faith_changes);
+      if(r.stats.vassal_conversion_demands!=null)appendText(box,'p','Nawrócenia na żądanie seniora: '+r.stats.vassal_conversion_demands);
+      if(r.stats.vassal_faith_known!=null){
+        appendText(box,'p','Inna wiara niż u władcy: '+r.stats.vassal_other_faith+' z '+r.stats.vassal_faith_known+' rozpoznanych. Łącznie: '+r.stats.vassal_faith_total+'.');
+      }
+      for(const event of r.events.filter(e=>e.vassal_faith?.owner===r.domain?.holder && e.vassal_faith))
+        appendText(box,'p',event.chronicle.text);
+    }
+    if(r.stats.vassal_conversion_refusals){
+      appendText(box,'h3','Opór przed nawróceniem');
+      appendText(box,'p','Odmowy nawrócenia: '+r.stats.vassal_conversion_refusals+
+        ' · Odrzucone żądania zapłaty: '+r.stats.refused_conversion_payments+
+        ' · Uzyskane podstawy do uwięzienia: '+r.stats.resistance_imprisonment_reasons);
+      for(const event of r.events.filter(e=>e.refusal && e.refusal.owner===r.domain?.holder))
+        appendText(box,'p',event.chronicle.text);
+    }
+    const changes=r.events.filter(e=>e.identity);
+    if(changes.length){
+      appendText(box,'h3','Historia zmian kultury i wiary');
+      for(const event of changes){
+        appendText(box,'p',event.chronicle.text);
+        for(const row of event.identity.opinions)
+          appendText(box,'p',row.name+' — '+(row.before.join(', ')||'brak')+' → '+(row.after.join(', ')||'brak'));
+      }
+    }
+    if(r.stats.battles_total!=null){
+      appendText(box,'h3','Bitwy');
+      appendText(box,'p','Stoczone: '+r.stats.battles_total+' · Wygrane: '+r.stats.battles_won+' · Przegrane: '+r.stats.battles_lost);
+      for(const entry of r.events.filter(e=>e.type==='battle' && e.battle)){
+        appendText(box,'h4',entry.battle.title);
+        appendText(box,'p',entry.battle.text);
+      }
+    }
+    if(r.stats.rebel_counties_revoked!=null){
+      appendText(box,'p','Hrabstwa odebrane buntownikom w tym panowaniu: '+r.stats.rebel_counties_revoked);
+      for(const e of r.events.filter(e=>e.war?.suppressed && String(e.war.defender_id)===String(r.volumes?.at(-1)?.id))){
+        for(const c of e.war.confiscations||[])appendText(box,'p',c.date+' · '+c.county.name+' · '+c.other+' → '+e.war.winner);
+      }
+    }
+    if(r.stats.heir_changes!=null){
+      appendText(box,'h3','Historia dziedziców');
+      appendText(box,'p','Zmiany dziedzica w tym panowaniu: '+r.stats.heir_changes+' · Wydziedziczenia: '+r.stats.disinheritances);
+      if(r.stats.restorations!=null){
+        appendText(box,'p','Przywrócenia dziedziczenia: '+r.stats.restorations);
+        if(r.stats.restoration_renown>0)appendText(box,'p','Szacowany koszt przywróceń: '+r.stats.restoration_renown+' pkt renomy');
+      }
+      for(const event of r.events.filter(e=>e.heir_transition))appendText(box,'p',event.chronicle.text);
+    }
+    if(r.law || r.stats.succession_law_changes!=null){
+      appendText(box,'h3','Historia praw sukcesyjnych');
+      if(r.law)appendText(box,'p','Obecne prawo: '+r.law.label+' · Dziedzic: '+(r.law.heir||'brak danych'));
+      for(const volume of r.volumes||[]){
+        if(volume.law_changes!=null)appendText(box,'p',(volume.profile?.character||volume.id)+' · Odnotowane zmiany prawa: '+volume.law_changes);
+      }
+      for(const event of r.events.filter(e=>e.law_change))appendText(box,'p',event.chronicle.text);
+    }
+    if(r.stats.civil_wars!=null){
+      if(r.stats.civil_wars_won!=null){
+        appendText(box,'p','Stłumione bunty: '+r.stats.civil_wars_won+' · Uwięzieni buntownicy: '+r.stats.rebels_imprisoned);
+        for(const e of r.events.filter(e=>e.war?.suppressed))appendText(box,'p',e.war.summary);
+      }
+      appendText(box,'h3','Wojny domowe przeciw tyranii');
+      appendText(box,'p','Odnotowane bunty: '+r.stats.civil_wars+' · Trwające: '+(r.stats.active_civil_wars??'brak danych'));
+      for(const event of r.events.filter(e=>e.type==='war_started' && e.war?.civil_war)){
+        appendText(box,'h4',event.date+' · '+event.war.name);
+        appendText(box,'p',event.chronicle.text);
+      }
+    }
+    if(r.stats.captives_taken!=null){
+      appendText(box,'h3','Więźniowie w bieżącym panowaniu');
+      for(const [key,label] of Object.entries({conditional_releases:'Uwolnienia warunkowe (wnioskowane)',release_hooks:'Haki uzyskane przy uwolnieniu',release_claims:'Utracone roszczenia przy uwolnieniu',captives_taken:'Uwięzienia poddanych i jeńców',captives_released:'Uwolnienia',executions:'Egzekucje',dread:'Postrach',tyranny:'Tyrania',legitimacy:'Legitymizacja',captives_current:'Obecnie w niewoli',active_captive_days:'Dni w trwających aresztach',ransom_releases:'Uwolnienia za okupem (wnioskowane)',ransom_received:'Otrzymane złoto z okupów',ransom_paid:'Zapłacone złoto z okupów w raportach graczy',captive_days:'Dni w zakończonych aresztach',release_opinion:'Suma zmian opinii za uwolnienia'})){
+        const range=r.stats.captive_days_range;
+        const value=key==='captive_days' && range && range[0]!==range[1]?range.join('–'):r.stats[key];
+        appendText(box,'p',label+': '+(key==='release_opinion'&&value>0?'+':'')+(typeof value==='number'?value.toLocaleString('pl-PL'):(value??'Brak danych')));
+      }
+    }
+    for(const entry of r.prison||[]){
+      if((entry.execution_text||entry.terms_text||entry.payment_text) && String(entry.owner)===String(r.volumes?.at(-1)?.id))appendText(box,'p',(entry.execution_text||entry.terms_text||entry.payment_text));
+    }
+    if(r.stats.granted_counties!=null){
+      appendText(box,'h3','Nadania i sukcesje wasali · '+p.title);
+      for(const [key,label] of Object.entries({granted_counties:'Nadane hrabstwa',granted_duchies:'Nadane księstwa',granted_kingdoms:'Nadane królestwa',vassals_promoted:'Awanse wasali',vassals_transferred:'Wasale przekazani nowemu seniorowi',vassal_deaths:'Zmarli wasale',inherited_titles:'Odziedziczone tytuły po wasalach',returned_vassals:'Wasale ponownie pod bezpośrednią władzą'})){
+        appendText(box,'p',label+': '+(r.stats[key]??'Brak danych'));
+      }
+    }
   }else{
     appendText(box,'h3','Ród '+p.house);
     if(!r.members.length){appendText(box,'p','Brak drzewa genealogicznego w raporcie.');return;}
     const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const transitions=r.events.filter(e=>e.heir_transition);
+    if(transitions.length){
+      const panel=appendText(box,'details','');
+      appendText(panel,'summary','Historia dziedziców i skutki polityczne');
+      for(const event of transitions){
+        appendText(panel,'h4',event.chronicle.title);
+        appendText(panel,'p',event.chronicle.text);
+      }
+    }
     box.insertAdjacentHTML('beforeend',familyTreeMarkup(slot,{members:r.members},false,id=>
       r.portraits[id]?'<img loading="lazy" src="'+escape(r.portraits[id])+'" alt="">':'','',escape));
   }
+  campaignView(id,p,r,box);
 }
 loadBookCampaign(players,reports).then(slot=>{
   selectPlayer(slot);
+  import('./nazwa-gracza.mjs').then(m=>m.observePlayer(()=>reports['P'+slot],(names,uid)=>{
+    readerAccount=uid;
+    if(JSON.stringify(playerNames)===JSON.stringify(names))return;
+    playerNames=names;
+    for(const button of document.querySelectorAll('[data-slot]')){
+      const label=labelFor('P'+button.dataset.slot);
+      button.textContent=label;
+      button.title=label;
+      button.setAttribute('aria-label','Pokaż profil w kampanii · '+label);
+      button.style.cssText='max-width:7em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    }
+    if(dialog.open)dialog.addEventListener('close',()=>selectPlayer(slider.value),{once:true});
+    else selectPlayer(slider.value);
+  })).catch(()=>console.warn('Tryb bez nazwy profilu'));
   document.querySelector('main').hidden=false;
   document.querySelector('#loading').hidden=true;
   window.addEventListener('hashchange',navigate);

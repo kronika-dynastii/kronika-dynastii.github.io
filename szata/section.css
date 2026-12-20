@@ -1,0 +1,20 @@
+@font-face{font-family:Fondamento;src:url(Fondamento-Regular.ttf)}
+body{background-color:#111410;color:#fae8c7}
+header{background:linear-gradient(#1b1b16,#0d100e);border-bottom:4px double #98713c}
+h1,h2,h3,.brand{font-family:Fondamento,Georgia;color:#ffe4ad;letter-spacing:normal}
+
+.page-shell .topbar,.page-shell .panel-title,.page-shell .main-nav{font-family:Fondamento,Georgia}
+.page-shell .topbar{background:linear-gradient(110deg,#301a15,#111410);border-bottom:3px double #957444}
+.page-shell .side-banner{background:linear-gradient(90deg,#381012,#782620,#311011)}
+.page-shell .panel{border-color:#987440}
+.page-shell .panel-title h3{color:#ffe0a6}
+
+#kd-tree .tree-scroll{max-height:70vh;background:#f1dbb2}
+#kd-tree .tree-canvas li{background:#ffefd0;color:#422318;border:2px solid #947046;border-radius:68px 68px 5px 5px}
+#kd-tree .tree-canvas li strong,#kd-tree .tree-canvas li span{color:#44261b}
+#kd-tree img{border-radius:50% 50% 3px 3px}
+#view-chronicle .kd-cover{box-shadow:inset 0 0 0 6px #170f0b77,0 8px 18px #0009;border:4px double #dbb573}
+
+#kd-tree .tree-scroll{overflow:auto}
+#kd-tree .tree-canvas{margin-inline:auto}
+@media(max-width:650px){body.kd-update main{padding:16px;margin:12px auto;overflow-wrap:anywhere}body.kd-update input,body.kd-update button{max-width:100%}}

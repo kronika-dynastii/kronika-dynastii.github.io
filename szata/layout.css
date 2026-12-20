@@ -1,0 +1,142 @@
+body{background:#151812}
+body[data-tab=kroniki]{background:linear-gradient(#130e09a8,#120e0999),url(atelier.svg) center top/auto 100vh fixed}
+.banner,#nav-toggle,body[data-tab=home] #details>h2{display:none}
+.campaign-strip{text-align:center;background:#30251d;color:#f6d79e;font:16px Fondamento;padding:6px;overflow-wrap:anywhere}
+main{align-items:start;gap:26px}
+main aside{background:radial-gradient(#fff4d8,#e7cca1);color:#392116;border:4px double #855529;padding:14px 8px;box-shadow:0 6px 24px #08050155}
+main aside figure{width:142px;margin:auto}
+main aside figure img:first-child{width:132px;height:158px;object-fit:cover;border-radius:72px 72px 0 0;border:4px double #935826}
+aside .signature strong,aside .signature small,aside nav a,aside .player-picker button[data-slot]{color:#52241a}
+aside nav a{padding:14px 8px;border-color:#96734466}
+aside nav a[aria-current]{background:linear-gradient(95deg,#541411,#942f24);color:#ffebc4}
+aside nav a:hover{background:#613524;color:#ffebc4}
+main #details .info{padding:0;background:none;border:0}
+#details .info>p,#details .info>h4,#details .info>ol{padding:12px 18px;margin:0;background:#25261e;border-bottom:1px solid #91734142}
+#details .info>h3{padding:14px 18px;background:linear-gradient(95deg,#4a1918,#231c16);margin:18px 0 0;border:1px solid #93734b}
+.seal{background:linear-gradient(#100f09a6,#090b09cd),url(panorama-grodu.jpg) center/cover;text-align:center;padding:24px;border:1px solid #8a693e}
+.seal img{display:block;width:75px;height:78px;object-fit:contain;margin:0 auto 10px}
+.seal h2{font:clamp(34px,4vw,68px)/1.1 Fondamento;margin:12px auto;color:#ffebbe}
+.seal time{display:inline-block;background:#163331;padding:6px 22px;color:#ffe7b9;font:20px Fondamento}
+.numbers,.categories{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;background:#23251e;border:1px solid #886d40}
+.numbers div{padding:14px;font-size:15px}.numbers b{display:block;color:#ffda8d;font:26px Fondamento}
+.info .realm-grid section:first-child{background:linear-gradient(110deg,#4b211c,#231c18)}
+.info .realm-grid section:last-child{background:linear-gradient(110deg,#183a36,#21241f)}
+#kroniki #volumes.royalStack{display:grid;grid-template-columns:1fr;gap:34px;padding:0;border:0}
+#kroniki .collection{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:start;gap:4%}
+#kroniki .collection .book{display:block;position:relative;max-width:250px;box-shadow:none;aspect-ratio:auto;transform:none;text-align:center;border-radius:0;font-size:0;background:none}
+#kroniki .collection .book:before,#kroniki .collection .book:after,#kroniki .collection .book>strong,#kroniki #volumes .book>small,#kroniki #volumes .book>strong{display:none}
+#kroniki .collection .book .crest{object-fit:contain;position:static;height:42cqw;width:39cqw;padding:0;border:0;border-radius:0}
+#kroniki .collection .book .writer{font-size:10cqw}
+#kroniki .collection .book .period{font-size:6cqw}
+#kroniki .collection .houseBook button{width:100%}
+#kroniki .collection .houseBook .book:after{display:block;content:'Kronika dynastii';font:18px Fondamento;position:static}
+#kroniki .scope{background:#17140ede;padding:16px;margin-top:35px}
+.categories{grid-template-columns:repeat(5,1fr)}
+.categories button,.navigator>*{font:18px Fondamento;color:#ffe2ae;background:#29241c;border:1px solid #896537;padding:12px 6px;cursor:pointer}
+.categories [aria-pressed=true]{background:#852921}
+.balance{display:grid;grid-template-columns:2fr 3fr;padding:20px;background:radial-gradient(#fff3d4,#e8ca96);color:#492e19;text-align:center;align-items:center}
+.balance>div:first-child{background:linear-gradient(125deg,#872c24,#52120f);padding:16px;color:#ffe5a7}
+.balance>div:first-child p{text-align:left}.balance b{float:right}
+#details .balance>div:last-child h3{color:#5d311b}
+.balance strong{display:grid;place-items:center;margin:auto;width:148px;height:148px;border-radius:50%;font:30px Fondamento;background:radial-gradient(closest-side,#f8e9c9 80%,transparent 82%),conic-gradient(#23463e var(--won),#b39971 0)}
+body[data-tab=drzewo] main{display:block;max-width:none;padding:12px}
+body[data-tab=drzewo] aside,body[data-tab=drzewo] .campaign-strip{display:none}
+body[data-tab=drzewo] #details{background:radial-gradient(#fff4d8,#e8cc9c);padding:10px;border:4px double #98693b}
+body[data-tab=drzewo] #details h2,body[data-tab=drzewo] #details .info>h3{text-align:center;background:none;border:0;color:#52241a;padding:3px;margin:0}
+body[data-tab=drzewo] .info{display:flex;flex-direction:column;color:#432418}
+.family-panel{order:-1;position:relative}
+.tree-scroll{height:72vh;background:transparent;border:0}
+.navigator{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;background:#251c12;width:fit-content;margin:auto}
+.navigator>*{padding:8px 14px;max-width:185px}
+.tree-canvas li[role=button]{border-radius:68px 68px 6px 6px;background:#f6e5c4;color:#442416}
+.tree-canvas li[role=button] strong,.tree-canvas li .heir-note{color:#672b20}
+.tree-canvas li[role=button].ruler{background:#73211b;color:#ffedc8}
+.tree-canvas li.ruler strong{color:#ffedc8}
+.tree-canvas li img{border-radius:50% 50% 5% 5%}
+@media(max-width:850px){
+ main{display:block;padding:12px}
+ main aside{padding:0;margin-bottom:12px}
+ aside figure,aside .signature,aside nav{display:none}
+ aside #nav-toggle{display:block;width:100%;padding:11px;background:none;border:0;color:#421f16;font:18px Fondamento}
+ aside #nav-toggle[aria-expanded=true]+nav{display:grid;grid-template-columns:1fr}
+ #kroniki .collection{grid-template-columns:1fr;gap:34px}
+ #kroniki .collection .houseBook button{width:60%}
+ .numbers,.categories{grid-template-columns:repeat(2,1fr)}
+ .categories button:last-child{grid-column:1/-1}
+ .balance{grid-template-columns:1fr;padding:12px}
+ .navigator>*{font-size:15px;padding:7px}
+ .tree-scroll{height:65vh}
+}
+
+#reading-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;background:#312117;padding:6px}
+#reading-tools button{border:1px solid #ad8b59;color:#ffdfaa;padding:6px;background:#422818;font:16px Fondamento}
+#reading-tools button:disabled{opacity:.55}
+#details .info .highlights{margin:12px 0;padding:16px;background:linear-gradient(110deg,#14322d,#26241c);border:1px solid #87683e}
+.highlights h3{margin:0}.highlights p{border-left:2px solid #b78546;padding-left:12px}
+body[data-tab=drzewo] #details .info>h3{order:-2}
+body[data-tab=drzewo] #details .info>details{color:#512917;background:#f7e5bf;padding:10px}
+#kroniki .collection .houseBook button{font-size:0}
+#kroniki .collection .houseBook button::after{position:static;inset:auto}
+@media(min-width:851px){#kroniki .collection .houseBook{padding-inline:10%}}
+
+body[data-tab=drzewo]:not(:has(.tree-canvas)) main aside{display:block}
+body[data-tab=drzewo]:not(:has(.tree-canvas)) aside nav{display:grid}
+@media(min-width:851px){body[data-tab=drzewo] .family-panel{padding-left:165px}.navigator{position:absolute;left:0;top:10px;width:152px;display:grid;grid-template-columns:1fr 1fr 1fr}.navigator>*{min-width:0;padding:10px 4px}.navigator>:nth-child(n+4){grid-column:1/-1;width:100%}}
+@media(max-width:850px){.player-picker{background:linear-gradient(100deg,#53201c,#92322a);color:#ffe6b7}aside .player-picker button[data-slot]{color:#ffebbe}#kroniki .collection .book .writer{overflow-wrap:anywhere}}
+
+.archive{margin:18px 0;display:grid;grid-template-columns:minmax(0,37fr) minmax(0,63fr);gap:14px;align-items:start;overflow-wrap:anywhere}
+.estate,.register>details,.change-log{background:#24251f;border:1px solid #6f5a3b;padding:15px}
+.estate{background:linear-gradient(125deg,#2b3028,#1c211d)}
+.estate h2,.register summary strong{font:normal 21px/1.3 Fondamento,Georgia;color:#ffe7b6;margin:0}
+.estate h2{padding-bottom:14px;border-bottom:1px solid #76613f}
+.lands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;margin-top:18px}
+.lands span:before{content:'◆ ';font-size:10px;color:#c39b59}
+.register details+details{margin-top:10px}
+.register summary,.domain-ledger summary{cursor:pointer}
+.change-log p{display:flex;justify-content:space-between;gap:12px}
+.domain-ledger{background:#f0dfbb;padding:18px;color:#51291b;margin:14px 0}
+#details .domain-ledger h3{margin:0 0 10px;color:#722217}
+.domain-ledger button,.kin button{border:1px solid #896537;padding:8px;color:#492b19;background:#f8eaca;margin:3px;font:17px Fondamento;cursor:pointer}
+.domain-ledger button[aria-pressed=true],.navigator [aria-pressed=true]{background:#7a261b;color:#ffe4ae}
+.domain-ledger table{width:100%;text-align:left;overflow-wrap:anywhere}
+.bars{display:flex;align-items:end;gap:4px;height:145px;margin:12px auto;overflow-x:auto}
+.bars span{flex:1;min-width:32px;text-align:center;padding:3px;background:linear-gradient(#8b3022,#461814);color:#ffeac4}
+.tree-canvas li.distant{opacity:.42}
+.tree-canvas li.departed img{filter:grayscale(1)}
+.kin{clear:both;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#reading-tools{align-items:center;color:#ffebca}
+dialog .spread{font-size:var(--reading-size,100%)}
+:fullscreen dialog[open]{width:98vw;max-width:1220px;max-height:99dvh}
+@media(max-width:850px){.archive{grid-template-columns:1fr}.domain-ledger table{font-size:14px}.domain-ledger{padding:10px}}
+@media(max-width:760px){dialog .spread{grid-template-columns:minmax(0,1fr)}#reading-tools{gap:4px}#reading-tools button{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){dialog .spread .page:last-child{animation:fold .42s ease-out;transform-origin:left center}@keyframes fold{from{transform:perspective(1200px) rotateY(-68deg);filter:brightness(.7)}to{transform:perspective(1200px) rotateY(0);filter:brightness(1)}}}
+
+aside .player-picker>div{display:flex;align-items:stretch;justify-content:center;gap:4px}
+aside .player-picker>div button[data-slot]{flex:1;display:grid;min-width:0;justify-items:center;gap:3px;background:#351f19;color:#ffebbe;border:2px solid #70553a;padding:6px;max-width:49%;overflow-wrap:anywhere;white-space:normal;height:auto}
+aside .player-picker>div button[data-slot][aria-pressed=true]{background:#81251e;border-color:#dfa952}
+aside .player-picker>div button[data-slot] img{width:28px;height:32px;object-fit:contain}
+aside .player-picker>div button[data-slot] span{font:15px Fondamento}
+aside .player-picker>div #player-slot{display:none}
+#family-card .kin button{font-size:16px}
+#family-card button{margin:4px}
+#details .tree-canvas li[role=button] img{border:3px double #a17d47}
+@media(min-width:851px){aside figure:before{content:'♛';position:absolute;top:-18px;left:calc(50% - 13px);font-size:27px;color:#865422;text-shadow:0 1px #fff3cc;z-index:1}}
+
+.overview{display:grid;grid-template-columns:35fr 65fr;gap:14px;margin:12px 0}
+#details .info .overview .highlights{margin:0}
+.peace{background:radial-gradient(#294132,#18241e);text-align:center;align-content:center;border:1px solid #816744;padding:14px}
+.peace b{font-size:36px;color:#edc783}
+.reign-years{color:#62351e;font-size:14px;text-align:center;padding:8px;border-block:1px solid #986d40}
+#dismiss,aside:not(.crowned) figure:before{display:none}
+#nav-toggle img{width:32px;height:40px;object-fit:cover;vertical-align:middle;border-radius:20px 20px 3px 3px;margin-right:10px}
+@media(max-width:850px){
+ .overview{grid-template-columns:1fr}
+ .reign-years{display:none}
+ body.drawer-open{overflow:hidden}
+ body.drawer-open main aside{display:block;position:fixed;inset:0 auto 0 0;width:min(88vw,365px);max-width:100%;margin:0;overflow:auto;z-index:10;box-shadow:0 0 0 100vw #080602ba}
+ body.drawer-open #dismiss{display:block;margin-left:auto;background:#5f211c;color:#ffe4b2;border:0;padding:14px;font:18px Fondamento}
+ body.drawer-open aside .signature,body.drawer-open .reign-years{display:block}
+ body.drawer-open aside figure{display:block;margin-top:8px}
+ body.drawer-open aside figure img:first-child{width:78px;height:92px;margin:auto}
+ body.drawer-open aside #nav-toggle{display:none}
+}

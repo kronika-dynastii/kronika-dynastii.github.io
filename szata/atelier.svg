@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940">
+<defs>
+<linearGradient id="oak" x2="0" y2="1"><stop stop-color="#976139"/><stop offset=".18" stop-color="#50311f"/><stop offset=".38" stop-color="#21130f"/><stop offset=".6" stop-color="#693f25"/><stop offset="1" stop-color="#120c09"/></linearGradient>
+<linearGradient id="hide"><stop stop-color="#100906"/><stop offset=".23" stop-color="#fcce85" stop-opacity=".14"/><stop offset=".61" stop-color="#240c06" stop-opacity=".2"/><stop offset="1" stop-color="#0b0604"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffce71" stop-opacity=".85"/><stop offset=".2" stop-color="#ff9e38" stop-opacity=".3"/><stop offset="1" stop-color="#e48420" stop-opacity="0"/></radialGradient>
+<g id="book"><rect width="43" height="160" rx="6"/><rect width="43" height="160" rx="6" fill="url(#hide)"/><path stroke="#b48b55" stroke-width="2" d="M3 16H40M3 21H40M3 49H40M3 112H40M3 144H40M3 140H40"/><path stroke="#bc8844" fill="none" d="M21 63l9 15-9 15-9-15Z"/></g>
+<pattern id="stack" width="384" height="206" patternUnits="userSpaceOnUse"><rect width="384" height="206" fill="#100b08"/>
+<use href="#book" x="0" y="22" fill="#51241a"/><use href="#book" transform="translate(43 6) scale(.8 1.1)" fill="#5a411f"/><use href="#book" transform="translate(78 30) scale(1.2 .95)" fill="#203936"/><use href="#book" transform="translate(130 22)" fill="#5f2d22"/><use href="#book" transform="translate(202 33) rotate(11) scale(.92 .9)" fill="#754228"/><use href="#book" transform="translate(246 14) scale(.8 1.05)" fill="#37341c"/><use href="#book" transform="translate(281 54) scale(1.4 .8)" fill="#753a22"/><use href="#book" x="341" y="22" fill="#3a241c"/>
+<rect y="182" width="384" height="24" fill="url(#oak)"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="2.6"/></filter>
+<g id="candle"><rect x="-12" width="24" height="112" rx="5" fill="#d3ae6b"/><path fill="#f3ce89" d="M-12 0H12V18Q7 24 6 10L0 9V40Q-6 44-7 11H-12Z"/><path fill="#fff5b4" d="M0 0Q-16-9 4-45Q1-30 7-20Q14-7 0 0"/><path fill="#765029" d="M-28 107H28L9 125V149L33 159H-33L-9 149V125Z"/><circle cy="-12" r="200" fill="url(#light)"/></g>
+</defs>
+<rect width="1600" height="940" fill="#150e09"/>
+<g filter="url(#soft)"><rect width="1600" height="940" fill="url(#stack)"/>
+<path stroke="#21150e" stroke-width="36" d="M250 0V940M650 0V940M1050 0V940M1430 0V940"/>
+<path stroke="#82512c" stroke-width="3" d="M238 0V940M638 0V940M1038 0V940M1418 0V940"/>
+<use href="#candle" x="1480" y="435"/><use href="#candle" x="141" y="229"/><use href="#candle" x="736" y="23"/>
+</g></svg>

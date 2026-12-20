@@ -28,7 +28,7 @@ function renderHome(sample) {
     ? wars.map(war => {
         if (typeof war === 'string' || !war?.start_date) return paragraph(typeof war === 'string' ? war : war?.name || '');
         const battle = war.last_battle;
-        const details = [['Atakujący', war.attacker], ['Obrońca', war.defender], ['Początek wojny', war.start_date], ['Stan zapisu', war.as_of],
+        const details = [['Atakujący', war.attacker], ['Obrońca', war.defender], ['Cel wojenny', war.target], ['Początek wojny', war.start_date], ['Stan zapisu', war.as_of],
           ['Zwycięzca ostatniej bitwy', battle?.winner], ['Straty w ostatniej bitwie', battle ? 'Atakujący: '+battle.attacker_losses+' · Obrońca: '+battle.defender_losses : '']]
           .filter(([, value]) => value).map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + escapeHtml(value) + '</dd></div>').join('');
         return '<h4>' + escapeHtml(war.name) + '</h4><dl class="realm-list">' + details + '</dl>';
@@ -44,6 +44,7 @@ function renderHome(sample) {
     return id ? reportPortrait(second, id) || reportPortrait(player, id) : '';
   }
   function secondRole(field, example, image) {
+    if(!hasCampaignPlayer('P2'))return '';
     if (!live) return rolePortrait('P2', '', example, image);
     const name = secondProfile[field] || 'Brak danych w raporcie P2';
     return '<div class="kd-pair kd-role"><figure>' + secondImage(secondProfile[field + '_id']) +
@@ -53,7 +54,7 @@ function renderHome(sample) {
     ? '<figure>' + secondImage(secondProfile.character_id) + '<figcaption><small>P2 · Władca</small><strong>' +
       escapeHtml(secondProfile.character || 'Brak danych w raporcie P2') + '</strong></figcaption></figure>'
     : '<figure><img src="portret-p2.jpg" width="768" height="1024" alt=""><figcaption><small>P2 · Postać przykładowa</small>Milena Jeziorańska</figcaption></figure>';
-  const portraits = '<section class="kd-leads"><h3>Główne postacie</h3><div class="kd-pair">' + ruler + secondRuler + '</div></section>';
+  const portraits = '<section class="kd-leads"><h3>Główne postacie</h3><div class="kd-pair">' + ruler + (hasCampaignPlayer('P2')?secondRuler:'') + '</div></section>';
   return pageHeader(live ? 'Aktywna kampania' : 'Kampania przykładowa', escapeHtml((live || sample).campaign.name)).replace('</header>', portraits + '</header>')
     + panel('Aktualna głowa dynastii', (reportPortrait(player, profile.dynasty_head_id) ? '<div class="kd-pair kd-role"><figure>'+reportPortrait(player, profile.dynasty_head_id)+'<figcaption><small>P1</small>'+escapeHtml(head)+'</figcaption></figure></div>' : rolePortrait('P1', head, 'Aldona Wysocka', 'portret-p1.jpg'))
       + secondRole('dynasty_head', 'Milena Jeziorańska', 'portret-p2.jpg'))
@@ -92,7 +93,7 @@ function selectedFamilyTree() {
   return renderFamilyTree(slot, saved, false);
 }
 function renderCharacters() {
-  const switches = ['P1','P2'].map(slot =>
+  const switches = ['P1','P2'].filter(hasCampaignPlayer).map(slot =>
     '<button type="button" aria-controls="kd-tree" data-tree="'+slot+'" aria-pressed="'+(slot===selectedTree)+'">'+slot+'</button>').join('');
   return '<div class="tree-switch" role="group" aria-label="Wybór gracza">'+switches+'</div><div id="kd-tree">'+selectedFamilyTree()+'</div>';
 }
@@ -149,7 +150,7 @@ const bookmarks = {P1:0, P2:0};
 function renderChronicle() {
   if (!openBook) {
     return pageHeader('Kronika', 'Wybierz księgę gracza') + '<div class="kd-shelf">' +
-      Object.keys(books).map(slot => '<button class="kd-cover" type="button" data-book="'+slot+'" aria-label="Otwórz księgę gracza '+slot+'">'+bookCoverContent(slot)+'</button>').join('')+'</div>';
+      Object.keys(books).filter(hasCampaignPlayer).map(slot => '<button class="kd-cover" type="button" data-book="'+slot+'" aria-label="Otwórz księgę gracza '+slot+'">'+bookCoverContent(slot)+'</button>').join('')+'</div>';
   }
   const pages = pagesForPlayer(openBook);
   const lastSpread = Math.max(0, Math.floor((pages.length - 1) / 2) * 2);
@@ -379,3 +380,13 @@ chronicleView.addEventListener('keydown', event => {
   }
 });
 if (campaignData) renderAll();
+
+function centerFamily(){
+  const area=document.querySelector('#kd-tree .tree-scroll');
+  const canvas=area?.querySelector('.tree-canvas');
+  if(!canvas||!area.clientWidth)return;
+  canvas.style.zoom=Math.min(1,Math.max(.55,(area.clientWidth-26)/parseFloat(canvas.style.width)));
+  area.scrollLeft=(area.scrollWidth-area.clientWidth)/2;
+}
+new MutationObserver(()=>requestAnimationFrame(centerFamily)).observe(document.querySelector('#view-characters'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+window.addEventListener('resize',centerFamily);

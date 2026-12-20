@@ -1,5 +1,7 @@
+import {organizeCard} from './szata/library.js';
 import { campaignInvitations } from './kampanie-p2.mjs';
-import { pairingCode, matchesProfile } from './profil-analyzera.mjs';
+import {linkedSlots} from './nazwa-gracza.mjs';
+import { pairingCode } from './profil-analyzera.mjs';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, setPersistence, browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
@@ -80,7 +82,7 @@ onAuthStateChanged(auth, user => {
   if (destination === '#ustawienia') location.replace('profil.html');
   else if (destination === '#profil' || libraryRoute) showLibrary();
   books.textContent = 'Wczytywanie kampanii…';
-  const snapshots = new Map();
+  const snapshots = new Map(), linked = new Map();
   let shared = new Set();
   let assigned = new Set(), reported = new Set();
   let dbFailed = false, reportFailed = false, dbReady = false, reportsReady = false;
@@ -89,7 +91,10 @@ onAuthStateChanged(auth, user => {
     books.replaceChildren();
     for (const campaign of KD_LIBRARY) {
       if (!shared.has(campaign.slug) && !assigned.has(campaign.slug) && !reported.has(campaign.slug)) continue;
-      books.append(campaignCard(campaign,snapshots.get(campaign.slug)));
+      const slots=[...(linked.get(campaign.slug)||[])];
+      if(shared.has(campaign.slug))slots.push('P2');
+      const names=Object.fromEntries(slots.map(slot=>[slot,user.displayName]));
+      books.append(organizeCard(campaignCard(campaign,snapshots.get(campaign.slug),names),user.uid,campaign.id,snapshots.get(campaign.slug)));
     }
     if (dbFailed || reportFailed) books.append(' Nie udało się odczytać części biblioteki.');
     else if (!books.childElementCount) books.textContent = dbReady && reportsReady ? 'Nie masz jeszcze przypisanych kampanii.' : 'Wczytywanie kampanii…';
@@ -120,7 +125,9 @@ onAuthStateChanged(auth, user => {
       const data = await response.json();
       if (data.schema !== 2 || campaignKey(data) !== String(campaign.id)) throw new Error('Inna kampania');
       snapshots.set(campaign.slug,data);
-      return matchesProfile(code, data.profile_participants);
+      const slots=await linkedSlots(code,data.profile_participants);
+      linked.set(campaign.slug,slots);
+      return slots.length>0;
     }));
     if (auth.currentUser?.uid !== user.uid) return;
     reportFailed = results.some(result => result.status === 'rejected');
