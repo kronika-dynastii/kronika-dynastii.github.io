@@ -1,0 +1,64 @@
+@font-face{font-family:Fondamento;src:url(Fondamento-Regular.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#111410;color:#fae8c7;font:17px/1.55 Georgia;--edge:max(6vw,(100vw - 1200px)/2)}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{font:inherit;background:none;border:0}
+header,nav,.brand,footer,.action{display:flex;align-items:center}
+header,footer{padding:0 var(--edge);background:linear-gradient(#1b1b16,#0d100e);border-block:1px solid #94703e;gap:32px}
+header{height:84px;position:sticky;top:0;z-index:5;font:19px Fondamento;box-shadow:0 6px 22px #0006}
+.brand{font-size:26px;gap:14px;color:#ffe4aa;margin-right:auto}
+.brand img{width:58px;filter:drop-shadow(0 0 8px #f4ad4255);transition:filter .25s}
+.brand:is(:hover,:focus-visible) img{filter:drop-shadow(0 0 14px #f8b747)}
+nav{gap:24px}
+i{width:7px;height:7px;transform:rotate(45deg);background:#ab844a;box-shadow:0 0 0 2px #15140f,0 0 0 3px #855e32}
+.login,#menu{border:1px solid #987340;padding:11px 16px;color:#ffdfa3;background:#30261c}
+.action{display:inline-flex;justify-content:center;gap:13px;font:23px Fondamento;padding:14px 40px;color:#ffe8b7;background:linear-gradient(110deg,#5a1914,#9c3728,#581711);border:4px double #dcaf68;box-shadow:0 6px 18px #0008,inset 0 0 10px #240c08}
+.action svg{width:25px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round}
+#menu,.A header .action,.A .more,.B .hero .action{display:none}
+.hero{min-height:clamp(530px,71vh,850px);padding:56px var(--edge);display:flex;align-items:center;background:linear-gradient(90deg,#090e0ced,#0b100da1 30%,transparent 72%),linear-gradient(0deg,#10130ffc,transparent 33%),url(panorama-grodu.jpg) center/cover}
+small{font:bold 14px Georgia;letter-spacing:4px;text-transform:uppercase;color:#ecc586}
+h1,h2{font:clamp(80px,7vw,112px)/.98 Fondamento;margin:18px 0;color:#ffedc8;text-shadow:0 3px 14px #0009}
+em{color:#efc580;font-style:normal}
+.hero p{max-width:35ch;font-size:20px;margin:24px 0 30px}
+.notes{padding:38px var(--edge) 60px;display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;border-top:1px solid #896135}
+article{scroll-margin:105px}
+h2{font-size:36px;margin:0 0 22px;color:#f2ce90}
+time,.notes a,footer{color:#d7b681}
+footer{padding-block:26px;font-size:15px}
+footer span{margin-right:auto}
+.B header{border-bottom:4px double #98713c;gap:25px}
+.B nav{gap:18px}
+.B nav i{height:26px;width:1px;transform:none;background:linear-gradient(transparent,#f4c778,transparent);box-shadow:none}
+.B header .action{align-self:flex-start;border:0;background:linear-gradient(90deg,#511717,#8f3329 12%,#701914 85%,#49120e);clip-path:polygon(0 0,100% 0,100% 100%,50% 85%,0 100%);height:105px;padding:0 26px 26px;outline:1px solid #e6b961;outline-offset:-6px}
+.B .login{background:none;border:0;padding:8px 0}
+.more{font:23px Fondamento;color:#f9da9c;border-bottom:1px solid #bd955d;padding-bottom:7px}
+a:hover,button:hover{color:white;filter:brightness(1.16)}
+:focus-visible,.B header .action:focus-visible{outline:3px solid #ffe199;outline-offset:-3px}
+dialog{background:#24221a;color:#ffebc5;border:4px double #ac8048;width:min(420px,95vw);padding:26px;text-align:center}
+dialog::backdrop{background:#060805bf}
+dialog form{text-align:right;font-size:24px}
+dialog .action{font-size:19px;padding:10px 18px}
+@media(max-width:1150px){
+header,.B header{gap:16px;font-size:16px;padding:0 3%}
+.brand{font-size:21px;gap:7px}.brand img{width:45px}nav,.B nav{gap:12px}
+.B header .action{font-size:18px;padding-inline:14px}
+}
+@media(max-width:850px){
+header,.B header{height:66px;gap:8px}
+#menu{display:block;padding:9px 10px;min-height:44px}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:#171913;border:1px solid #96703e;padding:15px 20px 24px;box-shadow:0 18px 25px #0008}
+.expanded nav{display:grid;gap:6px;font-size:20px}
+nav a,.login{padding:12px;text-align:center}
+nav i,.B nav i{width:100%;height:1px;transform:none;box-shadow:none;background:linear-gradient(90deg,transparent,#9d7542,transparent)}
+.B nav{left:auto;width:min(80vw,330px);background:linear-gradient(105deg,#dbbc87,#f5e3bb);color:#472319}
+.B nav a{text-align:left}
+.B .login{color:#ffe7bd;background:#732222;padding:12px 6px}
+.B header .action{height:78px;padding:0 10px 15px;gap:4px;font-size:16px}
+.B header .action svg{display:none}
+.B .brand{font-size:17px;max-width:145px;line-height:1.1}
+.B .brand img{width:38px}
+.B #menu{order:3}
+.hero{align-items:flex-end;min-height:590px;padding:180px 6vw 34px;background:linear-gradient(0deg,#10130f 0%,#10130fbb 50%,transparent 85%),url(panorama-grodu.jpg) 64% center/cover}
+h1{font-size:65px}.hero p{font-size:17px}.notes{grid-template-columns:1fr}
+footer{flex-wrap:wrap;gap:12px}footer span{width:100%}
+}

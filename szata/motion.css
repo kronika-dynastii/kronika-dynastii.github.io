@@ -1,0 +1,11 @@
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#10130f}
+.scene,.hero:after,.hero canvas{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.scene{background:url(panorama-grodu.jpg) center/cover;z-index:-3;transform-origin:62% 42%}
+.hero canvas{z-index:-2}
+.hero:after{content:'';z-index:-1;background:linear-gradient(90deg,#090e0ced,#0b100dcb 30%,transparent 68%),linear-gradient(0deg,#10130ffc,transparent 30%)}
+#pause{position:absolute;bottom:22px;right:var(--edge);background:#12140ee3;border:1px solid #ac8952;border-radius:50%;width:44px;height:44px;color:#ffdf9a;font:bold 16px Georgia;line-height:1}
+@media(max-width:850px){
+.scene{background-position:64% center}
+.hero:after{background:linear-gradient(0deg,#10130f 0%,#10130fdd 49%,#10130fa3 60%,transparent 79%)}
+}
+@media(prefers-reduced-motion:reduce){.scene{transform:none!important}.hero canvas,#pause{display:none}}

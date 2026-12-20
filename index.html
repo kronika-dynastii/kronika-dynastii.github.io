@@ -1,34 +1,35 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#181815"><title>Kronika Dynastii — portal projektu</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="portal.css"><style>
-:root{--gutter:max(5vw,calc((100vw - 1200px)/2))}main{padding:0}header{border-top:3px solid #947747}nav{min-height:64px}nav div{font:600 15px Georgia,serif;align-items:center;flex-wrap:wrap}.hero{border:0;border-bottom:1px solid #927449;margin:0;padding:clamp(52px,7vw,100px) var(--gutter);min-height:clamp(440px,54vw,620px);display:flex;align-items:center;background:linear-gradient(90deg,#0d100fe0 0%,#12141085 35%,transparent 68%),url("panorama-grodu.jpg") center 48%/cover}
-.hero h1{font-size:clamp(62px,7.8vw,112px);letter-spacing:-.04em;margin:12px 0 18px}.hero h1 em{font-weight:400}.hero .intro{color:#f4e7cf;max-width:34ch;font-size:clamp(17px,1.4vw,20px)}.hero .button{background:#e2bf7e;border:1px solid #e6ca94;padding:12px 22px;box-shadow:0 3px 15px #16120d60}.hero .button:hover{background:#f1d59d}.library,.notes{margin-inline:var(--gutter)}.library{padding-block:32px}.book{min-height:128px}.library h2{font-size:clamp(28px,3vw,40px)}.book:hover{outline:1px solid var(--gold)}.eyebrow{text-transform:uppercase;letter-spacing:.16em}.notes{padding-bottom:32px}
-@media(max-width:680px){nav{min-height:0}.hero{align-items:flex-end;min-height:510px;padding:150px 6vw 30px;background:linear-gradient(0deg,#10130ffd 0%,#10130fbb 40%,#10130f08 80%),url("panorama-grodu.jpg") 73% center/cover}.hero h1{font-size:62px}.hero .intro{max-width:31ch}.library{padding-top:24px}}
-.account,dialog button{font:inherit;color:#efd399;background:#30251e;border:1px solid #96774a;padding:7px 12px;cursor:pointer}.hero button{font:inherit;font-weight:bold;cursor:pointer}.library[hidden]{display:none}.notes{padding-top:30px}#projekt p+p{margin-top:12px}dialog{background:#24231d;color:#eee1c6;border:1px solid #987b50;max-width:min(420px,90vw);padding:24px}dialog::backdrop{background:#080908bc}dialog p{margin:12px 0 18px}button:focus-visible{outline:3px solid #ffd58a;outline-offset:3px}
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#181815"><title>Kronika Dynastii — portal projektu</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="portal.css"><style>.account,dialog button{font:inherit;color:#efd399;background:#30251e;border:1px solid #96774a;padding:7px 12px;cursor:pointer}.hero button{font:inherit;font-weight:bold;cursor:pointer}.library[hidden]{display:none}.notes{padding-top:30px}#projekt p+p{margin-top:12px}dialog{background:#24231d;color:#eee1c6;border:1px solid #987b50;max-width:min(420px,90vw);padding:24px}dialog::backdrop{background:#080908bc}dialog p{margin:12px 0 18px}button:focus-visible{outline:3px solid #ffd58a;outline-offset:3px}
 #account-dialog{width:min(440px,calc(100vw - 28px));max-width:none;max-height:90dvh;box-sizing:border-box;padding:0;border:1px solid #aa8954;border-radius:8px;color:#f1e4cb;background:#22231e;box-shadow:0 20px 70px #0009}
 .account-heading{display:flex;align-items:center;gap:14px;padding:20px;background:linear-gradient(110deg,#55282c,#29211e);border-bottom:1px solid #776044}.account-heading img{width:50px;border-radius:5px}.account-heading h2{flex:1;font-size:26px}.account-heading button{font-size:22px;line-height:1;padding:7px}.account-body{padding:20px}.account-body [hidden]{display:none}
 .account-modes{display:flex;margin-bottom:16px}.account-modes button{flex:1}.account-modes [aria-pressed=true],.account-body .submit{background:#dfbf83;color:#251d15}.account-body label{display:grid;gap:4px;margin:12px 0}.account-body input{font:inherit;width:100%;padding:8px 10px;border:1px solid #877552;border-radius:3px;background:#151713;color:#fff4df}.account-body input:focus-visible{outline:2px solid #ebc983}.account-body .submit{width:100%;margin-top:5px}.account-body small{display:block;color:#cebea2;margin-top:12px}.account-body [role=status]:empty{display:none}
 
-nav .profile-actions{display:inline-flex;align-items:center;gap:4px;position:relative;max-width:100%}
+.profile-actions{display:inline-flex;align-items:center;gap:4px;position:relative;max-width:100%}
 #profile-menu summary{list-style:none;line-height:1.55}
 #profile-menu summary::-webkit-details-marker{display:none}
 #profile-menu summary:focus-visible{outline:3px solid #ffd58a}
 .profile-options{position:absolute;right:0;top:100%;z-index:5;display:grid;min-width:145px;background:#30251e}
 .profile-options button{text-align:left}
 #account-open{overflow-wrap:anywhere;min-width:0}
-.landing{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.landing .hero{flex:1}
-.section-nav{flex-wrap:wrap;justify-content:center;flex-direction:row;align-items:center;gap:clamp(24px,6vw,80px);padding-block:24px;border-bottom:1px solid var(--line);font-size:clamp(19px,3vw,30px)}
-.section-nav a:hover{text-decoration:underline}
-</style><link rel="stylesheet" href="karty-kampanii.css"><style>body.library-view .hero,body.library-view .section-nav{display:none}body.library-view .landing{min-height:0}</style></head>
-<body><div class="landing"><header><nav aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a><div class="profile-actions"><button type="button" class="account" id="account-open">Zaloguj / Zarejestruj</button><details id="profile-menu" hidden>
+</style><link rel="stylesheet" href="karty-kampanii.css"><link rel="stylesheet" href="szata/home.css"><link rel="stylesheet" href="szata/show.css"><link rel="stylesheet" href="szata/motion.css"><link rel="stylesheet" href="szata/portal.css"></head><body id="start" data-show="B" class="B">
+<header><a href="./" class="brand"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a>
+<button id="menu" aria-expanded="false" aria-controls="links">☰ Menu</button>
+<nav id="links"><a href="aktualnosci.html">Aktualności</a><i></i><a href="o-projekcie.html">O projekcie</a><i></i><a href="pobierz.html" id="download">Pobierz</a></nav>
+<button class="open action" id="choose">Biblioteka</button>
+<div class="profile-actions"><button type="button" class="account" id="account-open">Zaloguj / Zarejestruj</button><details id="profile-menu" hidden>
 <summary class="account" aria-label="Menu profilu">☰</summary>
 <section class="profile-options" aria-label="Opcje profilu">
 <a class="account" href="profil.html">Ustawienia</a><a class="account" href="profil.html?widok=znajomi">Lista znajomych</a>
 <button type="button" class="account" id="logout">Wyloguj</button>
-</section></details></div></nav></header>
-<section class="hero"><div><p class="eyebrow">Crusader Kings III</p><h1>Kronika<br><em>Dynastii</em></h1><p class="intro">Rodziny, wojny i następcy tronu. Poznaj dzieje kampanii zapisane podczas rozgrywki.</p><button type="button" class="button" id="choose" aria-haspopup="dialog" aria-controls="campaign-gate">Biblioteka</button></div></section>
-</div><main><nav class="section-nav" aria-label="Działy portalu"><a href="o-projekcie.html">O projekcie</a><a href="aktualnosci.html">Aktualności</a><a href="pobierz.html">Pobierz</a></nav>
-<section id="kampanie" class="library" hidden><h2 tabindex="-1">Biblioteka kampanii</h2><div id="books"></div><noscript>Włącz JavaScript, aby otworzyć bibliotekę kampanii.</noscript></section>
+</section></details></div></header>
+<main><section class="hero"><div><small>Crusader Kings III</small><h1>Kronika<br><em>Dynastii</em></h1><p>Rodziny, wojny i następcy tronu. Poznaj dzieje kampanii zapisane podczas rozgrywki.</p>
+<a class="more" href="#projekt">Poznaj projekt ↓</a></div></section>
+<section id="projekt">
+<div class="intro"><small>O projekcie</small><h2>Jak powstaje kronika?</h2></div>
+<div class="steps"></div>
+<figure><a href="szata/rozkladowka.png" target="_blank" rel="noopener"><img src="szata/rozkladowka.png" alt="Kronika Piastów, strony 3 i 4. Początek panowania Siemowita."></a>
+<figcaption><span>Kronika Piastów · Przykład</span><a href="szata/rozkladowka.png" target="_blank" rel="noopener">Powiększ przykład →</a></figcaption></figure>
+<article id="aktualnosci"><small>Instalacja</small><h3>Rozpocznij swoją kronikę</h3><p>Pobierz mod i Analyzer. Instrukcja poprowadzi Cię od instalacji do pierwszego raportu.</p><a href="pobierz.html">Pobierz pliki →</a></article></section><section id="kampanie" class="library" hidden><h2 tabindex="-1">Biblioteka kampanii</h2><div id="books"></div><noscript>Włącz JavaScript, aby otworzyć bibliotekę kampanii.</noscript></section>
 </main>
 <footer>Kronika Dynastii · Projekt społeczności graczy CK3</footer><dialog id="campaign-gate" aria-labelledby="gate-title">
 <h2 id="gate-title">Zaloguj się, aby wybrać kampanię</h2><p>Otwórz konto gracza, aby przejść do formularza.</p>
@@ -98,4 +99,4 @@ form.onsubmit = event => {
   statusText.textContent = 'Łączenie z usługą kont…';
   window.dispatchEvent(new Event('kd-auth-submit'));
 };
-</script><script src="widok-kampanii.js"></script><script src="biblioteka.js"></script><script type="module" src="konto.mjs?v=biblioteka-3" onerror="accountModuleFailed()"></script></body></html>
+</script><script src="widok-kampanii.js"></script><script src="biblioteka.js"></script><script type="module" src="konto.mjs?v=biblioteka-4" onerror="accountModuleFailed()"></script><script src="szata/show.js"></script><script src="szata/atmosphere.js" data-motion="E"></script><script src="szata/menu.js"></script></body></html>

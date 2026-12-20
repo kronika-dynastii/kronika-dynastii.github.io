@@ -1,0 +1,58 @@
+#projekt{scroll-margin:84px;display:grid;grid-template-columns:1fr 1fr;gap:24px 44px;padding:34px var(--edge) 42px;border-block:1px solid #916d3c;background:radial-gradient(ellipse at 60% 50%,#42302077,transparent 65%),#151611}
+.intro,.steps{grid-column:1/-1}
+.intro{text-align:center}
+.intro h2{margin:9px 0 0;font-size:43px;line-height:1.15}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.stage{position:relative}
+.stageTitle,.medal,figcaption,#aktualnosci>div:first-child{display:flex;align-items:center}
+.stageTitle{gap:16px;font:26px Fondamento;color:#ffe4ae}
+.stageTitle em{display:block;font: bold 12px Georgia;text-transform:uppercase;letter-spacing:2px;color:#d9af6c;margin-bottom:4px}
+.medal{background:radial-gradient(#772d23,#381510);border-radius:50%;border:4px double #c49a53;box-shadow:0 4px 10px #0007;width:70px;height:70px;flex:none;justify-content:center}
+.medal svg{fill:none;stroke:#ffda90;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:76%}
+#projekt p{color:#e0d1b8;line-height:1.52;margin:10px 0 0}
+[data-show=A] .stage:not(:last-child):after{content:'⟶';color:#cd9f60;position:absolute;top:10px;right:-34px;font-size:29px}
+figure{margin:0;align-self:center;min-width:0}
+figure img{display:block;width:100%;border-radius:9px;box-shadow:0 10px 25px #0009}
+figcaption,#aktualnosci>div:first-child{justify-content:space-between;gap:12px;flex-wrap:wrap}
+figcaption{margin-top:13px;font-size:15px;color:#d3bc94}
+#projekt a{color:#ffda92}
+#projekt a:hover{text-decoration:underline}
+#aktualnosci{align-self:center;padding:32px;background:linear-gradient(120deg,#30251e,#201b16);border:4px double #856438;box-shadow:0 6px 16px #0004}
+#aktualnosci h3{margin:20px 0 0;font:29px Fondamento;color:#ffe3ab}
+#aktualnosci .open{display:inline-block;margin-top:22px;border-bottom:1px solid #977749;padding-bottom:3px}
+[data-show=B] #projekt{grid-template-columns:2fr 3fr;grid-template-rows:auto 1fr auto;gap:16px 42px}
+[data-show=B] .intro{text-align:left;grid-column:1;align-self:end}
+[data-show=B] .intro h2{font-size:38px}
+[data-show=B] .steps{grid-column:1;display:block;align-self:start}
+[data-show=B] figure{grid-column:2;grid-row:1/3}
+.stage summary{cursor:pointer;list-style:none;padding:14px 0}
+.stage summary:after{content:'+';margin-left:auto;color:#e3ba78}
+.stage[open] summary:after{content:'−'}
+.stage[open] .medal{background:radial-gradient(#a7412e,#5b1913)}
+details.stage{border-bottom:1px solid #87683e}
+details .medal{height:56px;width:56px;background:#28261c}
+#projekt details p{margin:0 8px 18px 72px}
+[data-show=B] #aktualnosci{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding:20px 26px;margin-top:10px}
+[data-show=B] #aktualnosci>div:first-child{display:grid}
+[data-show=B] #aktualnosci h3,[data-show=B] #aktualnosci .open{margin:0}
+[data-show=B] #aktualnosci p{margin-top:4px}
+@media(max-width:1000px){
+#projekt,[data-show=B] #projekt{display:flex;flex-direction:column;scroll-margin:84px}
+.steps{display:flex;flex-direction:column;gap:16px}
+[data-show=A] .stage:not(:last-child):after{display:none}
+[data-show=B] .intro,[data-show=B] .steps{align-self:stretch}
+[data-show=B] #aktualnosci{display:block}
+[data-show=B] #aktualnosci>div:first-child{display:flex}
+[data-show=B] #aktualnosci h3,[data-show=B] #aktualnosci .open{margin-top:15px}
+figure{width:min(100%,680px)}
+}
+@media(max-width:850px){
+#projekt,[data-show=B] #projekt{scroll-margin:66px;padding:22px 5%}
+.intro h2,[data-show=B] .intro h2{font-size:30px}
+.stageTitle{font-size:22px}
+.medal{width:53px;height:53px}
+#projekt p{font-size:16px}
+#projekt details p{margin-left:0}
+#aktualnosci,[data-show=B] #aktualnosci{padding:18px}
+figcaption{font-size:14px;gap:6px}
+}

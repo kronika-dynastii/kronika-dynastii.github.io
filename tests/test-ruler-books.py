@@ -64,6 +64,9 @@ with sync_playwright() as pw:
         assert books.count()==2
         for index,label,other in [(0,"Pierwszy","Drugi"),(1,"Drugi","Pierwszy")]:
             books.nth(index).click()
+            if number==2:
+                assert page.locator(".spread .page").count()==1
+                page.locator("#next").click()
             if index==1:
                 assert page.locator(".contents-link").filter(has_text="Dwór i polityka · Wejście do rady").count()==1
                 assert page.locator(".contents-link").filter(has_text="Test utraty").count()==0
@@ -75,6 +78,7 @@ with sync_playwright() as pw:
             assert label+" wpis "+slot in content and other+" wpis" not in content
             page.locator("#close").click()
         page.locator("[data-id= dynasty]").click()
+        if number==2: page.locator("#next").click()
         index=page.locator(".contents-link").filter(has_text="Drugi wpis "+slot)
         assert index.count()==1 and not page.locator(".contents-link").filter(has_text="Pierwszy wpis").count()
         for label in ["Zmiana dziedzica","Zmiana głowy dynastii"]:

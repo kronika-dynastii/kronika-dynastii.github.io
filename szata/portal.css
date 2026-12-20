@@ -1,0 +1,57 @@
+main{padding:0;max-width:none;margin:0}header nav{padding:0;background:none;border:0;min-height:0}
+header .brand{white-space:normal}header .brand img{height:auto}
+header .profile-actions{max-width:min(23vw,300px)}#account-open{max-height:64px;overflow:auto}
+[hidden],.library-view .hero,.library-view #projekt{display:none!important}
+dialog h2,#kampanie h2{font-size:clamp(24px,4vw,40px);line-height:1.2}
+dialog{text-align:left}dialog form{text-align:left;font:17px Georgia}
+footer{padding-block:26px}#kampanie{padding:54px var(--edge);min-height:75vh;background:linear-gradient(#130f0ad9,#151510fb),url(panorama-grodu.jpg) center/cover}
+#books .folio{min-width:0;background:#251d15;border:1px solid #967343;box-shadow:0 12px 25px #0006;overflow-wrap:anywhere}
+#books .campaign-card{border:0;border-bottom:1px solid #947443;background:linear-gradient(112deg,#411b17,#211710);min-height:170px}
+#books .campaign-card h3{font:27px Fondamento;color:#ffe4ad}
+.folio button{padding:12px;color:#edce95}.folio button:hover{text-decoration:underline}
+.folio.star{order:-1;border-color:#ffc46a}.folio.archive{order:2}.folio.archive:before{content:'Archiwum';display:block;padding:8px 18px;background:#423b2a}
+@media(max-width:850px){header .profile-actions{max-width:100%}.profile-options{right:0}#books{grid-template-columns:1fr}#menu{padding:9px 5px}header .brand{min-width:0}header .action{flex-shrink:0}}
+
+main .hero{margin:0;border:none}#projekt .intro{margin:0}
+#kampanie h2{overflow-wrap:anywhere}#kampanie>button,#filters button{padding:9px 16px;background:#30251e;border:1px solid #977041;margin:6px 6px 14px 0}
+#filters [aria-pressed=true]{color:#241508;background:#efce90}
+#books .folio{padding:0;margin:0}
+#books .folio button{font-size:16px}
+#books .campaign-card div{display:flex;align-items:center;gap:14px}
+#books .campaign-card img{border:2px solid #aa874e;border-radius:48%}
+@media(min-width:851px){#books{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}}
+
+body.library-view{background:linear-gradient(#110b07a6,#100a07bf),url(atelier.svg) center/cover fixed}
+#kampanie{display:grid;grid-template-columns:235px minmax(0,1fr);align-items:start;gap:22px;background:none;padding:32px var(--edge)}
+#kampanie>:not(#books,#filters){grid-column:1/-1;justify-self:center;max-width:100%;overflow-wrap:anywhere}
+#kampanie h2{text-align:center;margin:0}
+#filters{display:grid;gap:9px;padding:20px 14px;border:4px double #855529;background:radial-gradient(#fff4d8,#dfbc88);color:#47251b}
+#filters h3{margin:0 auto 6px;font:26px Fondamento}
+#filters button,#filters select,#filters input{background:#ffefcf73;border:1px solid #aa8350;padding:10px 8px;font:16px Georgia;color:#4a281b;margin:0;width:100%;min-width:0;text-align:left}
+#filters button[aria-pressed=true]{background:linear-gradient(#8a372a,#581e19);color:#ffebc5}
+#books{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+#books.no-match:after{content:'Brak pasujących kampanii.'}
+#books .folio{width:min(100%,390px);border:5px double #d5ab64;border-radius:20px 6px 6px 20px;box-shadow:0 12px 25px #000b,inset 0 0 0 9px #1f0e095e;position:relative;text-align:center;padding:30px 24px 18px;background:linear-gradient(90deg,#140905bb,#ffffff14 4%,#0007 8%,#fff2 9%,transparent 10%),url(grain.svg),radial-gradient(#872e2b,#3e100e)}
+#books .folio:nth-child(even){background-color:#153e40;background-blend-mode:normal,overlay,luminosity}
+#books .campaign-card{background:none;box-shadow:none;padding:12px 4px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;color:#ffe9bb;font:20px Fondamento}
+#books .campaign-card>*{width:100%;margin:0}
+#books .campaign-card small{letter-spacing:1px;font-size:12px}
+#books .campaign-card div{width:45%;flex-direction:column;font-size:17px}
+#books .campaign-card img{width:88px;height:110px;border:4px double #e3b86e;border-radius:46px 46px 4px 4px}
+#books .progress{background:#eed4a6;color:#4f2918;padding:12px;font:16px Georgia}
+#books .folio.star:before{content:'★';position:absolute;top:-5px;right:9%;background:#763120;color:#ffe288;padding:8px;z-index:1}
+@media(max-width:850px){#kampanie{display:block;padding:18px 4%}#filters{display:flex;flex-wrap:wrap;background:#241912;margin:18px auto;padding:10px;gap:4px}#filters h3{display:none}#filters button{flex:1;background:#332318;color:#ffe4ae;font-size:14px}#filters input,#filters select{background:#241912;color:#ffe4ae}#filters input::placeholder{color:#edd8b4}}
+
+#books .folio{background-blend-mode:normal,soft-light,normal;background-color:#75211e}
+#books .folio:nth-child(even){background:linear-gradient(90deg,#140905bb,#ffffff14 4%,#0007 8%,#fff2 9%,transparent 10%),url(grain.svg),radial-gradient(#245054,#0c2123);background-blend-mode:normal,soft-light,normal}
+#books .folio .campaign-card:hover{background:#18090655}
+#books .folio .campaign-card:focus-visible{outline:2px solid #ffc883}
+
+#books .timeline{border-block:1px solid #cfa766;padding:9px 0;font:17px Fondamento;color:#ffe6ad}
+
+.hero #pause{z-index:3;pointer-events:auto}
+#books .folio .corner{position:absolute;width:40px;height:40px;pointer-events:none}
+.corner:nth-of-type(1){top:-6px;left:-6px}
+.corner:nth-of-type(2){top:-6px;right:-6px;transform:scaleX(-1)}
+.corner:nth-of-type(3){bottom:-6px;left:-6px;transform:scaleY(-1)}
+.corner:nth-of-type(4){bottom:-6px;right:-6px;transform:scale(-1)}
