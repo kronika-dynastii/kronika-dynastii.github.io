@@ -59,12 +59,12 @@ async function campaignCrest(player) {
   return canvas.toDataURL();
 }
 
-async function loadBookCampaign(players,reports){
+async function loadBookCampaign(players,reports,live){
   const slug=new URLSearchParams(location.search).get('kampania');
-  const campaign=(await loadCampaignCatalog()).find(entry=>entry.slug===slug);
+  const campaign=(live ? KD_LIBRARY : await loadCampaignCatalog()).find(entry=>entry.slug===slug);
   if(!campaign) throw Error('Brak kampanii');
   const version='?v='+Date.now();
-  const data=await loadCurrentReport(campaign);
+  const data=live && recentReports.get(campaign.id)===live ? live : await loadCurrentReport(campaign);
   document.title=campaign.title+' · Kronika Dynastii';
   document.querySelector('.banner h1').textContent=campaign.title;
   document.querySelector('#full-report').href='kronika.html?kampania='+encodeURIComponent(slug);

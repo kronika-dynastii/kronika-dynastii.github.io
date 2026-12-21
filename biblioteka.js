@@ -54,6 +54,18 @@ function watchReports(refresh, reader, immediate = false) {
 }
 
 const recentReports = new Map();
+const liveReports = new Map();
+function acceptLive(id,data) {
+  const previous = recentReports.get(id);
+  const number = (r,k)=>Number(r.players[k]?.report_number||0);
+  if (previous && Object.keys(previous.players).some(k=>!data.players[k] ||
+      number(data,k)<number(previous,k))) return false;
+  if (previous && previous.campaign.save_status?.pending===false &&
+      data.campaign.save_status?.pending && !Object.keys(data.players).some(k=>number(data,k)>number(previous,k))) return false;
+  liveReports.set(id,data);
+  recentReports.set(id,data);
+  return true;
+}
 async function loadCurrentReport(campaign) {
   const {id,file} = campaign;
   if (!/^(?:[0-9]+|[a-f0-9]{32})$/.test(id) || file !== 'data/kampanie/kd/'+id+'/campaign.json')
@@ -87,6 +99,7 @@ async function loadCurrentReport(campaign) {
       if (before.some(k => !candidate.players[k] || number(candidate,k)<number(best,k))) continue;
       const newer = slots.some(k => !best.players[k] || number(candidate,k)>number(best,k));
       if (!newer) {
+        if (best === liveReports.get(id) && best.campaign.save_status?.pending !== true) continue;
         const pending = d => d.campaign.save_status?.pending;
         if (pending(best) === false && pending(candidate) !== false) continue;
         if (best !== previous && !(pending(best) !== false && pending(candidate) === false)) continue;

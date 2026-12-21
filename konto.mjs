@@ -63,6 +63,7 @@ onAuthStateChanged(auth, user => {
   unsubscribe?.();
   stopReports?.();
   recentReports.clear();
+  liveReports.clear();
   pairing.textContent = 'Kopiuj kod do Analyzera';
   books.replaceChildren();
   shelf.hidden = true;
@@ -84,6 +85,7 @@ onAuthStateChanged(auth, user => {
   else if (destination === '#profil' || libraryRoute) showLibrary();
   books.textContent = 'Wczytywanie kampanii…';
   let active = true;
+  const streams = new Map();
   const snapshots = new Map(), linked = new Map();
   let shared = new Set();
   let assigned = new Set(), reported = new Set();
@@ -122,9 +124,21 @@ onAuthStateChanged(auth, user => {
     const code = await pairingCode(user.uid);
     const results = await Promise.allSettled(catalog.map(async campaign => {
       const data = await loadCurrentReport(campaign);
-      snapshots.set(campaign.slug,data);
+      if (!active || auth.currentUser?.uid !== user.uid) return false;
+      snapshots.set(campaign.slug,recentReports.get(campaign.id) || data);
       const slots=await linkedSlots(code,data.profile_participants);
       linked.set(campaign.slug,slots);
+      if (slots.includes('P1') && !streams.has(campaign.id) && active) {
+        streams.set(campaign.id,()=>{});
+        import('./live.mjs').then(({follow})=>{
+          if (!active) return;
+          streams.set(campaign.id,follow(db,campaign.id,report=>{
+            if (!active || auth.currentUser?.uid!==user.uid) return;
+            snapshots.set(campaign.slug,report);
+            render();
+          }));
+        }).catch(()=>streams.delete(campaign.id));
+      }
       return slots.length>0;
     }));
     if (!active || auth.currentUser?.uid !== user.uid) return;
@@ -143,7 +157,7 @@ onAuthStateChanged(auth, user => {
   const stop = watchReports(() => {
     if (!reportsReady || !shelf.hidden) return refreshReports();
   }, null, true);
-  stopReports = () => { active = false; stop(); };
+  stopReports = () => { active = false; stop(); for (const close of streams.values()) close(); };
 });
 byId('choose').onclick = () => auth.currentUser ? location.assign('index.html?widok=biblioteka') : gate.showModal();
 byId('account-open').onclick = event => auth.currentUser ? showLibrary() : openAccount(event.currentTarget);
