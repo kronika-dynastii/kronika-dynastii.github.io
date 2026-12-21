@@ -28,3 +28,13 @@ jobs:
       - name: Sprawdź strukturę strony i danych
         run: node tests/validate-site.mjs
 
+      - name: Skonfiguruj Pythona do testu wydajności
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Zmierz wydajność portalu w Chrome
+        timeout-minutes: 6
+        run: |
+          python -m pip install playwright==1.51.0
+          python -B tests/performance.py

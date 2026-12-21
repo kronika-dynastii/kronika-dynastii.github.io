@@ -123,10 +123,12 @@ with sync_playwright() as pw:
         p.fill('#display-name','QA2')
         p.click('#remove-avatar')
         p.click('#profile-editor [type=submit]')
+        expect(loc('#save-result')).to_have_text('Profil zapisany.')
         assert p.evaluate("saved.photoURL===null && saved.displayName==='QA2'")
         p.set_input_files('#avatar-file','logo-kronika-dynastii.png')
         p.wait_for_selector('#portrait[src^="data:"]')
         p.click('#profile-editor [type=submit]')
+        expect(loc('#save-result')).to_have_text('Profil zapisany.')
         assert p.evaluate("saved.photoURL.startsWith('data:image/')")
         p.click('#password-panel summary')
         for old,confirm,msg in [('current-qa','other-qa','jednakowe'),('invalid-qa','next-qa','obecne'),('current-qa','next-qa','zmienione')]:
