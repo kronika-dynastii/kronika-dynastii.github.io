@@ -9,7 +9,7 @@ const watch = runInNewContext(readFileSync('biblioteka.js', 'utf8') + '\nwatchRe
   clearTimeout() { tick = null; }
 });
 const stop = watch(() => calls++, reader);
-assert.equal(delay,30000);
+assert.equal(delay,10000);
 await tick();
 assert.equal(calls,1);
 reader.open = true;
@@ -19,7 +19,7 @@ reader.open = false;
 document.hidden = true;
 reader.dispatchEvent(new Event('close'));
 await Promise.resolve();
-assert.equal(delay,60000);
+assert.equal(delay,30000);
 assert.equal(calls,2);
 document.hidden = false;
 document.dispatchEvent(new Event('visibilitychange'));
@@ -30,3 +30,26 @@ stop();
 window.dispatchEvent(new Event('focus'));
 assert.equal(calls,3);
 assert.equal(tick,null);
+
+const campaign = {id:'13',file:'data/kampanie/kd/13/campaign.json'};
+let callsTo = [], unavailable = false, number = 71;
+const load = runInNewContext(readFileSync('biblioteka.js','utf8')+'\nloadCurrentReport', {
+  location:{hostname:'kronika-dynastii.github.io'}, AbortSignal,
+  fetch: async url => {
+    callsTo.push(url);
+    const raw = url.startsWith('https://raw.githubusercontent.com/');
+    if (raw && unavailable) throw Error('offline');
+    return {ok:true,json:async()=>({schema:2,campaign:{id:13},players:{P1:{report_number:raw?72:number}}})};
+  }
+});
+const report = async()=> (await load(campaign)).players.P1.report_number;
+assert.equal(await report(),72);
+assert.equal(callsTo.length,1);
+unavailable = true;
+assert.equal(await report(),72);
+assert.ok(callsTo.at(-1).startsWith(campaign.file+'?'));
+number = 73;
+assert.equal(await report(),73);
+await assert.rejects(load({...campaign,id:'14'}));
+unavailable = false;
+assert.equal(await report(),73);

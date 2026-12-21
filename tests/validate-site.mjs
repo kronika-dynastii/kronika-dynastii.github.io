@@ -75,7 +75,9 @@ for (const entry of catalog) {
   const snapshot = validateCampaign(await readFile(resolve(root, entry.file), 'utf8'));
   assert(String(snapshot.campaign.public_id ?? snapshot.campaign.id) === entry.id, 'Eksport innej kampanii: ' + entry.slug);
 }
-assert(scriptJs.includes('fetch(selectedCampaign.file'), 'Kronika musi pobrać własny eksport.');
+const loader = await readFile(resolve(root, 'biblioteka.js'), 'utf8');
+assert(scriptJs.includes('loadCurrentReport(selectedCampaign)') &&
+  loader.includes('campaignKey(data) !== String(id)') && loader.includes('read(file,20000)'), 'Kronika musi pobrać własny eksport.');
 assert(/validateAnalyzerExport/.test(scriptJs), 'script.js nie waliduje danych Analyzera.');
 assert(/playerDynastyCardMarkup/.test(scriptJs), 'script.js nie renderuje kart dynastii graczy.');
 
