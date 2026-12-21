@@ -47,7 +47,7 @@ const invitations = document.createElement('section');
 shelf.append(invitations);
 let invites;
 let unsubscribe;
-let timer;
+let stopReports;
 let registering = false;
 function showLibrary() {
   shelf.hidden = false;
@@ -61,7 +61,7 @@ function renderName(user) {
 onAuthStateChanged(auth, user => {
   invites?.stop();
   unsubscribe?.();
-  clearTimeout(timer);
+  stopReports?.();
   pairing.textContent = 'Kopiuj kod do Analyzera';
   books.replaceChildren();
   shelf.hidden = true;
@@ -82,12 +82,13 @@ onAuthStateChanged(auth, user => {
   if (destination === '#ustawienia') location.replace('profil.html');
   else if (destination === '#profil' || libraryRoute) showLibrary();
   books.textContent = 'Wczytywanie kampanii…';
+  let active = true;
   const snapshots = new Map(), linked = new Map();
   let shared = new Set();
   let assigned = new Set(), reported = new Set();
   let dbFailed = false, reportFailed = false, dbReady = false, reportsReady = false;
   function render() {
-    if (auth.currentUser?.uid !== user.uid) return;
+    if (!active || auth.currentUser?.uid !== user.uid) return;
     books.replaceChildren();
     for (const campaign of KD_LIBRARY) {
       if (!shared.has(campaign.slug) && !assigned.has(campaign.slug) && !reported.has(campaign.slug)) continue;
@@ -106,21 +107,20 @@ onAuthStateChanged(auth, user => {
     render();
   }, () => { dbFailed = true; render(); });
   async function refreshReports() {
-    if (auth.currentUser?.uid !== user.uid) return;
+    if (!active || auth.currentUser?.uid !== user.uid) return;
     let catalog;
     try {
       catalog = await loadCampaignCatalog();
     } catch {
-      if (auth.currentUser?.uid === user.uid) {
+      if (active && auth.currentUser?.uid === user.uid) {
         reportFailed = true;
         render();
-        timer = setTimeout(refreshReports, 60000);
       }
       return;
     }
     const code = await pairingCode(user.uid);
     const results = await Promise.allSettled(catalog.map(async campaign => {
-      const response = await fetch(campaign.file, {cache:'no-cache'});
+      const response = await fetch(campaign.file+'?v='+Date.now(), {cache:'no-store',signal:AbortSignal.timeout(20000)});
       if (!response.ok) throw new Error('Błąd odczytu raportu');
       const data = await response.json();
       if (data.schema !== 2 || campaignKey(data) !== String(campaign.id)) throw new Error('Inna kampania');
@@ -129,7 +129,7 @@ onAuthStateChanged(auth, user => {
       linked.set(campaign.slug,slots);
       return slots.length>0;
     }));
-    if (auth.currentUser?.uid !== user.uid) return;
+    if (!active || auth.currentUser?.uid !== user.uid) return;
     reportFailed = results.some(result => result.status === 'rejected');
     results.forEach((result, index) => {
       if (result.status === 'fulfilled') {
@@ -141,9 +141,11 @@ onAuthStateChanged(auth, user => {
     invites.refresh();
     reportsReady = true;
     render();
-    timer = setTimeout(refreshReports, 60000);
   }
-  refreshReports();
+  const stop = watchReports(() => {
+    if (!reportsReady || !shelf.hidden) return refreshReports();
+  }, null, true);
+  stopReports = () => { active = false; stop(); };
 });
 byId('choose').onclick = () => auth.currentUser ? location.assign('index.html?widok=biblioteka') : gate.showModal();
 byId('account-open').onclick = event => auth.currentUser ? showLibrary() : openAccount(event.currentTarget);
