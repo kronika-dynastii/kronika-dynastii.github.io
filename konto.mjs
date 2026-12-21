@@ -130,12 +130,14 @@ onAuthStateChanged(auth, user => {
       linked.set(campaign.slug,slots);
       if (slots.includes('P1') && !streams.has(campaign.id) && active) {
         streams.set(campaign.id,()=>{});
-        import('./live.mjs').then(({follow})=>{
+        import('./live.mjs?v=fast77').then(({follow,measured})=>{
           if (!active) return;
           streams.set(campaign.id,follow(db,campaign.id,report=>{
             if (!active || auth.currentUser?.uid!==user.uid) return;
             snapshots.set(campaign.slug,report);
             render();
+            if (books.querySelector('a[href*="'+campaign.id+'"]') && reported.has(campaign.slug))
+              measured(report,'Biblioteka');
           }));
         }).catch(()=>streams.delete(campaign.id));
       }
