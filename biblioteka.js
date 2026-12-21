@@ -59,7 +59,7 @@ async function loadCurrentReport(campaign) {
   if (!/^(?:[0-9]+|[a-f0-9]{32})$/.test(id) || file !== 'data/kampanie/kd/'+id+'/campaign.json')
     throw Error('Nieprawidłowa ścieżka kampanii');
   const direct = location.hostname === 'kronika-dynastii.github.io';
-  const previous = recentReports.get(id);
+  const started = performance.now();
   async function read(source, timeout) {
     const response = await fetch(source+'?v='+Math.floor(Date.now()/10000), {
       cache:'default', signal:AbortSignal.timeout(timeout)
@@ -70,22 +70,36 @@ async function loadCurrentReport(campaign) {
       throw Error('Nieprawidłowy raport');
     return data;
   }
-  if (!direct) return read(file,20000);
-  let data;
-  try {
-    data = await read('https://raw.githubusercontent.com/kronika-dynastii/kronika-dynastii.github.io/main/'+file,5000);
-  } catch {
-    data = await read(file,10000);
+  const sources = [read(file, 6000)];
+  if (direct) sources.push(read('https://raw.githubusercontent.com/kronika-dynastii/kronika-dynastii.github.io/main/'+file, 5000));
+  const results = await Promise.allSettled(sources);
+  // Read after awaiting to guard against a slower, overlapping refresh.
+  const previous = recentReports.get(id);
+  let best = previous;
+  for (const result of results) {
+    if (result.status !== 'fulfilled') continue;
+    const candidate = result.value;
+    const slots = Object.keys(candidate.players);
+    const number = (d,k) => Number(d.players[k]?.report_number ?? 0);
+    if (!slots.length || slots.some(k => !Number.isSafeInteger(number(candidate,k)) || number(candidate,k)<0)) continue;
+    if (best) {
+      const before = Object.keys(best.players);
+      if (before.some(k => !candidate.players[k] || number(candidate,k)<number(best,k))) continue;
+      const newer = slots.some(k => !best.players[k] || number(candidate,k)>number(best,k));
+      if (!newer) {
+        const pending = d => d.campaign.save_status?.pending;
+        if (pending(best) === false && pending(candidate) !== false) continue;
+        if (best !== previous && !(pending(best) !== false && pending(candidate) === false)) continue;
+      }
+    }
+    best = candidate;
   }
-  // An older Pages build must not undo an update already displayed in this tab.
-  if (previous) {
-    const slots = Object.entries(previous.players);
-    const delta = slots.map(([slot,player]) =>
-      Number(data.players[slot]?.report_number) - Number(player.report_number));
-    if (slots.some(([slot]) => !data.players[slot]) || delta.some(n => n < 0)) return previous;
-    if (!delta.some(n => n > 0) && previous.campaign.save_status?.pending === false &&
-        data.campaign.save_status?.pending === true) return previous;
+  if (!best) throw Error('Brak poprawnego raportu');
+  recentReports.set(id,best);
+  if (previous && Object.keys(best.players).some(k =>
+      best.players[k].report_number !== previous.players[k]?.report_number)) {
+    console.info('KD · nowy raport', Object.values(best.players).map(p=>p.report_number),
+      new Date().toISOString(), Math.round(performance.now()-started), 'ms odczytu');
   }
-  recentReports.set(id,data);
-  return data;
+  return best;
 }
