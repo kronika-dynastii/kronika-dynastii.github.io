@@ -57,7 +57,11 @@ function renderName(user) {
   byId('account-open').textContent = user.displayName || 'Mój profil';
   shelf.querySelector(':scope > small').textContent = user.displayName ? 'Kampanie gracza ' + user.displayName : 'Moje kampanie';
 }
+let initialCatalog = window.kdCatalogStart;
+delete window.kdCatalogStart;
 onAuthStateChanged(auth, user => {
+  let startup = initialCatalog;
+  initialCatalog = null;
   invites?.stop();
   unsubscribe?.();
   stopReports?.();
@@ -120,7 +124,10 @@ onAuthStateChanged(auth, user => {
     if (!active || auth.currentUser?.uid !== user.uid) return;
     let catalog;
     try {
-      catalog = await loadCampaignCatalog();
+      const early = startup;
+      startup = null;
+      catalog = await loadCampaignCatalog(early);
+      if (!active || auth.currentUser?.uid !== user.uid) return;
     } catch {
       if (active && auth.currentUser?.uid === user.uid) {
         reportFailed = true;
@@ -136,6 +143,11 @@ onAuthStateChanged(auth, user => {
       const slots=await linkedSlots(code,data.profile_participants);
       if (!active || auth.currentUser?.uid !== user.uid) return false;
       linked.set(campaign.slug,slots);
+      // Do not wait for unrelated campaigns before displaying a verified card.
+      if (slots.length) reported.add(campaign.slug);
+      else reported.delete(campaign.slug);
+      if (!reportsReady && (slots.length || shared.has(campaign.slug) || assigned.has(campaign.slug)))
+        render();
       if (slots.includes('P1') && !streams.has(campaign.id) && active) {
         streams.set(campaign.id,()=>{});
         import('./live.mjs?v=sync79').then(({follow,measured})=>{

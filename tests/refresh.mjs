@@ -94,3 +94,20 @@ const rescue=runInNewContext(readFileSync('biblioteka.js','utf8')+'\nloadCurrent
 assert.equal((await rescue(campaign)).players.P2.report_number,'26_plus');
 offline=true;
 assert.equal((await rescue(campaign)).players.P1.report_number,85);
+
+// The preload must use the same path validation as refresh and never mask failures.
+{
+  let reads = 0;
+  const entry = {id:'10',slug:'test',title:'Test',file:'data/kampanie/kd/10/campaign.json'};
+  const response = item => ({ok:true,json:async()=>[item]});
+  const catalog = runInNewContext(readFileSync('biblioteka.js','utf8')+'\nloadCampaignCatalog',{
+    AbortSignal,fetch:async()=>{reads++;return response(entry);}
+  });
+  assert.equal((await catalog(Promise.resolve(response(entry))))[0].id,'10');
+  assert.equal(reads,0);
+  await assert.rejects(catalog(Promise.resolve(response({...entry,file:'wrong'}))),/katalog/);
+  await catalog(Promise.resolve(null));
+  await catalog(Promise.resolve({ok:false}));
+  await catalog();
+  assert.equal(reads,3);
+}

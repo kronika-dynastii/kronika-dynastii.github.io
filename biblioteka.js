@@ -2,8 +2,9 @@
 
 const KD_LIBRARY = [];
 
-async function loadCampaignCatalog() {
-  const response = await fetch('data/katalog.json?v='+Date.now(), {cache: 'no-store',signal:AbortSignal.timeout(20000)});
+async function loadCampaignCatalog(initial = null) {
+  const early = initial && await initial;
+  const response = early?.ok ? early : await fetch('data/katalog.json?v='+Date.now(), {cache: 'no-store',signal:AbortSignal.timeout(20000)});
   if (!response.ok) throw new Error('Nie udało się pobrać katalogu kampanii.');
   const catalog = await response.json();
   const ids = new Set(), slugs = new Set();
