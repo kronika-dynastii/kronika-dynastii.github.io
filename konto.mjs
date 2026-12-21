@@ -113,7 +113,7 @@ onAuthStateChanged(auth, user => {
   invites = campaignInvitations(db,user,invitations,(values,accepted=new Set()) => { shared = values; guests = accepted; render(); });
   unsubscribe = onSnapshot(collection(db, 'players', user.uid, 'campaigns'), snapshot => {
     assigned = new Set(snapshot.docs.map(doc => doc.id));
-    dbReady = true;
+    dbFailed = false; dbReady = true;
     render();
   }, () => { dbFailed = true; render(); });
   async function refreshReports() {
@@ -134,10 +134,11 @@ onAuthStateChanged(auth, user => {
       if (!active || auth.currentUser?.uid !== user.uid) return false;
       snapshots.set(campaign.slug,recentReports.get(campaign.id) || data);
       const slots=await linkedSlots(code,data.profile_participants);
+      if (!active || auth.currentUser?.uid !== user.uid) return false;
       linked.set(campaign.slug,slots);
       if (slots.includes('P1') && !streams.has(campaign.id) && active) {
         streams.set(campaign.id,()=>{});
-        import('./live.mjs?v=library77').then(({follow,measured})=>{
+        import('./live.mjs?v=sync79').then(({follow,measured})=>{
           if (!active) return;
           streams.set(campaign.id,follow(db,campaign.id,report=>{
             if (!active || auth.currentUser?.uid!==user.uid) return;
@@ -152,7 +153,10 @@ onAuthStateChanged(auth, user => {
       return slots.length>0;
     }));
     if (!active || auth.currentUser?.uid !== user.uid) return;
-    reportFailed = results.some(result => result.status === 'rejected');
+    reportFailed = results.some((result,i) => result.status === 'rejected' &&
+      !snapshots.has(catalog[i].slug) && (assigned.has(catalog[i].slug) ||
+      shared.has(catalog[i].slug) || reported.has(catalog[i].slug)));
+    const incomplete = results.some(result=>result.status==='rejected');
     results.forEach((result, index) => {
       if (result.status === 'fulfilled') {
         const slug = catalog[index].slug;
@@ -161,7 +165,7 @@ onAuthStateChanged(auth, user => {
       }
     });
     invites.refresh();
-    reportsReady = true;
+    reportsReady = !incomplete;
     render();
   }
   const stop = watchReports(() => {

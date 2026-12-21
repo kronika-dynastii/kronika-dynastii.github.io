@@ -81,9 +81,9 @@ async function loadCurrentReport(campaign) {
     throw Error('Nieprawidłowa ścieżka kampanii');
   const direct = location.hostname === 'kronika-dynastii.github.io';
   const started = performance.now();
-  async function read(source, timeout) {
-    const response = await fetch(source+'?v='+Math.floor(Date.now()/10000), {
-      cache:'default', signal:AbortSignal.timeout(timeout)
+  async function read(source, timeout, retry=false) {
+    const response = await fetch(source+(retry?'':'?v='+Math.floor(Date.now()/10000)), {
+      cache:retry?'force-cache':'default', signal:AbortSignal.timeout(timeout)
     });
     if (!response.ok) throw Error('Brak raportu');
     const data = await response.json();
@@ -93,7 +93,11 @@ async function loadCurrentReport(campaign) {
   }
   const sources = [direct ? read(file, 6000) : read(file,20000)];
   if (direct) sources.push(read('https://raw.githubusercontent.com/kronika-dynastii/kronika-dynastii.github.io/main/'+file, 5000));
-  const results = await Promise.allSettled(sources);
+  let results = await Promise.allSettled(sources);
+  // A stale CDN edge must not erase a valid legacy multiplayer report.
+  if (!recentReports.has(id) && results.every(r=>r.status==='rejected')) {
+    results = await Promise.allSettled([read(file,12000,true)]);
+  }
   // Read after awaiting to guard against a slower, overlapping refresh.
   const previous = recentReports.get(id);
   let best = previous;
