@@ -65,6 +65,23 @@ service cloud.firestore {
         && request.resource.data.state == 'accepted' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state']);
       allow delete: if signedIn() && resource.data.recipient == myCode() && resource.data.state == 'pending';
     }
+    match /liveReports/{id} {
+      function ownsCampaign() {
+        return signedIn() && id.matches('[0-9a-f]{32}')
+          && get(/databases/$(database)/documents/campaignHosts/$(id)).data.host == myCode();
+      }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['host','p1','p2','payload'])
+          && d.host == myCode() && d.p1 is int && d.p1 > 0
+          && d.p2 is int && d.p2 >= 0 && d.payload is string
+          && d.payload.size() <= 950000;
+      }
+      allow get: if ownsCampaign() && (resource == null || resource.data.host == myCode());
+      allow create: if ownsCampaign() && valid();
+      allow update: if ownsCampaign() && valid() && (resource.data.host != myCode()
+        || (request.resource.data.p1 >= resource.data.p1 && request.resource.data.p2 >= resource.data.p2));
+    }
     match /players/{uid}/campaigns/{campaign} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;

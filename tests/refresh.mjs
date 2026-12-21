@@ -59,3 +59,13 @@ number = 74;
 assert.equal(await report(),74);
 number = 71;
 assert.equal(await report(),74);
+
+const sync = runInNewContext(readFileSync('biblioteka.js','utf8')+'\n({acceptLive,loadCurrentReport})', {
+  performance, location:{hostname:'localhost'}, AbortSignal,
+  fetch:async()=>({ok:true,json:async()=>({schema:2,campaign:{id:13},players:{P1:{report_number:74}}})})
+});
+const live = (p1,p2)=>({schema:2,campaign:{id:13},players:{P1:{report_number:p1},P2:{report_number:p2}}});
+assert.ok(sync.acceptLive('13',live(75,3)));
+assert.equal(sync.acceptLive('13',live(76,2)),false);
+assert.equal(sync.acceptLive('13',live(74,4)),false);
+assert.equal((await sync.loadCurrentReport(campaign)).players.P1.report_number,75);
