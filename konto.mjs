@@ -98,7 +98,14 @@ onAuthStateChanged(auth, user => {
       const slots=[...(linked.get(campaign.slug)||[])];
       if(shared.has(campaign.slug))slots.push('P2');
       const names=Object.fromEntries(slots.map(slot=>[slot,user.displayName]));
-      books.append(organizeCard(campaignCard(campaign,snapshots.get(campaign.slug),names),user.uid,campaign.id,snapshots.get(campaign.slug)));
+      const data=snapshots.get(campaign.slug);
+      const card=organizeCard(campaignCard(campaign,data,names),user.uid,campaign.id,data);
+      if(data && liveReports.get(campaign.id)===data){
+        const source=document.createElement('small');
+        source.textContent='Firebase · raport '+data.players.P1.report_number;
+        card.append(source);
+      }
+      books.append(card);
     }
     if (dbFailed || reportFailed) books.append(' Nie udało się odczytać części biblioteki.');
     else if (!books.childElementCount) books.textContent = dbReady && reportsReady ? 'Nie masz jeszcze przypisanych kampanii.' : 'Wczytywanie kampanii…';
@@ -130,15 +137,16 @@ onAuthStateChanged(auth, user => {
       linked.set(campaign.slug,slots);
       if (slots.includes('P1') && !streams.has(campaign.id) && active) {
         streams.set(campaign.id,()=>{});
-        import('./live.mjs?v=fast77').then(({follow,measured})=>{
+        import('./live.mjs?v=library77').then(({follow,measured})=>{
           if (!active) return;
           streams.set(campaign.id,follow(db,campaign.id,report=>{
             if (!active || auth.currentUser?.uid!==user.uid) return;
+            reported.add(campaign.slug);
             snapshots.set(campaign.slug,report);
             render();
             if (books.querySelector('a[href*="'+campaign.id+'"]') && reported.has(campaign.slug))
               measured(report,'Biblioteka');
-          }));
+          },{library:true}));
         }).catch(()=>streams.delete(campaign.id));
       }
       return slots.length>0;

@@ -1,12 +1,18 @@
-import {doc, onSnapshot} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {doc, onSnapshot, getDocFromServer} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
-export function follow(db,id,notify) {
+export function follow(db,id,notify,{library=false}={}) {
   if (!/^[a-f0-9]{32}$/.test(id)) return ()=>{};
   const ref = doc(db,'liveReports',id);
-  let current, stopped=false;
+  let current, stopped=false, unsubscribe, retry, failures=0, checking=false, lastRead=0;
   const receive = snapshot=>{
     if (stopped) return;
-    if (!snapshot.exists() || snapshot.metadata.fromCache) return;
+    if (snapshot.metadata.fromCache) return;
+    if (!snapshot.exists()) {
+      current=null;
+      liveReports.delete(id);
+      return;
+    }
+    lastRead=Date.now();
     try {
       const row = snapshot.data(), data = JSON.parse(row.payload);
       const n = k=>Number(data.players[k]?.report_number||0);
@@ -18,17 +24,42 @@ export function follow(db,id,notify) {
       }
     } catch { console.warn('Pominięto niepoprawny raport Firebase'); }
   };
-  const unsubscribe=onSnapshot(ref,{includeMetadataChanges:true},receive,()=>{
-    current=null;
-    liveReports.delete(id);
-  });
-  function resume(){
-    if (!document.hidden && current && recentReports.get(id)===current) notify(current);
+  function connect(){
+    if (stopped) return;
+    clearTimeout(retry);
+    unsubscribe?.();
+    unsubscribe=onSnapshot(ref,{includeMetadataChanges:true},snapshot=>{
+      if (!snapshot.metadata.fromCache) failures=0;
+      receive(snapshot);
+    },error=>{
+      if (stopped) return;
+      current=null;
+      liveReports.delete(id);
+      if (!library) return;
+      const delay=error.code==='permission-denied' ? 60000 : Math.min(60000,1500*2**Math.min(failures++,6));
+      retry=setTimeout(connect,delay);
+    });
   }
+  connect();
+  async function resume(){
+    if(stopped || document.hidden) return;
+    if (!library) {
+      if(current && recentReports.get(id)===current) notify(current);
+      return;
+    }
+    if(checking || Date.now()-lastRead<3000) return;
+    checking=true;
+    try { receive(await getDocFromServer(ref)); }
+    catch { /* The listener retries independently. */ }
+    finally { checking=false; }
+  }
+  if(library) window.addEventListener('online',resume);
   document.addEventListener('visibilitychange',resume);
   return ()=>{
     stopped=true;
-    unsubscribe();
+    clearTimeout(retry);
+    window.removeEventListener('online',resume);
+    unsubscribe?.();
     document.removeEventListener('visibilitychange',resume);
   };
 }
