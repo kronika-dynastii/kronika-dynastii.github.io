@@ -1,5 +1,5 @@
 import {organizeCard} from './szata/library.js';
-import { campaignInvitations } from './kampanie-p2.mjs';
+import { campaignInvitations } from './kampanie-p2.mjs?v=slots77';
 import {linkedSlots} from './nazwa-gracza.mjs';
 import { pairingCode } from './profil-analyzera.mjs';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
@@ -87,7 +87,7 @@ onAuthStateChanged(auth, user => {
   let active = true;
   const streams = new Map();
   const snapshots = new Map(), linked = new Map();
-  let shared = new Set();
+  let shared = new Set(), guests = new Set();
   let assigned = new Set(), reported = new Set();
   let dbFailed = false, reportFailed = false, dbReady = false, reportsReady = false;
   function render() {
@@ -96,7 +96,7 @@ onAuthStateChanged(auth, user => {
     for (const campaign of KD_LIBRARY) {
       if (!shared.has(campaign.slug) && !assigned.has(campaign.slug) && !reported.has(campaign.slug)) continue;
       const slots=[...(linked.get(campaign.slug)||[])];
-      if(shared.has(campaign.slug))slots.push('P2');
+      if(guests.has(campaign.slug))slots.push('P2');
       const names=Object.fromEntries(slots.map(slot=>[slot,user.displayName]));
       const data=snapshots.get(campaign.slug);
       const card=organizeCard(campaignCard(campaign,data,names),user.uid,campaign.id,data);
@@ -110,7 +110,7 @@ onAuthStateChanged(auth, user => {
     if (dbFailed || reportFailed) books.append(' Nie udało się odczytać części biblioteki.');
     else if (!books.childElementCount) books.textContent = dbReady && reportsReady ? 'Nie masz jeszcze przypisanych kampanii.' : 'Wczytywanie kampanii…';
   }
-  invites = campaignInvitations(db,user,invitations,values => { shared = values; render(); });
+  invites = campaignInvitations(db,user,invitations,(values,accepted=new Set()) => { shared = values; guests = accepted; render(); });
   unsubscribe = onSnapshot(collection(db, 'players', user.uid, 'campaigns'), snapshot => {
     assigned = new Set(snapshot.docs.map(doc => doc.id));
     dbReady = true;
