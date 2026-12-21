@@ -1,4 +1,4 @@
-import {organizeCard} from './szata/library.js?v=6612';
+import {organizeCard} from './szata/library.js?v=6616';
 import { campaignInvitations } from './kampanie-p2.mjs?v=slots77';
 import {linkedSlots} from './nazwa-gracza.mjs';
 import { pairingCode } from './profil-analyzera.mjs';
@@ -85,6 +85,7 @@ onAuthStateChanged(auth, user => {
   else if (destination === '#profil' || libraryRoute) showLibrary();
   books.textContent = 'Wczytywanie kampanii…';
   let active = true;
+  const archives = new Map();
   const streams = new Map();
   const snapshots = new Map(), linked = new Map();
   let shared = new Set(), guests = new Set();
@@ -99,7 +100,7 @@ onAuthStateChanged(auth, user => {
       if(guests.has(campaign.slug))slots.push('P2');
       const names=Object.fromEntries(slots.map(slot=>[slot,user.displayName]));
       const data=snapshots.get(campaign.slug);
-      const card=organizeCard(campaignCard(campaign,data,names),user.uid,campaign.id,data);
+      const card=organizeCard(campaignCard(campaign,data,names),user.uid,campaign.id,data,archives);
       if(data && liveReports.get(campaign.id)===data){
         const source=document.createElement('small');
         source.textContent='Firebase · raport '+data.players.P1.report_number;
