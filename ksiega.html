@@ -530,9 +530,10 @@ loadBookCampaign(players,reports).then(slot=>{
   document.querySelector('main').hidden=false;
   document.querySelector('#loading').hidden=true;
   window.addEventListener('hashchange',navigate);
-  let refreshing=false;
+  let refreshing=false, queuedLive, measureLive;
   async function refreshCampaign(live){
-    if(dialog.open || refreshing || document.querySelector('#family-card[open]'))return;
+    if(refreshing){if(live?.campaign)queuedLive=live;return;}
+    if(dialog.open || document.querySelector('#family-card[open]'))return;
     refreshing=true;
     try{
       const latestPlayers={},latestReports={};
@@ -543,12 +544,19 @@ loadBookCampaign(players,reports).then(slot=>{
       Object.assign(players,latestPlayers);
       Object.assign(reports,latestReports);
       selectPlayer(latestPlayers[slot]?slider.value:first);
+      const source=liveReports.get(liveId);
+      if(source && recentReports.get(liveId)===source &&
+         String(reports.P1?.report ?? players.P1?.report)===String(source.players.P1.report_number))
+        measureLive?.(source,'Kronika');
     }catch(error){console.warn('Oczekiwanie na kolejny odczyt kampanii',error)}
-    finally{refreshing=false}
+    finally{
+      refreshing=false;
+      if(queuedLive){const next=queuedLive;queuedLive=null;refreshCampaign(next)}
+    }
   }
   watchReports(refreshCampaign,dialog);
   const liveId=Object.values(reports)[0]?.campaignId;
-  if (liveId) import('./live.mjs').then(m=>m.followBook(liveId,refreshCampaign))
+  if (liveId) import('./live.mjs?v=fast77').then(m=>{measureLive=m.measured;return m.followBook(liveId,refreshCampaign)})
     .catch(()=>console.warn('Firebase niedostępne, pozostaje odczyt publiczny'));
 }).catch(error=>{console.error(error);document.querySelector('#loading').textContent='Nie udało się odczytać raportu tej kampanii.';});
 </script></html>
