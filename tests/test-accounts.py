@@ -11,7 +11,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 auth = """
-const user={uid:'qa',displayName:'QA',photoURL:'logo-kronika-dynastii.png',email:'qa@example.invalid'};
+const user={getIdToken:async()=>'qa',reload:async()=>{if(window.deleted){user.photoURL=null;user.displayName='QA2';window.saved={photoURL:null,displayName:user.displayName};window.deleted=false}},uid:'qa',displayName:'QA',photoURL:'logo-kronika-dynastii.png',email:'qa@example.invalid'};
 export const getAuth=()=>({currentUser:user}),onAuthStateChanged=(a,cb)=>cb(location.pathname.endsWith('profil.html')?user:null);
 export const signOut=()=>{},setPersistence=async()=>{},browserLocalPersistence=1,browserSessionPersistence=2,createUserWithEmailAndPassword=0;
 export const signInWithEmailAndPassword=async()=>{throw {code:'auth/network-request-failed'}};
@@ -46,6 +46,13 @@ url = f'http://127.0.0.1:{server.server_port}/'
 
 def route(r):
     path = urlsplit(r.request.url).path.split('/')[-1]
+    if path == 'accounts:update':
+        headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type'}
+        if r.request.method=='OPTIONS':
+            return r.fulfill(status=204,headers=headers)
+        assert r.request.post_data_json==dict(idToken='qa',displayName='QA2',deleteAttribute=['PHOTO_URL'])
+        p.evaluate('window.deleted=true')
+        return r.fulfill(json={},headers=headers)
     if path == 'firebase-config.json':
         if blocked == 'hang':
             return

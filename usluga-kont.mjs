@@ -6,7 +6,7 @@ export const config = fetch('./firebase-config.json', {
 });
 
 export function accountError(error, fallback) {
-  switch(error?.code) {
+  switch(['TimeoutError','TypeError'].includes(error?.name) ? 'auth/network-request-failed' : error?.code) {
     case 'auth/network-request-failed':
     case 'auth/timeout':
       return 'Nie udało się połączyć z usługą kont. Sprawdź internet i spróbuj ponownie.';

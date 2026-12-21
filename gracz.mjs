@@ -4,7 +4,8 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebas
 import { getAuth, onAuthStateChanged, updateProfile, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { friendCode, thumbnail } from './profil-gracza.mjs';
 import {config, accountError} from './usluga-kont.mjs?v=66161';
-const auth = getAuth(initializeApp(await config));
+const settings = await config;
+const auth = getAuth(initializeApp(settings));
 const el = id => document.getElementById(id);
 const form = el('profile-editor');
 const portrait = el('portrait');
@@ -84,7 +85,23 @@ form.onsubmit = async event => {
   if (!name) { el('save-result').textContent = 'Wpisz nazwę gracza.'; return; }
   save.disabled = picker.disabled = remove.disabled = cancel.disabled = el('display-name').disabled = true;
   try {
-    await updateProfile(user, {displayName:name, photoURL:currentPhoto || null});
+    if (original && !currentPhoto) {
+      // Explicitly remove the stored attribute. A null photoURL may leave it intact.
+      const idToken = await user.getIdToken();
+      if (token !== session) return;
+      const response = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:update?key=' + encodeURIComponent(settings.apiKey), {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({idToken, displayName:name, deleteAttribute:['PHOTO_URL']}),
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!response.ok) throw new Error('profile');
+    } else {
+      await updateProfile(user, {displayName:name, ...(currentPhoto ? {photoURL:currentPhoto} : {})});
+    }
+    if (token !== session) return;
+    await user.reload();
+    if (token !== session) return;
+    if ((user.photoURL || '') !== currentPhoto || user.displayName !== name) throw new Error('profile');
     if (token !== session) return;
     el('profile-link').textContent = el('display-name').value = name;
     original = currentPhoto;
