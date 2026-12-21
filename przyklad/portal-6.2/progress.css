@@ -1,0 +1,47 @@
+main{padding:18px 0}
+h1{font-size:45px}
+.rule{margin:0 auto 13px}
+article{grid-template-rows:auto 1fr auto auto auto;min-height:544px;padding:38px 23px 34px 49px}
+article h2{margin:12px 0 2px;font-size:33px}
+article .people{margin:13px 0 18px}
+article .portrait{width:93px;height:110px}
+article strong{margin:3px 0}
+article .person{gap:12px}
+article .heading small,.badge{display:inline-block;font: bold 13px Georgia;text-transform:none;letter-spacing:.3px;padding:7px 10px;color:#ffe8b5}
+.badge{background:#11241db0;border:1px solid #b3985e}
+.badge.new{background:linear-gradient(110deg,#c99445,#ffe8a3,#d5a353);color:#441b10;border:1px solid #f7d99b}
+.heading .badge{margin-left:7px}
+.progress{margin:0 6px 17px}
+.metrics,.summary,.timeline{display:flex;align-items:center;justify-content:space-between}
+.metrics{border-block:1px solid #ac8d55;background:#170b0a66;padding:13px 0;font:15px Georgia}
+.metrics div{flex:1}
+.metrics div+div{border-left:1px solid #a68c5c}
+.metrics div:nth-child(2){flex:1.28}
+.metrics b{display:block;color:#ffdd91;font:26px/1.1 Fondamento;margin-bottom:4px}
+.last{margin-top:12px;font:14px Georgia;color:#f9ddaf}
+[data-view=B] .progress{background:linear-gradient(95deg,#d2ab73,#fff1ce 42%,#e0be86);outline:1px solid #936738;outline-offset:-5px;color:#492415;padding:10px 18px;box-shadow:0 4px 8px #170f0b77}
+.timeline{gap:8px;font-size:15px}
+.timeline b{font:23px Fondamento;color:#711f1e}
+.timeline span{flex:1;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.timeline span:before,.timeline span:after{content:'';flex:1;border-top:1px solid #8e6032}
+.summary{border-top:1px solid #ae854f;padding-top:5px;margin-top:3px;font-size:15px}
+.summary b{padding-left:6px}
+.summary .badge{padding:4px 7px;background:#224438;border:0;color:#ffedc8}
+.summary .new{background:#791f23}
+footer{margin-top:28px;color:#e3c28d;font:14px Georgia}
+#reset{color:inherit;font:inherit;background:none;border:0;box-shadow:none;padding:0 4px;text-decoration:underline;min-height:28px}
+@media(max-width:600px){
+main{padding-top:15px}
+h1{font-size:36px}
+article{padding:39px 15px 32px 38px;min-height:488px}
+article h2{font-size:27px}
+article .portrait{width:78px;height:94px}
+article .heading small,.badge{font-size:12px;padding:6px 7px}
+.metrics{font-size:13px;padding:10px 0}
+.metrics b{font-size:21px}
+.last{font-size:13px}
+.progress{margin:0 4px 14px}
+.timeline,.summary{font-size:13px}
+.timeline b{font-size:20px}
+.collection{gap:30px}
+}

@@ -1,0 +1,63 @@
+.realm{display:grid;grid-template-columns: 35fr 65fr;gap:14px;margin-top:14px;line-height:1.35;overflow-wrap:anywhere}
+.stats,.person,.events,.war{border:1px solid #6f5a3b;background:#24251f}
+.stats,.court{grid-column:1/-1;display:grid}
+.stats{grid-template-columns:repeat(4,1fr);padding:14px 0;background:#1d211e}
+.stats div{display:grid;grid-template-columns:46px auto;align-items:center;font-size:15px;color:#dacbb0}
+.stats div+div{border-left:1px solid #5b4b32}
+i{font:normal 25px 'Segoe UI Symbol',serif;color:#dabb7c;text-align:center}
+.stats i{grid-row:span 2;align-self:center}
+.stats b{font:normal 26px Georgia;color:#ffebbb}
+.court{grid-template-columns:1fr 1fr;gap:14px}
+.person{display:flex;align-items:center;gap:20px;padding:17px 22px;background:linear-gradient(110deg,#3b2724,#29221f);color:#e0c7a6}
+.person+div{background:linear-gradient(110deg,#263630,#1e2826)}
+.person img{width:80px;height:96px;object-fit:cover;border:3px double #c2a266;box-shadow:0 3px 12px #100f0dab}
+.realm h2{font:normal 26px/1.2 Fondamento,Georgia;color:#ffe7b6;margin:0}
+.person h2{font-size:32px;margin:5px 0 1px}
+.realm small{letter-spacing:.13em;font-size:12px}
+.war,.events{padding:21px 24px}
+.war{background:radial-gradient(ellipse at top,#344238,#202921);text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.war:before{content:'❧';font:46px Georgia;color:#d0b170}
+.war h2{margin:12px 0}
+.war p{font-size:16px;line-height:1.55;color:#d8d1b9;margin:0;max-width:29ch}
+ol{list-style:none;margin:17px 0 0;padding:0;position:relative}
+ol:before{content:'';position:absolute;left:15px;top:15px;bottom:20px;border-left:1px solid #776443}
+li{display:flex;gap:14px;align-items:center;position:relative}
+li+li{margin-top:13px}
+li i{flex:none;width:31px;height:31px;font-size:18px;line-height:29px;border:1px solid #b38956;border-radius:50%;background:#602f2b;color:#ffe4a7}
+li:nth-child(2) i,li:nth-child(3) i{background:#364350}
+li:last-child i{background:#395238}
+li span{display:block;color:#ddc18d;font-size:14px;margin-bottom:2px}
+.B .realm{grid-template-columns:37fr 63fr;grid-template-areas:'court stats' 'court events' 'war events';gap:0;margin-top:18px;background:#eddec0}
+.B .court{grid-area:court;grid-template-columns:1fr;gap:0}
+.B .person{background:#202622;border-bottom:0}
+.B .person img{width:74px;height:86px;border-radius:50%}
+.B .war{grid-area:war;text-align:left;align-items:start;padding:19px 24px;background:#24332b}
+.B .war:before{display:none}
+.B .war h2{margin:6px 0}
+.B .stats{grid-area:stats;grid-template-columns:1fr 1fr;gap:10px 0;background:#e6d3ac;border:0;border-bottom:1px solid #a68e60;padding:14px 20px}
+.B .stats div{color:#493924;grid-template-columns:30px 38px auto;font-size:15px;border:0}
+.B .stats i{grid-row:auto;color:#805623;font-size:20px}
+.B .stats b{font-size:22px;text-align:center;color:#683128}
+.B .events{grid-area:events;background:linear-gradient(105deg,#e1cfae,#f4e8cc 14%,#eddfc0);color:#322619;border:0;padding:24px 32px}
+.B .events h2{color:#682c25;font-size:30px}
+.B li span{color:#744129}
+.B li+li{margin-top:18px}
+@media(max-width:1050px){
+ .stats{grid-template-columns:1fr 1fr;row-gap:12px}.stats div:nth-child(3){border:0}
+ .person{padding:15px;gap:12px}.person img{width:62px;height:78px}
+ .B .stats div{grid-template-columns:25px 30px auto;font-size:14px}
+}
+@media(max-width:760px){
+ .realm,.B .realm{display:flex;flex-direction:column}
+ .court{grid-template-columns:1fr;gap:8px}
+ .stats div{font-size:13px;grid-template-columns:34px auto}
+ .stats b{font-size:21px}
+ .war:before{display:none}
+ .war,.events,.B .events,.B .war{padding:16px}
+ .war h2{margin:5px 0}
+ .person h2{font-size:25px}
+ .B .stats{padding:12px 5px}
+ .B .events h2{font-size:26px}
+ .B .person{padding:12px 16px}
+ .B .person img{width:61px;height:70px}
+}

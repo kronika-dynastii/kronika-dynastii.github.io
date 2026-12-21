@@ -1,0 +1,19 @@
+#sections .profile{display:grid;grid-template-columns:90px 1fr;gap:12px 9px;padding:24px 12px 12px;color:#422d1a;font:16px Georgia;text-align:left;background:radial-gradient(ellipse at top,#fff2ce99,transparent)}
+#sections .styleA{grid-template-columns:1fr;text-align:center;padding-top:33px}
+.profile figure{position:relative;margin:0 auto;width:84px;height:106px;display:grid;place-items:center;background:#472421;border:4px double #f4cf77;box-shadow:0 0 0 2px #67431d,0 4px 9px #45251366;border-radius:45px 45px 5px 5px;color:#ffe9af;font:34px Georgia}
+.styleA figure{width:128px;height:146px;border-radius:50%;box-shadow:0 0 0 2px #673c18,0 0 0 5px #ad813e,0 0 0 6px #66461e,0 6px 12px #44241188}
+#sections figure .face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:inherit}
+#sections figure .seal{position:absolute;right:-7px;bottom:-6px;width:33px;height:39px;object-fit:contain;filter:drop-shadow(0 2px 2px #271604);border:0;border-radius:0}
+#sections .styleA .seal{width:44px;height:51px;right:-2px}
+.royal{position:absolute;top:-21px;width:47px;filter:drop-shadow(0 2px 1px #35170866)}
+.styleA .royal{width:65px;top:-29px}
+.profile:not([data-rank=king]) .royal{display:none}
+#sections .name strong{display:block;font:26px Fondamento,Georgia;color:#681f21;line-height:1.3}
+#sections .name small{font: bold 11px Georgia;letter-spacing:2px;text-transform:uppercase}
+.years{display:flex;justify-content:space-evenly;grid-column:1/-1;border-top:1px solid #aa8555;padding-top:9px;font:14px Georgia;text-align:center}
+.years span+span{border-left:1px solid #af9367;padding-left:17px}
+.years b{display:block;color:#661d20;margin-top:3px;font-size:16px}
+.slim #sections .profile{display:block;padding:13px 0}
+.slim #sections figure{width:50px;height:62px}
+.slim #sections .seal,.slim .royal{display:none}
+#sections figure .face{filter:brightness(1.55)} .name{min-width:0;overflow-wrap:anywhere}

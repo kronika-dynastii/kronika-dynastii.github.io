@@ -65,6 +65,26 @@ def collect(archive, data):
         prior = volumes[-1] if volumes else None
         if prior and report_day(player["report_date"]) < report_day(prior["last"]):
             continue
+        # Schema 2 provides authoritative assignments. Rebuild only complete snapshots.
+        supplied = player.get("volumes") or []
+        if supplied and str(supplied[-1]["id"]) == identifier:
+            by_id = {e["event_id"]: e for e in player.get("events", [])}
+            keys = [k for v in supplied for k in v["event_ids"]]
+            old = {e["event_id"] for v in volumes for e in v["events"]}
+            if (len(keys) == len(set(keys)) and set(keys) == set(by_id)
+                    and old.issubset(by_id) and all(v.get("profile") for v in supplied)):
+                archive[slot] = []
+                for item in supplied:
+                    v = dict(item)
+                    v["id"] = str(v["id"])
+                    v["events"] = [by_id[k] for k in v.pop("event_ids")]
+                    portrait = (player.get("portraits") or {}).get(v["id"])
+                    if portrait:
+                        v["portrait"] = portrait
+                    archive[slot].append(v)
+                archive[slot][-1].update(last=player["report_date"], profile=profile,
+                                         statistics=player.get("statistics", {}), report=player.get("report_number"))
+                continue
         if not volumes or volumes[-1]["id"] != identifier:
             volumes.append({"id": identifier, "first": player["report_date"], "events": []})
         volume = volumes[-1]

@@ -1,0 +1,43 @@
+#stats[data-view=B] .past{padding:23px 34px 16px}
+.pastHead,.context,.scope,.legend,.reigns,.reigns>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.past h3{margin:0;color:#6b231c;font:30px Fondamento,Georgia}
+.scope{gap:3px}
+.scope button{background:#ebd5af;color:#4b2b1d;padding:0 15px}
+.scope button[aria-pressed=true]{color:#ffebbe;background:linear-gradient(#8b3731,#56161a)}
+.scope button:last-child:nth-child(3){margin-left:7px}
+.context{color:#623d27;font:16px Georgia}
+#mode{color:#68211b;background:transparent;text-decoration:underline;border:0}
+.reigns>div{flex:1;background:linear-gradient(110deg,#3b211c,#742921);border:4px double #b48b52;color:#ffe7b5;padding:10px 20px;font:19px Fondamento,Georgia}
+.reigns b{font:23px Georgia;color:#ffdb8d}
+.legend{justify-content:flex-end;gap:22px;padding:14px 0;font:15px Georgia}
+.legend span:before{display:inline-block;content:'';width:11px;height:11px;background:#822329;margin-right:8px;transform:rotate(45deg)}
+.legend .ink2:before{background:#19585c;border-radius:50%}
+#stats .trend{display:block;width:100%;height:auto;max-height:236px;stroke:none;fill:#513322;font:14px Georgia;text-anchor:middle;overflow:visible}
+.trend path{stroke:#b69b6c;stroke-width:.7}
+.trend .boundary{stroke:#795632;stroke-dasharray:4 4;stroke-width:1.6}
+.trend polyline{fill:none;stroke-width:3}
+.trend circle{fill:#fff0cd;stroke-width:3}
+.line1{stroke:#822329}.line2{stroke:#19585c}.line2 polyline{stroke-dasharray:7 4}
+.bars{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:9px 45px}
+.pairRow{display:grid;grid-template-columns:48px 1fr;align-items:center;font:16px Georgia}
+.strip{background:#822329;position:relative;height:12px;margin:6px 0}
+.strip.s2{background:#19585c}
+.strip b{position:absolute;left:100%;padding-left:6px;top:-3px}
+.succ{text-align:center;color:#693122;font:16px Georgia;margin:12px 0}
+#stats .record{margin:0;border-top:1px solid #92693f66}
+#stats .record summary{font:16px Georgia;color:#62251b;padding:10px 0}
+.past table{width:100%;text-align:left;color:#402716}
+.past td{border-bottom:1px solid #a68c6588}
+@media(max-width:850px){
+#stats[data-view=B] .past{padding:16px}
+.pastHead{display:block}.past h3{text-align:center;font-size:25px;margin-bottom:8px}
+.scope button{padding:2px 6px;font-size:14px;flex:auto}
+.context,#mode,.legend,.succ{font-size:14px}
+.context{margin:8px 0}
+.reigns>div{padding:6px 2px;font:14px Georgia;flex-direction:column;gap:3px}
+.reigns b{font-size:18px}
+.legend{gap:10px;justify-content:center;flex-wrap:wrap}
+.bars{display:block}.pairRow{border-bottom:1px solid #987a4c55}
+#stats .trend{font-size:23px}
+}
+#stats .past .record summary{width:100%;max-width:none;justify-content:space-between;box-sizing:border-box} .past .record{width:100%;max-width:none;display:block}.past .record:not([open])>:not(summary){display:none}

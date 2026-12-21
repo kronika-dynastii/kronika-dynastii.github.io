@@ -1,4 +1,4 @@
-import {organizeCard} from './szata/library.js';
+import {organizeCard} from './szata/library.js?v=6612';
 import { campaignInvitations } from './kampanie-p2.mjs?v=slots77';
 import {linkedSlots} from './nazwa-gracza.mjs';
 import { pairingCode } from './profil-analyzera.mjs';
@@ -28,9 +28,9 @@ logout.onclick = async () => {
   try { await signOut(auth); }
   catch { books.textContent = 'Wylogowanie nie powiodło się. Spróbuj ponownie.'; }
 };
-const pairing = document.createElement('button');
+const pairing = byId('reset');
 pairing.textContent = 'Kopiuj kod do Analyzera';
-shelf.append(pairing);
+
 pairing.onclick = async () => {
   const user = auth.currentUser;
   if (!user) return;
@@ -44,7 +44,7 @@ pairing.onclick = async () => {
   }
 };
 const invitations = document.createElement('section');
-shelf.append(invitations);
+shelf.querySelector('footer').before(invitations);
 let invites;
 let unsubscribe;
 let stopReports;
@@ -52,11 +52,11 @@ let registering = false;
 function showLibrary() {
   shelf.hidden = false;
   shelf.scrollIntoView();
-  shelf.querySelector('h2').focus();
+  libraryLayout(true);shelf.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);
 }
 function renderName(user) {
   byId('account-open').textContent = user.displayName || 'Mój profil';
-  shelf.querySelector('h2').textContent = user.displayName ? 'Kampanie gracza ' + user.displayName : 'Moje kampanie';
+  shelf.querySelector(':scope > small').textContent = user.displayName ? 'Kampanie gracza ' + user.displayName : 'Moje kampanie';
 }
 onAuthStateChanged(auth, user => {
   invites?.stop();
@@ -70,7 +70,7 @@ onAuthStateChanged(auth, user => {
   menu.open = false;
   menu.hidden = !user;
   const libraryRoute = new URLSearchParams(location.search).get('widok') === 'biblioteka';
-  document.body.classList.toggle('library-view',libraryRoute);
+  libraryLayout(false);
   const destination = location.hash;
   const profileRoute = ['#profil', '#ustawienia'].includes(destination);
   if (profileRoute) history.replaceState(null, '', location.pathname + location.search);
@@ -103,7 +103,7 @@ onAuthStateChanged(auth, user => {
       if(data && liveReports.get(campaign.id)===data){
         const source=document.createElement('small');
         source.textContent='Firebase · raport '+data.players.P1.report_number;
-        card.append(source);
+        card.querySelector('.last').append(' · ',source);
       }
       books.append(card);
     }

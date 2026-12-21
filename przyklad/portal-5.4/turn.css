@@ -1,0 +1,15 @@
+.codex{position:relative}
+.turnLayer{position:absolute;perspective:2200px;pointer-events:none;z-index:4}
+.segment{position:absolute;top:0;height:100%;transform-style:preserve-3d;will-change:transform}
+.sheetSide{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
+.sheetSide.back{transform:rotateY(180deg)}
+.sheetSide .folio{position:absolute;top:0;height:100%;box-shadow:none;border-radius:0}
+.sheetSide:after{content:'';position:absolute;inset:0;background:#351800;opacity:var(--shade)}
+.shadowTurn{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,transparent,#210d00aa);pointer-events:none}
+#sound[aria-pressed=true]{background:#285048;color:#fff4d6}
+#reader[data-ui=B] #sound{width:100%}
+#reader[data-ui=A] #sound{width:auto}
+#reader[data-ui=A] .readingPanel{gap:4px;padding:4px}
+#reader[data-ui=A] .readingPanel button{padding:0 4px}
+@media(max-width:760px){.turnLayer{overflow:hidden}#reader[data-ui=A] #sound{font-size:12px}}
+.turnLayer{perspective:8500px}#reader[open]{overflow:visible}#reader .tools{position:relative;z-index:6} @media(max-width:760px){#reader[open]{overflow:auto}}

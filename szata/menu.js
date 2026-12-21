@@ -3,7 +3,10 @@ const links=document.querySelector('#links');
 const actions=document.querySelector('.profile-actions');
 const narrow=matchMedia('(max-width:850px)');
 function layout(){
- (narrow.matches?links:menuButton.parentElement).append(actions);
+ const reading=document.body.classList.contains('library-view');
+ const heading=document.querySelector('#kampanie h1');
+ if(reading)heading.after(actions);
+ else (narrow.matches?links:menuButton.parentElement).append(actions);
  toggleMenu(false);
 }
 function toggleMenu(show){
@@ -15,44 +18,50 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.class
 document.addEventListener('click',e=>{if(!e.target.closest('header'))toggleMenu(false)});
 narrow.addEventListener('change',layout);
 layout();
-const shelfFilters=document.createElement('div');
-shelfFilters.id='filters';
-const library=document.querySelector('#kampanie');
-const items=document.querySelector('#books');
-items.before(shelfFilters);
-const filterHeading=document.createElement('h3');
-filterHeading.textContent='Skryptorium';
-const search=document.createElement('input');
-search.type='search';search.placeholder='Tytuł lub władca';search.setAttribute('aria-label','Szukaj kampanii');
-const sort=document.createElement('select');
-sort.setAttribute('aria-label','Sortuj kampanie');
-sort.append(new Option('Ostatni raport','report'),new Option('Tytuł A–Z','title'));
-shelfFilters.append(filterHeading,search);
-let chosen='all';
-function organize(){
- const cards=[...items.querySelectorAll('.folio')];
- const term=search.value.trim().toLocaleLowerCase('pl');
- const title=card=>card.querySelector('h3').textContent;
- cards.sort((a,b)=>(sort.value==='report'?b.dataset.report-a.dataset.report:0)||title(a).localeCompare(title(b),'pl'));
- cards.forEach((card,i)=>{
-  card.style.order=i;
-  card.hidden=(chosen!=='all'&&!card.classList.contains(chosen))||!card.querySelector('a').textContent.toLocaleLowerCase('pl').includes(term);
- });
- for(const b of shelfFilters.querySelectorAll('button')){
-  const key=b.dataset.key;
-  b.setAttribute('aria-pressed',String(key===chosen));
-  b.textContent=b.dataset.title+' · '+cards.filter(c=>key==='all'||c.classList.contains(key)).length;
+document.querySelectorAll('main .open').forEach(link=>link.onclick=e=>{
+ e.preventDefault();
+ document.getElementById('choose').click();
+});
+
+function libraryLayout(enabled){
+ for(const link of document.querySelectorAll('link[rel=stylesheet]'))
+  link.media=link.classList.contains('shelf-css')===enabled?'all':'not all';
+ document.body.classList.toggle('library-view',enabled);
+ document.body.classList.toggle('A',enabled);
+ document.body.classList.toggle('B',!enabled);
+ document.body.dataset.view='B';
+ layout();
+ document.body.dataset.layout=narrow.matches?'A':'B';
+ if(enabled&&!document.querySelector('.wall')) {
+let seed=17;
+const random=()=>((seed=seed*16807%2147483647)/2147483647);
+const wall=document.createElement('div');wall.className='wall';wall.setAttribute('aria-hidden','true');
+for(let i=0;i<5;i++){
+ const rack=document.createElement('div');
+ for(let j=0;j<90;j++){
+  const book=document.createElement('i');
+  book.style.cssText='width:'+(12+random()*34)+'px;height:'+(47+random()*49)+'%;background-color:'+['#773e25','#49341b','#732822','#26382f','#8a6336'][Math.floor(random()*5)]+';transform:rotate('+(random()*6-3)+'deg)';
+  rack.append(book);
  }
- items.classList.toggle('no-match',cards.length>0&&cards.every(c=>c.hidden));
+ wall.append(rack);
 }
-for(const [list,title] of [['all','Wszystkie'],['star','Ulubione'],['archive','Archiwum']]){
- const tab=document.createElement('button');
- tab.dataset.title=title;tab.dataset.key=list;
- tab.onclick=()=>{chosen=list;organize()};
- shelfFilters.append(tab);
+document.body.prepend(wall);
+
+
+ }
 }
-shelfFilters.append(sort);
-search.oninput=sort.onchange=organize;
-items.addEventListener('reorder',organize);
-new MutationObserver(organize).observe(items,{childList:true});
-organize();
+narrow.addEventListener('change',()=>document.body.dataset.layout=narrow.matches?'A':'B');
+const accountLabel=document.querySelector('#kampanie>small');
+accountLabel.setAttribute('role','button');
+accountLabel.tabIndex=0;
+function profilePanel(open){
+ actions.classList.toggle('opened',open);
+ accountLabel.setAttribute('aria-expanded',String(open));
+}
+profilePanel(false);
+accountLabel.onclick=()=>profilePanel(!actions.classList.contains('opened'));
+accountLabel.onkeydown=e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();accountLabel.click()}
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')profilePanel(false)});
+document.addEventListener('click',e=>{if(!actions.contains(e.target)&&e.target!==accountLabel)profilePanel(false)});

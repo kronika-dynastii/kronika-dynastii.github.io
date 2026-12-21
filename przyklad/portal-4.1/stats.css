@@ -1,0 +1,33 @@
+main #stats:not(#home){background:none;border:0;padding:0;color:#f3dfb7}
+.caption{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
+.caption div+div{text-align:right;font:16px/1.5 Georgia;color:#ddc39a}
+#stats h1{font:40px/1.2 Fondamento,Georgia;margin:3px 0;color:#ffe4ad}
+#stats svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.statRegister{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;align-items:start}
+.statRegister article{grid-column:span 2;background:linear-gradient(125deg,#302e25,#1d211d);border:1px solid #80633b;padding:0 18px 10px}
+.statRegister article:nth-child(n+4){grid-column:span 3}
+#stats h2,.statShelf button{font:23px Fondamento,Georgia;display:flex;align-items:center;gap:12px}
+#stats h2{color:#ffdc94;margin:0;padding:14px 0;border-bottom:1px solid #af8853}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;font:16px Georgia;border-bottom:1px solid #af956a44}
+.entry b{color:#ffdc94;font: bold 18px Georgia;white-space:nowrap}
+#stats summary{cursor:pointer;padding:10px 0 1px;color:#e3c18d;font:15px Georgia}
+.note{text-align:center;color:#dcc49e;font:15px Georgia}
+.statShelf{display:flex;gap:4px}
+.statShelf button{flex:1;justify-content:center;gap:7px;font-size:18px;padding:13px 4px;background:#302d24}
+.statShelf button[aria-pressed=true]{background:linear-gradient(#913832,#5f191d);color:#fff1cf;border-color:#deb578}
+#stats[data-view=B] article{grid-column:1/-1;background:linear-gradient(105deg,#d9bc8d,#f9edce 38%,#f2dfbc 76%,#e0c397);color:#38251a;outline:1px solid #a87a40;outline-offset:-9px;padding:18px 36px 36px}
+#stats[data-view=B] h2{justify-content:center;color:#702421;font-size:31px;margin-bottom:12px}
+.columns{columns:2;column-gap:60px;column-rule:1px solid #b69159}
+.columns .entry{break-inside:avoid;padding:14px 0;border-color:#9c794977;font-size:18px}
+.columns b{color:#732321;font-size:21px}
+#stats :focus-visible{outline:3px solid #efa848;outline-offset:-3px}
+@media(max-width:1100px){
+.statRegister article{grid-column:span 3}.statShelf{flex-wrap:wrap}.statShelf button{flex:1 0 30%}}
+@media(max-width:700px){
+.statRegister{display:block}.statRegister article{margin-bottom:10px}
+.columns{columns:1}.columns .entry{padding:9px 0;font-size:16px}
+#stats[data-view=B] article{padding:8px 20px 20px}
+.statShelf button{font-size:15px;flex-basis:42%;padding:5px}
+.statShelf svg{width:21px!important}.caption div+div{font-size:13px}
+#stats h1{font-size:30px}#stats[data-view=B] h2{font-size:24px}
+}

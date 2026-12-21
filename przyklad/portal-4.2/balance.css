@@ -1,0 +1,52 @@
+#stats[data-view=B] .military{padding:24px}
+.summary h3{margin:0 0 14px;font:26px Fondamento,Georgia;color:#6b201d;text-align:center}
+.laurels{background:linear-gradient(115deg,#431717,#792826 50%,#451617);border:4px double #ccaa65;padding:16px;color:#ffebbe}
+.laurels h3{color:#ffdc94}
+.feat{display:flex;align-items:center;gap:14px;font:18px Georgia}
+.feat strong{width:50px;height:50px;display:grid;place-items:center;background:radial-gradient(#95692d,#4b3018);border:4px double #ecc77b;color:#ffe7a2;border-radius:50%;box-shadow:0 2px 6px #260d0a99}
+.feat b{font:30px Georgia;color:#ffda8a}
+.score{color:#3f281a}
+.breakdown,.outcomes,.ongoing,.outcomes>div{display:flex;align-items:center;gap:12px}
+.breakdown{justify-content:center;gap:30px}
+.outcomes{flex:1}
+.outcomes>div{flex:1;font:17px Georgia}
+.outcomes i{width:11px;height:11px;background:#35634c;transform:rotate(45deg);border:1px solid #59391d}
+.outcomes div:nth-child(2) i{background:#a98949}
+.outcomes div:last-child i{background:#913329}
+.outcomes b,.ongoing b{font:bold 23px Georgia;margin-left:auto}
+.sealRate{display:grid;place-items:center;text-align:center}
+.sealRate b{display:block;font:32px Georgia;color:#284d39}
+.ongoing{border-top:1px solid #95663788;margin-top:18px;padding:12px 0 0;font:17px Georgia}
+#stats .military summary{color:#722423;text-align:center;font:bold 16px Georgia;padding:14px 0}
+#stats .military details{margin:14px 0 0;border-top:1px solid #94653788}
+.summary.A .laurels{display:grid;grid-template-columns:repeat(3,1fr)}
+.summary.A .laurels h3{grid-column:1/-1}
+.summary.A .feat{justify-content:center}
+.summary.A .feat+.feat{border-left:1px solid #c6945a77}
+.summary.A .score{padding:22px 18px 0}
+.summary.A .outcomes>div{border-left:1px solid #aa8555;padding:10px 12px}
+.summary.B{display:grid;grid-template-columns:2fr 3fr;gap:30px}
+.summary.B .laurels{padding:22px}
+.summary.B .feat{padding:12px 0;border-top:1px solid #cd955b66}
+.summary.B .feat b{order:2;margin-left:auto}
+.summary.B .score{align-self:center}
+.summary.B .sealRate{background:var(--chart);border-radius:50%;padding:13px;border:1px solid #6f5129;outline:1px solid #a87b41;outline-offset:4px}
+.summary.B .sealRate div{background:#f6e5c4;border-radius:50%;width:126px;height:126px;display:grid;align-content:center}
+.summary.B .outcomes{display:block}
+.summary.B .outcomes>div{padding:11px 0;border-bottom:1px dotted #ab8454}
+@media(max-width:1100px){
+.summary.B{display:block}.score{margin-top:16px}.summary.A .feat{flex-direction:column;text-align:center}.summary.A .outcomes{display:block}
+}
+@media(max-width:700px){
+#stats[data-view=B] .military{padding:15px}
+.summary h3{font-size:21px}
+.summary.A .laurels,.summary.B .laurels{padding:10px 4px}
+.summary.A .feat{font-size:14px;gap:5px}
+.feat strong{width:40px;height:40px}
+.summary.A .score{padding:0 4px}
+.summary.B .feat{padding:6px 10px;font-size:16px}
+.breakdown{gap:14px;flex-direction:column}
+.outcomes{width:100%}
+.summary.B .sealRate div{width:98px;height:98px}
+.sealRate b{font-size:26px}
+}

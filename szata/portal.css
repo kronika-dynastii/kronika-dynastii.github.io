@@ -1,7 +1,7 @@
-main{padding:0;max-width:none;margin:0}header nav{padding:0;background:none;border:0;min-height:0}
+main{padding:0;max-width:none;margin:0}
 header .brand{white-space:normal}header .brand img{height:auto}
 header .profile-actions{max-width:min(23vw,300px)}#account-open{max-height:64px;overflow:auto}
-[hidden],.library-view .hero,.library-view #projekt{display:none!important}
+[hidden],.library-view .hero,.library-view #pobierz,.library-view #projekt{display:none!important}
 dialog h2,#kampanie h2{font-size:clamp(24px,4vw,40px);line-height:1.2}
 dialog{text-align:left}dialog form{text-align:left;font:17px Georgia}
 footer{padding-block:26px}#kampanie{padding:54px var(--edge);min-height:75vh;background:linear-gradient(#130f0ad9,#151510fb),url(panorama-grodu.jpg) center/cover}
@@ -10,7 +10,7 @@ footer{padding-block:26px}#kampanie{padding:54px var(--edge);min-height:75vh;bac
 #books .campaign-card h3{font:27px Fondamento;color:#ffe4ad}
 .folio button{padding:12px;color:#edce95}.folio button:hover{text-decoration:underline}
 .folio.star{order:-1;border-color:#ffc46a}.folio.archive{order:2}.folio.archive:before{content:'Archiwum';display:block;padding:8px 18px;background:#423b2a}
-@media(max-width:850px){header .profile-actions{max-width:100%}.profile-options{right:0}#books{grid-template-columns:1fr}#menu{padding:9px 5px}header .brand{min-width:0}header .action{flex-shrink:0}}
+@media(max-width:850px){header .profile-actions{max-width:100%}.profile-options{right:0}#books{grid-template-columns:1fr}header .brand{min-width:0}header .action{flex-shrink:0}}
 
 main .hero{margin:0;border:none}#projekt .intro{margin:0}
 #kampanie h2{overflow-wrap:anywhere}#kampanie>button,#filters button{padding:9px 16px;background:#30251e;border:1px solid #977041;margin:6px 6px 14px 0}
@@ -55,3 +55,39 @@ body.library-view{background:linear-gradient(#110b07a6,#100a07bf),url(atelier.sv
 .corner:nth-of-type(2){top:-6px;right:-6px;transform:scaleX(-1)}
 .corner:nth-of-type(3){bottom:-6px;left:-6px;transform:scaleY(-1)}
 .corner:nth-of-type(4){bottom:-6px;right:-6px;transform:scale(-1)}
+
+.profile-actions:has(#profile-menu[hidden]){display:contents}
+#kampanie .library-title{font:38px Fondamento;color:#ffe4ac;text-align:center}
+#kampanie .library-rule{width:min(360px,90%);display:flex;align-items:center;gap:12px;color:#dfb46a}
+.library-rule:before,.library-rule:after{content:'';flex:1;height:1px;background:#a58252}
+#kampanie h2{font:15px Georgia;text-transform:uppercase;letter-spacing:.16em}
+#books .campaign-card div{position:relative;gap:3px;align-self:stretch}
+#books .campaign-card div img:first-child{margin-bottom:14px}
+#books .campaign-card img.badge{position:absolute;top:78px;left:calc(50% - 51px);width:45px;height:53px;object-fit:contain;filter:drop-shadow(0 2px 3px #160807);border:0;border-radius:0}
+#books .campaign-card strong{font:24px Fondamento}
+#books .campaign-card .enter-book{width:auto;border:3px double #cc9b58;background:#572016;padding:6px 26px}
+#books .folio.star:before{display:none}
+#books .folio button.folio-star{position:absolute;top:-6px;right:13%;font:26px Georgia;background:#781f18;padding:6px 10px 18px;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
+#books .folio.star button.folio-star{color:#572016;background:#efcf86}
+#books .folio button.folio-archive{text-decoration:underline}
+#books .folio>small{display:block}
+@media(min-width:851px){
+ #kampanie{max-width:1250px;margin:auto;padding:16px 3%;row-gap:6px}
+ #books{gap:20px}
+ #books .folio{width:min(100%,416px)}
+}
+@media(max-width:850px){#kampanie .library-rule{margin:auto}}
+#books .campaign-card p.timeline,#books .campaign-card .entry-count{padding:7px 10px;color:#542618;background:#eed4a6;border:1px solid #995923}
+#books .campaign-card .entry-count{margin-top:-15px;font-size:16px}
+#books .campaign-card .progress{font-size:14px;color:#ffdfb1;background:transparent;padding:0}
+#books .campaign-card div{width:44%;min-width:0}
+#books .campaign-card div:only-of-type{width:100%}
+#books .campaign-card small{width:fit-content;background:#1a110e99;padding:4px 8px}
+#books .campaign-card div small{background:none}
+#books .folio{background-blend-mode:normal,soft-light,normal}
+body.library-view{background:linear-gradient(#110b07d9,#100a07bf),url(atelier.svg) center/cover fixed}
+@media(min-width:851px){#kampanie{max-width:1280px;grid-template-columns:260px minmax(0,1fr)}}
+@media(min-width:851px){body:not(.library-view) #account-open:has(+ #profile-menu[hidden]){overflow:visible;max-height:none}}
+body:not(.library-view) #library-home{display:none}
+#pobierz p a{font:inherit;color:inherit;text-decoration:none}
+#pobierz p a:hover,#pobierz p a:focus-visible{text-decoration:underline}

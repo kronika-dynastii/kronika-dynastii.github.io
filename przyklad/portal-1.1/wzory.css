@@ -1,0 +1,57 @@
+@font-face{font-family:Fondamento;src:url(Fondamento-Regular.ttf)}
+*{box-sizing:border-box}
+body{background:#161916;color:#f1e4c9;font:17px/1.45 Georgia,serif;margin:0}
+header,header div,main,.people,.people>div{display:flex;align-items:center}
+header{background:#10120f;border-bottom:1px solid #73603e;justify-content:space-between;padding:13px max(5%,(100% - 1220px)/2);font-size:24px;color:#edce90}
+header img{width:46px;margin-right:13px}
+a{font-size:16px;text-decoration:none;color:#ebcf99;border:1px solid #846d47;padding:8px 15px;background:#28231c}
+a:focus-visible{outline:3px solid #ffe29a}
+main{width:min(90%,1220px);margin:28px auto;gap:26px;align-items:flex-start}
+aside,article,.hero{border:1px solid #766344;background:#22231e}
+aside{flex:0 0 246px;text-align:center;padding:22px 0 0;color:#d4c7ae}
+aside img{display:block;width:110px;height:128px;object-fit:cover;margin:0 auto 16px;border:1px solid #a68b59}
+small{display:block;text-transform:uppercase;letter-spacing:.15em;font:600 11px/1.6 Georgia;color:#dabc86}
+strong{display:block;font:normal 30px Georgia;color:#fff1d2;margin:5px}
+nav{text-align:left;margin-top:22px}
+nav>*{display:block;padding:13px 15px;border-top:1px solid #514632;font-weight:400}
+nav b{background:#502a27;color:#ffdfaa;border-left:3px solid #d5ad68}
+section{min-width:0;flex:1}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:316px;background:url(panorama-grodu.jpg) center 48%/cover;color:#fff1cf}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d110ffa,#101511bc 44%,#1d191519 85%)}
+.hero:after{inset:8px;border:1px solid #dfbe7c75;background:none}
+.arms{display:grid;place-items:center;background:#722319;font:54px Georgia;color:#e5c27b}
+.arms img{width:100%;mix-blend-mode:normal}
+.a .arms{align-self:flex-start;width:12%;margin:0 4% 0 5%;padding:50px 5px 35px;clip-path:polygon(0 0,100% 0,100% 79%,50% 100%,0 79%);background:linear-gradient(90deg,#46120f,#882920 45%,#541815);border-inline:4px double #c49a55}
+.a .copy{width:74%;padding:32px 0}
+.hero small{font-size:14px;letter-spacing:.28em;color:#ffdc95;text-shadow:0 1px 5px #000}
+h1{font:400 clamp(38px,4.5vw,70px)/1.14 Georgia;margin:12px 0 22px;overflow-wrap:anywhere;text-shadow:0 2px 8px #000}
+time{display:inline-block;background:linear-gradient(#8c382d,#54201d);padding:6px 32px;border-block:1px solid #d7ab61;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);color:#fff1d1;font-size:18px}
+.b .hero{flex-direction:column;text-align:center;justify-content:center;padding:23px}
+.b .hero:before{background:linear-gradient(90deg,#0f14134f,#0a1212d9 44%,#0a1212d9 56%,#0f14134f),linear-gradient(0deg,#0b100f8c,transparent)}
+.b .arms{width:75px;clip-path:polygon(0 0,100% 0,97% 60%,86% 79%,50% 100%,14% 79%,3% 60%);padding:3px;background:#d7ac61;margin-bottom:12px}
+.b .arms img{clip-path:inherit}
+.b .copy{max-width:100%}
+.b h1{font-family:Fondamento,Georgia,serif;margin:6px 0 14px}
+.b small:where(.copy *){display:flex;align-items:center;justify-content:center;gap:12px}
+.b .copy small:before,.b .copy small:after{content:"";height:1px;width:52px;background:#d5ae66}
+.b time{background:linear-gradient(#284349,#152a2c)}
+article{margin-top:18px;padding:24px 30px}
+h2{font:normal 30px Georgia;margin:0 0 20px}
+.people{gap:16px}
+.people>div{flex:1;border-top:1px solid #68583d;padding-top:14px;gap:16px}
+.people img{width:60px;height:68px;object-fit:cover;border:1px solid #957a51}
+@media(max-width:850px){
+ main{display:block;width:94%;margin:14px auto}
+ aside{display:none}
+ header{font-size:16px;padding:10px 3%}
+ header img{width:32px;margin-right:6px}
+ a{font-size:13px;padding:7px}
+ .people{display:block}.people>div{margin:12px 0}
+ .hero{min-height:280px}
+ .a .arms{width:18%;padding:28px 2px 20px;margin-left:4%;margin-right:3%}
+ .a .copy{width:71%}
+ .hero small{font-size:11px;letter-spacing:.17em}
+ .b .copy small:before,.b .copy small:after{width:28px}
+ h1{font-size:37px}
+ article{padding:18px}h2{font-size:24px}time{font-size:16px;padding:6px 22px}
+}

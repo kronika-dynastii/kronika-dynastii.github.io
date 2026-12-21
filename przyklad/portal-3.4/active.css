@@ -1,0 +1,18 @@
+#quick{display:none;color:#fff0ce;background:linear-gradient(100deg,#51171b,#862e28,#51171b);font:17px Fondamento,Georgia;text-align:center;align-items:center;justify-content:center;gap:8px}
+#quick img{width:24px;height:28px;object-fit:contain;margin:0;border:0;border-radius:0}
+#quick b{font:bold 15px Georgia}
+#quick span{overflow-wrap:anywhere}
+#quick[role]{gap:0;background:#e3cda5}
+#quick button{display:flex;align-items:center;justify-content:center;flex:1;gap:8px;min-height:48px;color:#502b1a;background:transparent;border:0}
+#quick [aria-pressed=true]{color:#fff3d4;background:linear-gradient(100deg,#521719,#87332b,#561a19);box-shadow:inset 0 0 0 2px #69211f,inset 0 0 0 3px #d5ab62}
+#quick button:focus-visible{outline:3px solid #229be5}
+.slim #quick{display:flex;flex-direction:column;padding:8px 0;gap:4px}
+.slim #quick span{display:none}
+.slim #quick[role]{padding:0;gap:0}
+.slim #quick button{width:100%;gap:5px}
+@media(max-width:850px){
+ #quick{display:flex;min-height:44px}
+ [data-menu=B] #toggle{justify-content:center;gap:10px}
+ #toggle:after{margin-left:0}
+ aside:not(:has(#quick[role])) #toggle{background:linear-gradient(110deg,#ddc39a,#f6e8cd,#e0c498)}
+}

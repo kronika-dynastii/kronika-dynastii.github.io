@@ -140,3 +140,65 @@ aside .player-picker>div #player-slot{display:none}
  body.drawer-open aside figure img:first-child{width:78px;height:92px;margin:auto}
  body.drawer-open aside #nav-toggle{display:none}
 }
+
+/* Oprawa portretu i rejestrów z zatwierdzonego widoku B. */
+main aside figure:before,aside:not(.crowned) .royal{display:none}
+main aside figure{position:relative;overflow:visible;margin-top:24px}
+main aside figure img:first-child{border-radius:50% 50% 6% 6%;border:4px double #f5d580;box-shadow:0 0 0 3px #643f1d}
+aside .royal{position:absolute;width:60px;top:-25px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 2px 2px #3218)}
+main aside figure img:nth-child(2):not([hidden]){display:block;position:absolute;inset:auto 0 -7px auto;width:48px;height:53px;object-fit:contain;filter:drop-shadow(0 2px 3px #310b)}
+main aside .signature strong{font:30px Fondamento;color:#602113}
+.reign-years>div{display:inline-grid;width:50%;padding:2px;vertical-align:top}
+.reign-years>div+div{border-left:1px solid #986d40}
+.book-caption:not([hidden]),.seal small{display:block;text-transform:uppercase;letter-spacing:.18em;color:#e5c27e;font:small-caps 15px Georgia}
+.seal h2{font-size:clamp(34px,5vw,74px)}
+#details .balance h3{margin:0 0 16px;font:24px Fondamento;color:inherit;text-align:center}
+.balance>div:first-child{border:4px double #d0a45f;box-shadow:0 4px 12px #48231055;padding:22px}
+.balance>div:first-child p,.war-summary p{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #af956577;margin:0}
+.balance>div:first-child b{font:26px Fondamento}
+.war-summary{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:14px}
+.war-summary h3{grid-column:1/-1}
+.war-summary strong{grid-row:span 3;width:min(144px,100%);height:auto;aspect-ratio:1}
+.family-list{display:grid;gap:5px;max-height:32vh;overflow:auto}
+.family-list button{display:flex;align-items:center;text-align:left;gap:7px;overflow-wrap:anywhere;background:none;border:0;color:#ffebc5;font:15px Fondamento;cursor:pointer}
+.family-list img{width:30px;height:33px;object-fit:cover;border-radius:50%;border:1px solid #cba571}
+@media(min-width:851px){
+ main aside nav a:before,.categories button:before{display:inline-block;width:1.55em;content:'⚜';color:#b88a51}
+ main aside nav a:nth-child(2):before{content:'⚿'}
+ main aside nav a:nth-child(3):before{content:'♜'}
+ main aside nav a:nth-child(4):before{content:'♧'}
+ .categories button:nth-child(2):before{content:'⚔'}
+ .categories button:nth-child(3):before{content:'♛'}
+ .categories button:nth-child(4):before{content:'♜'}
+ .categories button:nth-child(5):before{content:'♧'}
+}
+@media(max-width:850px){.family-list{display:none}.war-summary{grid-template-columns:1fr}.war-summary strong{width:115px}aside .royal{width:40px;top:-17px}}
+.family-title,.family-legend{text-align:center}
+.family-title img{width:36px;height:42px;vertical-align:middle;object-fit:contain;margin-right:12px}
+.family-legend{font:14px Georgia;padding:3px 0 12px;color:#694520}
+@media(min-width:1000px){
+ dialog[aria-labelledby="book-title"][open]{display:grid;grid-template-columns:minmax(0,1fr) 188px;gap:12px;width:min(96vw,1380px);max-width:96vw;max-height:96dvh;background:transparent;border:0;box-shadow:none}
+ dialog[aria-labelledby="book-title"]>div:first-child{grid-area:1/1;min-width:0}
+ dialog[aria-labelledby="book-title"] .spread{grid-area:2/1;border:6px double #793e23;box-shadow:0 6px 22px #000b}
+ dialog[aria-labelledby="book-title"] .controls{grid-area:3/1}
+ #reading-tools{grid-area:2/2;display:grid;align-self:center;gap:12px;justify-content:stretch;background:radial-gradient(#fff0cc,#e1bc80);padding:20px;border:5px double #864423;color:#4e251b;text-align:center}
+ #reading-tools:before{content:'❧  Czytelnia';font:26px Fondamento}
+ #reading-tools button{border:3px double #c49a61;padding:9px 4px}
+ #reading-tools button:first-child{background:#70241e}
+ #family-card{width:min(92vw,690px);min-height:320px;padding-left:290px;background:linear-gradient(90deg,#681f19 250px,#e6ca98 250px,#ffefd1)}
+ #family-card img{position:absolute;left:48px;top:44px;width:152px;height:176px;object-fit:cover;border-radius:76px 76px 3px 3px}
+ #family-card h2{color:#672018}
+ #family-card .kin button{font-size:16px;padding:7px}
+}
+body[data-tab=drzewo] #details h2{font:13px Georgia;letter-spacing:.18em;text-transform:uppercase}
+body[data-tab=drzewo] #details .info>h3.family-title{font:34px Fondamento;color:#57291b}
+@media(min-width:851px){
+ main aside nav a[aria-current]{clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%)}
+ main aside figure img:first-child{border-radius:50% 50% 6% 6%}
+}
+@media(min-width:1000px){
+ dialog .spread .page:after{content:'';position:absolute;inset:5% auto 5% 1.6%;width:4%;background:url(vine.svg) center/100% auto repeat-y;pointer-events:none}
+ dialog .spread .page:nth-child(2):after{left:auto;right:1.6%;transform:scaleX(-1)}
+ dialog .spread .page:first-child{padding-left:7%}
+ dialog .spread .page:nth-child(2){padding-right:7%}
+}
