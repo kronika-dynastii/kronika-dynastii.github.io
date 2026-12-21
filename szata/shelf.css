@@ -1,0 +1,28 @@
+[hidden],.library-view main>:not(#kampanie),body.library-view>footer,.library-view header #menu,.library-view header #links,.library-view header #choose{display:none!important}
+.library-view #kampanie{display:block;text-align:center}
+.library-view .brand{display:flex;align-items:center;text-decoration:none}
+.library-view .profile-actions{margin-left:auto}
+.library-view .profile-actions button,.library-view .profile-actions summary{min-height:0;padding:6px;color:#ffe4ac;cursor:pointer}
+.library-view .layout{text-align:left}
+.library-view article{text-align:center;overflow-wrap:anywhere}
+.library-view .face{object-fit:cover}
+.library-view #kampanie>button{margin:38px auto 16px}
+.library-view .last{overflow-wrap:anywhere}
+.library-view .profile-options{z-index:10}
+.library-view header{position:relative;z-index:4}
+.library-view .heading a{color:inherit;text-decoration:none}
+.library-view .wall{display:block}
+body:not(.library-view)>.wall{display:none}
+.library-view .last small{font:inherit}
+.library-view .profile-actions{position:relative;display:flex}
+.library-view header .profile-options{position:absolute;background:#23180f;right:0;min-width:170px}
+.library-view .profile-options a{display:block;padding:10px}
+.library-view .heading h2 a:first-child{font:inherit}
+.library-view #filters h2{text-align:center}
+.library-view #kampanie{position:relative}
+.library-view #kampanie>small{cursor:pointer}
+.library-view #kampanie>small:hover{text-decoration:underline}
+.library-view #kampanie>.profile-actions{position:absolute;top:24px;left:50%;transform:translateX(-50%);background:#241812;z-index:5}
+.library-view #kampanie>.profile-actions:not(.opened){display:none}
+.library-view #kampanie>section:empty{display:none}
+ #kampanie h1[tabindex="-1"]:focus{outline:none}

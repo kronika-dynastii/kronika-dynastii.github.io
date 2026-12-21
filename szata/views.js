@@ -76,7 +76,18 @@ function campaignView(id,p,r,box){
  const currentProfile=players['P'+slider.value];
  const volume=reports['P'+slider.value].volumes.at(-1);
  const years=document.querySelector('.reign-years')||node('div',null,'reign-years');
- years.textContent='Od '+volume.first+' · '+currentProfile.date;
+ years.replaceChildren();
+ for(const [label,date] of [['Od',volume?.first],['Stan na',currentProfile.date]]){
+  if(date){const cell=node('div');cell.append(node('b',label),node('span',date));years.append(cell)}
+ }
+ const heading=document.querySelector(id==='kroniki'?'#kroniki h2':'#details h2');
+ if(heading){
+  let caption=heading.parentElement.querySelector('.book-caption');
+  if(!caption){caption=node('small',null,'book-caption');heading.before(caption)}
+  caption.hidden=!['kroniki','rody'].includes(id);
+  caption.textContent=labelFor('P'+slider.value)+' · '+currentProfile.house;
+  if(id==='kroniki')heading.textContent='Kroniki';
+ }
  document.querySelector('.signature').after(years);
  document.querySelector('aside').classList.toggle('crowned',/^(Król|Królowa|Cesarz|Cesarzowa)\s/.test(currentProfile.title));
  if(currentProfile.portrait){
@@ -89,7 +100,7 @@ function campaignView(id,p,r,box){
  if(id==='home'){
   const hero=node('div',null,'seal');
   if(p.crest){const img=node('img');img.src=p.crest;img.alt='';hero.append(img)}
-  hero.append(node('small','Kronika · '+p.house),node('h2',p.realm),node('time',p.date));
+  hero.append(node('small',/^Król(owa)?\s/.test(p.title)?'Królestwo':'Kronika · '+p.house),node('h2',p.realm),node('time',p.date));
   const counts=node('div',null,'numbers');
   for(const [key,name] of [['realm_counties','Hrabstwa w państwie'],['personal_counties','Domena władcy'],['active_civil_wars','Wojny domowe w toku'],['vassal_faith_total','Wasale w raporcie']]){
    const item=node('div');item.append(node('b',stats[key]??'—'),node('span',name));counts.append(item);
@@ -114,18 +125,8 @@ function campaignView(id,p,r,box){
  }
  if(id==='rody'){
   const dashboard=node('section',null,'balance');
-  const list=node('div');list.append(node('h3','Osiągnięcia'));
-  for(const [label,key] of [['Wygrane wojny','wars_won'],['Zdobyte tytuły','titles_gained'],['Utworzone tytuły','titles_created']]){
-   const row=node('p','✥  '+label);row.append(node('b',stats[key]??'—'));list.append(row);
-  }
-  const total=[stats.wars_won,stats.wars_lost,stats.white_peace];
-  const sum=total.every(Number.isFinite)?total.reduce((a,b)=>a+b,0):null;
-  const rate=sum?Math.round(total[0]*100/sum):null;
-  const balance=node('div');
-  const ring=node('strong',rate==null?'—':rate+'%');
-  ring.style.setProperty('--won',(rate||0)+'%');
-  balance.append(node('h3','Bilans zakończonych wojen'),ring,node('p','Wygrane '+(total[0]??'—')+' · Remisy '+(total[2]??'—')+' · Przegrane '+(total[1]??'—')));
-  dashboard.append(list,balance);
+  dashboard.innerHTML=renderBalance(stats,Array.isArray(r.wars)?r.wars.length:null);
+  dashboard.classList.add('military');
   const ledger=domainLedger(r);
  const categories=node('div',null,'categories');
   let group='';
@@ -140,7 +141,7 @@ function campaignView(id,p,r,box){
     for(const [el,key] of rows)el.hidden=name!=='Wszystkie'&&name!==key;
     ledger.hidden=!['Wszystkie','Państwo'].includes(name);dashboard.hidden=!['Wszystkie','Wojsko'].includes(name);
    });
-   categories.append(tab);
+   tab.setAttribute('aria-label',name);categories.append(tab);
   }
   categories.firstChild.click();
   box.prepend(categories,dashboard,ledger);
@@ -173,7 +174,14 @@ function campaignView(id,p,r,box){
   choice.onchange=()=>{if(choice.value)focus(cards[choice.value])};
   bar.append(choice,control('← Wróć do kampanii',()=>location.hash='home'));
   panel.prepend(bar);
-  queueMicrotask(()=>familyNavigation(bar,cards,r,focus));panel.before(box.querySelector('h3'));
+  queueMicrotask(()=>familyNavigation(bar,cards,r,focus));const title=box.querySelector('h3');
+  if(title){
+   title.textContent='Ród '+p.house;
+   title.classList.add('family-title');
+   panel.before(title);
+   if(p.crest){const emblem=node('img');emblem.src=p.crest;emblem.alt='';title.prepend(emblem)}
+   title.after(node('div','━  Małżeństwo　┬  Potomstwo','family-legend'));
+  }
   requestAnimationFrame(()=>{if(innerWidth<=850&&ruler)focus(ruler);else fit()});
  }
 }
@@ -197,7 +205,7 @@ function readingTools(pages){
  const scale=node('output',fontScale+'%');
  function resize(n){
   fontScale=Math.min(145,Math.max(85,fontScale+n));
-  dialog.style.setProperty('--reading-size',fontScale+'%');
+  dialog.style.setProperty('--reading-size',fontScale+'%');dialog.style.setProperty('--scale',fontScale/100);
   scale.textContent=fontScale+'%';
  }
  const screen=control(document.fullscreenElement?'Wyjdź z pełnego ekranu':'Pełny ekran',async()=>{
@@ -328,7 +336,20 @@ function familyNavigation(bar,cards,r,focus){
   for(const [id,card] of byId)card.classList.toggle('distant',active&&!ancestry.has(id));
  });
  direct.setAttribute('aria-pressed','false');
- bar.append(direct);
+ bar.insertBefore(direct,bar.children[3]);
+ const recent=node('div',null,'family-list');
+ recent.append(node('small','Najbliżsi'));
+ const leader=String(r.volumes.at(-1)?.id??'');
+ for(const [id,m] of people){
+  if(id===leader||!byId.get(id))continue;
+  const kin=people.get(leader);
+  if(!kin||![...(kin.parents||[]),kin.spouse_id].map(String).includes(id)&&!(m.parents||[]).map(String).includes(leader))continue;
+  const jump=control(m.name,()=>focus(byId.get(id)));
+  const face=byId.get(id).querySelector('img');
+  if(face)jump.prepend(face.cloneNode());
+  recent.append(jump);
+ }
+ if(recent.childElementCount>1)bar.append(recent);
  for(const [id,card] of byId){
   const m=people.get(id);
   card.dataset.person=id;
@@ -341,6 +362,7 @@ function familyNavigation(bar,cards,r,focus){
    const years=[m.birth?'Ur. '+m.birth:'',m.death?'Zm. '+m.death:''].filter(Boolean).join(' · ');
    if(years)close.before(node('p',years));
    const links=node('div',null,'kin');
+   close.before(node('h3','Najbliższa rodzina'));
    for(const [other,relative] of people){
     const type=(m.parents||[]).map(String).includes(other)?'Rodzic':(relative.parents||[]).map(String).includes(id)?'Dziecko':String(m.spouse_id)===other?'Małżonek':null;
     if(type)links.append(control(type+' · '+byId.get(other).querySelector('strong').textContent,()=>{modal.close();focus(byId.get(other));byId.get(other).click()}));
@@ -375,3 +397,33 @@ document.addEventListener('DOMContentLoaded',()=>{
  aside.querySelector('nav').addEventListener('click',()=>setDrawer(false));
  matchMedia('(max-width:850px)').addEventListener('change',()=>setDrawer(false));
 });
+
+// Template 4.2 accepts numbers only. Never interpolate campaign strings into its markup.
+function renderBalance(stats,active){
+ const design='B';
+ const groups=[
+['Wojskowość','M4 3l4 1 11 14-2 2L4 7zM14 19l6-6M18 19l3 3M20 3l-4 1-4 5m-2 5-5 6-2-2 5-6M4 13l6 6M6 19l-3 3',
+'wars_started Wypowiedziane wojny|wars_won Wygrane wojny|wars_lost Przegrane wojny|white_peace Białe pokoje|wars_ended Zakończone wojny|civil_wars Wojny domowe|active_civil_wars Trwające wojny domowe|battles_total Bitwy|battles_won Wygrane bitwy|battles_lost Przegrane bitwy'],
+['Władza','M2 6l5 5 5-8 5 8 5-5-3 11H5zM5 20h14M12 11v2',
+'titles_created Utworzone tytuły|titles_gained Zdobyte tytuły|titles_lost Utracone tytuły|titles_revoked Odebrane tytuły|primary_title_changes Zmiany głównego tytułu|rank_promotions Awanse|rank_demotions Degradacje|legitimacy Prawowitość|dread Postrach|tyranny Tyrania'],
+['Dynastia','M9 2h6v5H9zM12 7v5M4 16v-4h16v4M2 16h5v5H2zM17 16h5v5h-5zM12 12v8',
+'children_born Narodziny dzieci|grandchildren_born Narodziny wnuków|successions Sukcesje|marriages Małżeństwa|children_married Śluby dzieci|spouse_deaths Zgony małżonków|child_deaths Zgony dzieci|grandchild_deaths Zgony wnuków|heir_deaths Zgony dziedziców'],
+['Państwo','M3 21V4h3v3h3V4h2v6h2V4h2v3h3V4h3v17zM10 21v-5a2 2 0 0 1 4 0v5',
+'realm_counties Hrabstwa w państwie|personal_counties Hrabstwa w domenie|titles_granted Nadane tytuły|granted_counties Nadane hrabstwa|granted_duchies Nadane księstwa|granted_kingdoms Nadane królestwa|council_appointments Powołania do rady|council_departures Odejścia z rady'],
+['Społeczeństwo','M12 3a3 3 0 1 0 .1 0M6 21v-4a6 6 0 0 1 12 0v4zM5 6a3 3 0 0 0 0 6M19 6a3 3 0 0 1 0 6M2 20v-4l2-2M22 20v-4l-2-2',
+'faith_changes Zmiany wiary|culture_changes Zmiany kultury|captives_current Obecni jeńcy|executions Egzekucje|imprisonments Uwięzienia|prison_releases Zwolnienia z więzienia|captives_taken Pojmani jeńcy|captives_released Uwolnieni jeńcy|active_captive_days Dni niewoli obecnych jeńców|captive_days Dni zakończonej niewoli|captive_days_range Zakres dni niewoli|release_opinion Opinia za uwolnienie|ransom_received Otrzymany okup|ransom_releases Zwolnienia za okup|ransom_paid Zapłacony okup']
+];
+
+ const data=Object.fromEntries(Object.entries(stats).filter(([,n])=>Number.isFinite(n)));
+ return balance(data,active);
+ function balance(data,active){
+ const {wars_ended:n,wars_won:w,wars_lost:l,white_peace:p}=data;
+ const valid=[n,w,l,p].every(x=>Number.isInteger(x)&&x>=0)&&n===w+l+p&&n>0;
+ const share=valid?Math.round(100*w/n)+'%':'—';
+ const chart=valid?'conic-gradient(#35634c 0 '+100*w/n+'%,#a98949 0 '+100*(w+p)/n+'%,#913329 0)':'#b9a98c';
+ const results=[['Wygrane',w],['Białe pokoje',p],['Przegrane',l]].map(([label,val])=>'<div><i></i>'+label+'<b>'+(val??'—')+'</b></div>').join('');
+ const feats=[['Wygrane wojny',w,0],['Zdobyte tytuły',data.titles_gained,1],['Utworzone tytuły',data.titles_created,3]].map(([label,val,index])=>
+ '<div class="feat"><strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+groups[index][1]+'"/></svg></strong><b>'+(val??'—')+'</b><span>'+label+'</span></div>').join('');
+ return '<div class="summary '+design+'"><div class="laurels"><h3>Osiągnięcia</h3>'+feats+'</div><div class="score"><h3>Bilans zakończonych wojen <b>· '+(n??'—')+'</b></h3><div class="breakdown"><div class="sealRate" style="--chart:'+chart+'"><div><b>'+share+'</b>zwycięstw</div></div><div class="outcomes">'+results+'</div></div><div class="ongoing">Trwające wojny kampanii <b>'+(active??'—')+'</b></div></div></div>';
+}
+}

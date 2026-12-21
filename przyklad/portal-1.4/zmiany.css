@@ -1,0 +1,47 @@
+.delta{margin:18px 0;padding:23px 26px 18px;border:1px solid #816942;background:linear-gradient(115deg,#292a21,#1b211e);color:#ede2c9;scroll-margin-top:16px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.heading h2{font:normal 27px/1.2 Fondamento,Georgia;color:#ffe7b6;margin:0}
+.heading span{font-size:16px;color:#dfc491}
+.balance{margin:19px 0 0;border-block:1px solid #a48b555c}
+.balance>div,.balance>div>div{display:flex;gap:12px;align-items:center}
+.balance i{font:22px 'Segoe UI Symbol',serif;color:#e4bd75;width:25px}
+.balance b{font-weight:400}
+.balance em{font:normal 18px Georgia;color:#b9daaa}
+.delta p{margin:14px 0 0;font:16px/1.4 Georgia;color:#d9cdb6}
+.versionA .balance{display:grid;grid-template-columns:repeat(3,1fr);padding:19px 0}
+.versionA .balance>div{flex-wrap:wrap;gap:6px 16px;padding:0 22px}
+.versionA .balance>div+div{border-left:1px solid #6f5c3a}
+.versionA .balance>div>div{width:100%;font-size:18px}
+.versionA .balance>div>span{font-size:23px;color:#d4be95}
+.versionA .balance>div>span+span{font-size:21px;color:#b39158}
+.versionA b{font:33px Georgia;color:#fff0c8}
+.versionA em{padding:1px 9px;border-radius:3px;background:#344937;color:#ddf0c8}
+.versionB{background:linear-gradient(110deg,#ddc9a6,#f6ebd0 40%,#ebd7b1);border:4px double #84693e;color:#38251b}
+.versionB .heading h2,.versionB i{color:#752e28}
+.versionB .heading span,.versionB p{color:#5f4028}
+.versionB .balance>div{display:grid;grid-template-columns:2fr 1fr 1fr .8fr;text-align:center;padding:10px 0;border-top:1px solid #91673b52}
+.versionB .balance>div>*:first-child{text-align:left}
+.versionB .balance .columns{font-size:15px;background:#502a25;color:#ffedc7;padding-inline:0}
+.columns span:first-child{padding-left:12px}
+.versionB em{color:#28502e;font-weight:bold}
+.versionB b{font-weight:bold}
+@media(max-width:1100px){
+ .versionA .balance>div{padding:0 10px;gap:6px 10px}
+ .versionA .balance>div>div{font-size:16px}
+}
+@media(max-width:760px){
+ .delta{padding:18px 14px}
+ .heading h2{font-size:24px}
+ .heading span{font-size:14px}
+ .versionA .balance{grid-template-columns:1fr;padding:0}
+ .versionA .balance>div{padding:13px 0;gap:8px;flex-wrap:nowrap}
+ .versionA .balance>div+div{border-left:0;border-top:1px solid #695536}
+ .versionA .balance>div>div{flex:1;gap:6px}
+ .versionA .balance>div>span,.versionA .balance>div>span+span{font-size:17px}
+ .versionA b{font-size:22px}
+ .versionA em{font-size:16px;padding:1px 5px}
+ .versionB .balance>div{grid-template-columns:1.75fr 1fr 1fr 1fr;gap:4px;font-size:15px}
+ .versionB .balance .columns{font-size:13px}
+ .versionB .balance>div>div{gap:4px}
+ .versionB i{display:none}
+}

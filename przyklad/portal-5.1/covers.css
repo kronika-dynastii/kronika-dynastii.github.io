@@ -1,0 +1,78 @@
+main #books:not(#home){padding:0;background:none;border:none}
+#books h2{font:40px Fondamento,Georgia;margin:0 0 24px;color:#ffe4ad}
+#books h2 small{display:block;font:bold 13px Georgia;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.tomes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,48px);padding:32px 3% 14px;background:radial-gradient(ellipse at center,#64422555,transparent 72%);border-block:1px solid #816438}
+#books .tomes button{container-type:inline-size;background:none;outline:none;border:none;padding:0;width:100%;height:auto;color:#f5d490;min-width:0}
+#books .tomes button:focus-visible{outline:2px solid #ffd587;outline-offset:6px}
+.binding{--hide:#6c3921;--gold:#e6bc6c;position:relative;display:block;width:97%;aspect-ratio: .705;margin:0 auto 28px;border-radius:4cqw 1cqw 1cqw 4cqw;background:linear-gradient(90deg,#140905bb,#ffffff14 4%,#0007 8%,#fff2 9%,transparent 10%),radial-gradient(ellipse at 45% 37%,#ffffff0d,transparent 40%,#0008),var(--hide);box-shadow:inset 0 0 0 1px #ebbf7166,inset 0 0 8px #000b,2px 3px #8d683d,3px 5px #ecd59b,4px 7px #b39565,5px 9px #e6ca8d,5px 13px #321e13,8px 17px 18px #000b;transition:transform .24s}
+.binding:before{content:'';position:absolute;inset:0;background:url(grain.svg);mix-blend-mode:overlay;opacity:.65;border-radius:inherit}
+.tomes button:nth-child(2) .binding{--hide:#821f28}
+.tomes button:nth-child(3) .binding{--hide:#153e40}
+.frame{position:absolute;inset:5% 6% 5% 13%;border:3px double #c49c59;outline:1px solid #c89a55aa;outline-offset:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-shadow:0 2px 2px #100703;gap:3cqw}
+.mounts svg{position:absolute;width:22%;color:var(--gold);filter:drop-shadow(1px 2px 2px #100804);z-index:2}
+.mounts svg:nth-child(1){top:0;left:9%}
+.mounts svg:nth-child(2){top:0;right:0;transform:scaleX(-1)}
+.mounts svg:nth-child(3){bottom:0;right:0;transform:rotate(180deg)}
+.mounts svg:nth-child(4){bottom:0;left:9%;transform:scaleY(-1)}
+.ribs{position:absolute;top:15%;left:0;width:9%;height:4%;border-block:1px solid #ac7842;background:linear-gradient(#130703,#af7948,#291508);box-shadow:0 22cqw 0 #2c160dcc,0 23cqw 0 #93663f,0 69cqw 0 #25100bcc,0 70cqw 0 #93663f,0 90cqw 0 #2c140bac,0 91cqw 0 #93663f}
+.vol{font:6cqw Georgia;letter-spacing:.7cqw;text-transform:uppercase}
+.orn{display:flex;width:62%;color:#e1b564}
+.orn svg{width:100%}
+.orn:last-child{transform:rotate(180deg)}
+.crest{width:34cqw;aspect-ratio:.86;background:center/contain no-repeat url('../portal-1.1/piast-eagle-red.png');filter:sepia(1) saturate(1.7) brightness(.98) drop-shadow(1px 3px 2px #130906);margin:2cqw 0}
+.writer{font:10.4cqw/1.1 Fondamento,Georgia;color:#ffe4a2}
+.period{font:5.7cqw Georgia;letter-spacing:.4cqw}
+.wax,.clasp,.mark{position:absolute;display:grid;place-items:center;filter:drop-shadow(1px 3px 2px #0008)}
+.wax{bottom:8%;right:5%;width:20%;aspect-ratio:1;border:2cqw double #ca4936;border-radius:48% 52% 46% 55%;background:radial-gradient(#a5291a,#580a08);font:bold 10cqw Georgia;transform:rotate(-12deg);box-shadow:0 0 0 3px #851c12,inset 0 0 6px #260503}
+.mark{top:-1%;right:19%;height:18%;width:13%;background:linear-gradient(90deg,#906028,#f9d690,#b67b34);color:#542012;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);font:bold 6cqw Georgia;padding-bottom:5%}
+.clasp{right:-2%;top:44%;width:21%;height:11%;border:3px double #663a12;border-radius:50% 0 0 50%;background:linear-gradient(#af7937,#ffda88,#916020);color:#563617;font-size:8cqw}
+.state{display:block;font:20px Fondamento,Georgia;color:#f9ddad}
+[data-cover=B] .binding{--hide:#3a2821}
+[data-cover=B] button:nth-child(2) .binding{--hide:#124548}
+[data-cover=B] button:nth-child(3) .binding{--hide:#661928}
+[data-cover=B] .frame{border:1px solid #cb9a5c88;outline:none;flex-direction:column;gap:4cqw}
+[data-cover=B] .vol{order:2;background:#160e0a88;border-block:3px double #d0a260;width:108%;padding:3cqw 0}
+[data-cover=B] .writer{order:3}
+[data-cover=B] .period{order:4}
+[data-cover=B] .crest{order:1;border-radius:50%;width:44cqw;aspect-ratio:1;background-size:57%;background-color:#392310;outline:1px dashed #e1bb75;outline-offset:1cqw;border:5px double #ebc482;box-shadow:inset 0 0 12px #100801}
+[data-cover=B] .orn{display:none}
+[data-cover=B] .mounts svg{width:15%}
+[data-cover=B] .clasp{top:26%;width:17%}
+[data-cover=B] .wax{bottom:1%;right:8%}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.tomes button:hover .binding{transform:translateY(-7px)}}
+@media(max-width:850px){.tomes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.tomes{grid-template-columns:1fr;padding:20px 12%;gap:30px}#books h2{font-size:30px;margin-bottom:12px}}
+.binding:before{opacity:.36}
+[data-cover=A] .crest{clip-path:polygon(0 0,100% 0,99% 54%,95% 68%,85% 81%,68% 92%,50% 100%,32% 92%,15% 81%,5% 68%,1% 54%);background-size:95%;background-position:center 0;background-color:#601613}
+[data-cover=B] .crest{background-color:#70251c;background-blend-mode:lighten;background-size:68%}
+
+body:has(#books:not([hidden])){min-height:100vh;background:linear-gradient(90deg,#09070455,#100a07a6 18%,#100c09ae 77%,#100c0940),linear-gradient(#0e0a07a6,transparent 35%,#09070599),url(atelier.svg) center top/auto 100vh repeat scroll #160f09}
+#books h2{margin-bottom:18px;text-shadow:0 3px 6px #000}
+#books .tomes{display:grid;grid-template-columns:1.9fr 1fr;gap:3%;align-items:start;padding:0;border:0;background:none}
+#books .rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 6%;position:relative;padding:0 5% 18px;background:linear-gradient(#100a07b8,#1f130bea);border:1px solid #876442;box-shadow:0 12px 22px #090503a6,inset 0 0 24px #100805}
+#books .houseBook{grid-template-columns:1fr;padding-inline:10%;background:linear-gradient(#112521df,#10211de6);border-color:#b3935b}
+.rack h3{display:flex;align-items:center;justify-content:center;gap:12px;grid-column:1/-1;color:#ffe1a3;font:clamp(20px,1.8vw,27px) Fondamento,Georgia;margin:0;padding:16px 0 0}
+.rack h3:before,.rack h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#ca9953)}
+.rack h3:after{transform:rotate(180deg)}
+.rack:after{content:'';position:absolute;bottom:-12px;left:-1.6%;width:103.2%;height:13px;border-top:1px solid #c79759;background:linear-gradient(#775032,#321e13 40%,#8d5b32 56%,#1d0f09);box-shadow:0 8px 8px #0008}
+#books .houseBook .binding{--hide:#153e40}
+#books .tomes button{max-width:310px;justify-self:center;align-self:start}
+#books .state{font-size:clamp(16px,1.4vw,20px)}
+@media(max-width:1050px){
+#books .tomes{grid-template-columns:1fr;gap:32px;padding-bottom:38px}
+#books .houseBook{grid-template-columns:minmax(0,1fr)}
+#books .houseBook button{width:53%}
+}
+@media(max-width:560px){
+#books .rack{gap:16px 5%;padding:0 4% 12px}
+#books .houseBook button{width:63%}
+#books .state{font-size:15px}
+#books .binding{margin-bottom:20px}
+#books h2{font-size:29px}
+#books .rack h3{font-size:22px;padding-top:12px}
+}
+#books .royalStack{display:grid;gap:32px;min-width:0}
+#books .royalBooks:not(:first-child){padding-top:24px}
+#books .royalBooks button:has(.wax) .binding{--hide:#821f28}
+#books .royalBooks button:has(.mark) .binding{--hide:#153e40}
+#books .royalStack:empty{display:none}
