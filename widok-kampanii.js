@@ -64,7 +64,7 @@ async function loadBookCampaign(players,reports){
   const campaign=(await loadCampaignCatalog()).find(entry=>entry.slug===slug);
   if(!campaign) throw Error('Brak kampanii');
   const version='?v='+Date.now();
-  const response=await fetch(campaign.file+version,{cache:'no-store'});
+  const response=await fetch(campaign.file+version,{cache:'no-store',signal:AbortSignal.timeout(20000)});
   if(!response.ok) throw Error('Brak raportu');
   const data=await response.json();
   if(data.schema!==2 || campaignKey(data)!==String(campaign.id)) throw Error('Inna kampania');
@@ -77,10 +77,10 @@ async function loadBookCampaign(players,reports){
     : archivePath;
   let archiveResponse;
   try {
-    archiveResponse=await fetch(archiveUrl+version,{cache:'no-store'});
+    archiveResponse=await fetch(archiveUrl+version,{cache:'no-store',signal:AbortSignal.timeout(20000)});
     if(!archiveResponse.ok)throw Error('Archiwum niedostępne');
   }catch{
-    archiveResponse=await fetch(archivePath+version,{cache:'no-store'});
+    archiveResponse=await fetch(archivePath+version,{cache:'no-store',signal:AbortSignal.timeout(20000)});
   }
   if(!archiveResponse.ok && archiveResponse.status!==404)throw Error('Nie udało się odczytać półki');
   const archive=archiveResponse.ok?await archiveResponse.json():{};

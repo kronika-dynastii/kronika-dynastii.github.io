@@ -55,7 +55,7 @@ main>div,.info{min-width:0}aside figure img{pointer-events:none}.player-picker{p
 <article id="kroniki"><h2>Kroniki gracza</h2><h3>Księgi władców</h3><div class="shelf" id="volumes"></div><h3>Księga dynastii</h3><div class="shelf"><button class="book" data-id="dynasty"><img  alt=""><strong>Kronika dynastii</strong>Ród Ślężan</button></div><p class="scope">Pierwsza księga opisuje życie Gardomira. Druga zbiera panowania kolejnych postaci z tego rodu, którymi grasz w tej kampanii.</p></article>
 <article id="details" hidden><h2></h2><div class="info"></div></article></div></main>
 <dialog aria-labelledby="book-title"><div><h2 id="book-title"></h2><button id="close">Zamknij księgę</button></div><div id="reading-tools"></div><div class="spread"></div><div class="controls"><button id="prev">Poprzednie</button><span id="folio" aria-live="polite"></span><button id="next">Następne</button></div></dialog>
-<script src="drzewo.js"></script><script src="biblioteka.js"></script><script src="widok-kampanii.js"></script><script>
+<script src="drzewo.js"></script><script src="biblioteka.js?v=72"></script><script src="widok-kampanii.js"></script><script>
 const players={}, reports={};
 const slider = document.querySelector('#player-slot');
 let chapters, sections, selectedVolume;
@@ -532,12 +532,12 @@ loadBookCampaign(players,reports).then(slot=>{
   window.addEventListener('hashchange',navigate);
   let refreshing=false;
   async function refreshCampaign(){
-    if(document.hidden || dialog.open || refreshing)return;
+    if(dialog.open || refreshing || document.querySelector('#family-card[open]'))return;
     refreshing=true;
     try{
       const latestPlayers={},latestReports={};
       const first=await loadBookCampaign(latestPlayers,latestReports);
-      if(dialog.open)return;
+      if(dialog.open || document.querySelector('#family-card[open]'))return;
       const slot='P'+slider.value;
       if(JSON.stringify(latestReports)===JSON.stringify(reports) && JSON.stringify(latestPlayers)===JSON.stringify(players))return;
       Object.assign(players,latestPlayers);
@@ -546,8 +546,7 @@ loadBookCampaign(players,reports).then(slot=>{
     }catch(error){console.warn('Oczekiwanie na kolejny odczyt kampanii',error)}
     finally{refreshing=false}
   }
-  setInterval(refreshCampaign,60000);
-  document.addEventListener('visibilitychange',refreshCampaign);
+  watchReports(refreshCampaign,dialog);
 }).catch(error=>{console.error(error);document.querySelector('#loading').textContent='Nie udało się odczytać raportu tej kampanii.';});
 </script></html>
 

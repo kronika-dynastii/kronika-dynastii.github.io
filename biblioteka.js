@@ -3,7 +3,7 @@
 const KD_LIBRARY = [];
 
 async function loadCampaignCatalog() {
-  const response = await fetch('data/katalog.json', {cache: 'no-cache'});
+  const response = await fetch('data/katalog.json?v='+Date.now(), {cache: 'no-store',signal:AbortSignal.timeout(20000)});
   if (!response.ok) throw new Error('Nie udało się pobrać katalogu kampanii.');
   const catalog = await response.json();
   const ids = new Set(), slugs = new Set();
@@ -21,4 +21,34 @@ async function loadCampaignCatalog() {
 
 function campaignKey(data) {
   return String(data.campaign.public_id ?? data.campaign.id);
+}
+
+function watchReports(refresh, reader, immediate = false) {
+  let timer, running = false, stopped = false;
+  function schedule() {
+    clearTimeout(timer);
+    if (!stopped) timer = setTimeout(run, document.hidden ? 60000 : 30000);
+  }
+  async function run() {
+    if (stopped || running) return;
+    if (reader?.open) return schedule();
+    running = true;
+    try { await refresh(); }
+    catch (error) { console.warn('Ponowimy odczyt raportu', error); }
+    finally { running = false; schedule(); }
+  }
+  function resume() {
+    if (!document.hidden) run();
+  }
+  window.addEventListener('focus', resume);
+  document.addEventListener('visibilitychange', resume);
+  reader?.addEventListener('close', run);
+  if (immediate) run(); else schedule();
+  return () => {
+    stopped = true;
+    clearTimeout(timer);
+    window.removeEventListener('focus', resume);
+    document.removeEventListener('visibilitychange', resume);
+    reader?.removeEventListener('close', run);
+  };
 }
