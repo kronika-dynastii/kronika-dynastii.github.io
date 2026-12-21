@@ -83,3 +83,14 @@ assert.equal(legacy.acceptLive('13',live(86,'26_bad')),false);
 legacyNumber='26_bad';
 assert.equal((await legacy.loadCurrentReport(campaign)).players.P2.report_number,'26_plus');
 assert.ok(legacy.acceptLive('13',live(86,27)));
+let offline=false;
+const rescue=runInNewContext(readFileSync('biblioteka.js','utf8')+'\nloadCurrentReport',{
+  performance, location:{hostname:'kronika-dynastii.github.io'}, AbortSignal,
+  fetch:async url=>{
+    if(offline || url!==campaign.file) throw Error('offline');
+    return {ok:true,json:async()=>live(85,'26_plus')};
+  }
+});
+assert.equal((await rescue(campaign)).players.P2.report_number,'26_plus');
+offline=true;
+assert.equal((await rescue(campaign)).players.P1.report_number,85);

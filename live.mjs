@@ -33,9 +33,8 @@ export function follow(db,id,notify,{library=false}={}) {
       receive(snapshot);
     },error=>{
       if (stopped) return;
-      current=null;
-      liveReports.delete(id);
-      if (!library) return;
+      // Keep the last validated report during transient connection loss.
+      if (error.code==='permission-denied') { current=null; liveReports.delete(id); }
       const delay=error.code==='permission-denied' ? 60000 : Math.min(60000,1500*2**Math.min(failures++,6));
       retry=setTimeout(connect,delay);
     });
@@ -43,22 +42,23 @@ export function follow(db,id,notify,{library=false}={}) {
   connect();
   async function resume(){
     if(stopped || document.hidden) return;
-    if (!library) {
-      if(current && recentReports.get(id)===current) notify(current);
-      return;
-    }
+    if (!library && current && recentReports.get(id)===current) notify(current);
     if(checking || Date.now()-lastRead<3000) return;
     checking=true;
     try { receive(await getDocFromServer(ref)); }
     catch { /* The listener retries independently. */ }
     finally { checking=false; }
   }
-  if(library) window.addEventListener('online',resume);
+  window.addEventListener('online',resume);
+  window.addEventListener('pageshow',resume);
+  window.addEventListener('focus',resume);
   document.addEventListener('visibilitychange',resume);
   return ()=>{
     stopped=true;
     clearTimeout(retry);
     window.removeEventListener('online',resume);
+    window.removeEventListener('pageshow',resume);
+    window.removeEventListener('focus',resume);
     unsubscribe?.();
     document.removeEventListener('visibilitychange',resume);
   };
@@ -66,15 +66,16 @@ export function follow(db,id,notify,{library=false}={}) {
 
 export function measured(data,view){
   const n=Number(data.players.P1.report_number);
-  const started=data.syncLogMs || data.syncDetectedMs;
+  const started=data.syncReplayMs || data.syncLogMs || data.syncDetectedMs;
   const now=Date.now();
   if (!Number.isSafeInteger(started) || started>now || now-started>300000) return;
-  const key='kd.sync.'+view+'.'+data.campaign.public_id;
+  const key='kd.sync.'+view+'.'+data.campaign.public_id+(data.syncReplayMs?'.replay':'');
+  const marker=n+'|'+started+'|';
   const elapsed=((now-started)/1000).toFixed(1);
-  const label='Firebase · '+view+' · R'+n+' · '+elapsed+' s od '+(data.syncLogMs?'logu CK3':'wykrycia');
+  const label='Firebase · '+view+' · R'+n+' · '+elapsed+' s od '+(data.syncReplayMs?'powtórzenia':data.syncLogMs?'logu CK3':'wykrycia');
   try {
-    if (sessionStorage.getItem(key)?.startsWith(n+'|')) return;
-    sessionStorage.setItem(key,n+'|'+label);
+    if (sessionStorage.getItem(key)?.startsWith(marker)) return;
+    sessionStorage.setItem(key,marker+label);
   } catch {}
   console.info(label);
   const badge=document.getElementById('kd-sync') || document.createElement('small');

@@ -55,7 +55,7 @@ main>div,.info{min-width:0}aside figure img{pointer-events:none}.player-picker{p
 <article id="kroniki"><h2>Kroniki gracza</h2><h3>Księgi władców</h3><div class="shelf" id="volumes"></div><h3>Księga dynastii</h3><div class="shelf"><button class="book" data-id="dynasty"><img  alt=""><strong>Kronika dynastii</strong>Ród Ślężan</button></div><p class="scope">Pierwsza księga opisuje życie Gardomira. Druga zbiera panowania kolejnych postaci z tego rodu, którymi grasz w tej kampanii.</p></article>
 <article id="details" hidden><h2></h2><div class="info"></div></article></div></main>
 <dialog aria-labelledby="book-title"><div><h2 id="book-title"></h2><button id="close">Zamknij księgę</button></div><div id="reading-tools"></div><div class="spread"></div><div class="controls"><button id="prev">Poprzednie</button><span id="folio" aria-live="polite"></span><button id="next">Następne</button></div></dialog>
-<script src="drzewo.js"></script><script src="biblioteka.js?v=legacy77"></script><script src="widok-kampanii.js?v=live75"></script><script>
+<script src="drzewo.js"></script><script src="biblioteka.js?v=sync79"></script><script src="widok-kampanii.js?v=live75"></script><script>
 const players={}, reports={};
 const slider = document.querySelector('#player-slot');
 let chapters, sections, selectedVolume;
@@ -540,7 +540,11 @@ loadBookCampaign(players,reports).then(slot=>{
       const first=await loadBookCampaign(latestPlayers,latestReports,live);
       if(dialog.open || document.querySelector('#family-card[open]'))return;
       const slot='P'+slider.value;
-      if(JSON.stringify(latestReports)===JSON.stringify(reports) && JSON.stringify(latestPlayers)===JSON.stringify(players))return;
+      if(JSON.stringify(latestReports)===JSON.stringify(reports) && JSON.stringify(latestPlayers)===JSON.stringify(players)){
+        if(live?.campaign && liveReports.get(liveId)===live && recentReports.get(liveId)===live)
+          measureLive?.(live,'Kronika');
+        return;
+      }
       Object.assign(players,latestPlayers);
       Object.assign(reports,latestReports);
       selectPlayer(latestPlayers[slot]?slider.value:first);
@@ -556,7 +560,7 @@ loadBookCampaign(players,reports).then(slot=>{
   }
   watchReports(refreshCampaign,dialog);
   const liveId=Object.values(reports)[0]?.campaignId;
-  if (liveId) import('./live.mjs?v=fast77').then(m=>{measureLive=m.measured;return m.followBook(liveId,refreshCampaign)})
+  if (liveId) import('./live.mjs?v=sync79').then(m=>{measureLive=m.measured;return m.followBook(liveId,refreshCampaign)})
     .catch(()=>console.warn('Firebase niedostępne, pozostaje odczyt publiczny'));
 }).catch(error=>{console.error(error);document.querySelector('#loading').textContent='Nie udało się odczytać raportu tej kampanii.';});
 </script></html>
