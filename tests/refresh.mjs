@@ -69,3 +69,17 @@ assert.ok(sync.acceptLive('13',live(75,3)));
 assert.equal(sync.acceptLive('13',live(76,2)),false);
 assert.equal(sync.acceptLive('13',live(74,4)),false);
 assert.equal((await sync.loadCurrentReport(campaign)).players.P1.report_number,75);
+
+// CK3 used a capped counter for older multiplayer reports.
+let legacyNumber='26_plus';
+const legacy = runInNewContext(readFileSync('biblioteka.js','utf8')+'\n({acceptLive,loadCurrentReport})', {
+  performance, location:{hostname:'localhost'}, AbortSignal,
+  fetch:async()=>({ok:true,json:async()=>live(85,legacyNumber)})
+});
+assert.equal((await legacy.loadCurrentReport(campaign)).players.P2.report_number,'26_plus');
+assert.equal(legacy.acceptLive('13',live(86,25)),false);
+assert.equal(legacy.acceptLive('13',live(86,26)),false);
+assert.equal(legacy.acceptLive('13',live(86,'26_bad')),false);
+legacyNumber='26_bad';
+assert.equal((await legacy.loadCurrentReport(campaign)).players.P2.report_number,'26_plus');
+assert.ok(legacy.acceptLive('13',live(86,27)));

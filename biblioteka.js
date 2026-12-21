@@ -55,9 +55,18 @@ function watchReports(refresh, reader, immediate = false) {
 
 const recentReports = new Map();
 const liveReports = new Map();
+// Sort the legacy "26+" counter after 26 and before 27 without changing the report.
+function reportOrder(data,slot) {
+  const raw=data.players[slot]?.report_number ?? 0;
+  if (typeof raw !== 'string' && typeof raw !== 'number') return NaN;
+  const match=/^(\d+)(_plus)?$/.exec(String(raw));
+  if (!match || !Number.isSafeInteger(Number(match[1]))) return NaN;
+  return Number(match[1]) + (match[2] ? 0.5 : 0);
+}
 function acceptLive(id,data) {
   const previous = recentReports.get(id);
-  const number = (r,k)=>Number(r.players[k]?.report_number||0);
+  const number = reportOrder;
+  if (Object.keys(data.players).some(k=>!Number.isFinite(number(data,k)))) return false;
   if (previous && Object.keys(previous.players).some(k=>!data.players[k] ||
       number(data,k)<number(previous,k))) return false;
   if (previous && previous.campaign.save_status?.pending===false &&
@@ -92,8 +101,8 @@ async function loadCurrentReport(campaign) {
     if (result.status !== 'fulfilled') continue;
     const candidate = result.value;
     const slots = Object.keys(candidate.players);
-    const number = (d,k) => Number(d.players[k]?.report_number ?? 0);
-    if (!slots.length || slots.some(k => !Number.isSafeInteger(number(candidate,k)) || number(candidate,k)<0)) continue;
+    const number = reportOrder;
+    if (!slots.length || slots.some(k => !Number.isFinite(number(candidate,k)))) continue;
     if (best) {
       const before = Object.keys(best.players);
       if (before.some(k => !candidate.players[k] || number(candidate,k)<number(best,k))) continue;
