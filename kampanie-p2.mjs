@@ -20,12 +20,15 @@ export function campaignInvitations(db, user, panel, renderLibrary) {
   }
   function draw() {
     list.replaceChildren();
-    const shared = new Set();
+    const shared = new Set(), guests = new Set();
     for (const c of KD_LIBRARY) {
       const id = String(c.id), seat = seats.get(id), host = hosts.get(id);
       const ref = doc(db,'campaignSeats',id);
       const row = document.createElement('p');
-      if (seat?.recipient === me && seat.state === 'accepted') shared.add(c.slug);
+      if (seat?.recipient === me && seat.state === 'accepted') {
+        shared.add(c.slug);
+        guests.add(c.slug);
+      }
       if (seat?.recipient === me && seat.state === 'pending') {
         row.append(c.title + ' · Zaproszenie do gry jako P2 ',
           button('Przyjmij', () => updateDoc(ref,{state:'accepted'})),
@@ -46,7 +49,7 @@ export function campaignInvitations(db, user, panel, renderLibrary) {
       if (host) shared.add(c.slug);
       if (row.hasChildNodes()) list.append(row);
     }
-    renderLibrary(shared);
+    renderLibrary(shared,guests);
   }
   function listen(group, field, map) {
     stops.push(onSnapshot(query(collection(db,group),where(field,'==',me)), snap => {
