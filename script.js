@@ -246,9 +246,7 @@ async function loadAnalyzerData() {
   const catalog = await loadCampaignCatalog();
   selectedCampaign = catalog.find(entry => entry.slug === requestedSlug);
   if (!selectedCampaign) throw new Error('Nieznana kampania. Wybierz księgę w bibliotece.');
-  const response = await fetch(selectedCampaign.file, { cache: 'no-store' });
-  if (!response.ok) throw new Error('Nie udało się pobrać kroniki (' + response.status + ').');
-  const published = validateAnalyzerExport(await response.json());
+  const published = validateAnalyzerExport(await loadCurrentReport(selectedCampaign));
   if (campaignKey(published) !== selectedCampaign.id) throw new Error('Eksport należy do innej kampanii.');
   analyzerData = published;
   import('./nazwa-gracza.mjs').then(m=>m.observePlayer(()=>({

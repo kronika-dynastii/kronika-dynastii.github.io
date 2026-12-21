@@ -62,6 +62,7 @@ onAuthStateChanged(auth, user => {
   invites?.stop();
   unsubscribe?.();
   stopReports?.();
+  recentReports.clear();
   pairing.textContent = 'Kopiuj kod do Analyzera';
   books.replaceChildren();
   shelf.hidden = true;
@@ -120,10 +121,7 @@ onAuthStateChanged(auth, user => {
     }
     const code = await pairingCode(user.uid);
     const results = await Promise.allSettled(catalog.map(async campaign => {
-      const response = await fetch(campaign.file+'?v='+Date.now(), {cache:'no-store',signal:AbortSignal.timeout(20000)});
-      if (!response.ok) throw new Error('Błąd odczytu raportu');
-      const data = await response.json();
-      if (data.schema !== 2 || campaignKey(data) !== String(campaign.id)) throw new Error('Inna kampania');
+      const data = await loadCurrentReport(campaign);
       snapshots.set(campaign.slug,data);
       const slots=await linkedSlots(code,data.profile_participants);
       linked.set(campaign.slug,slots);
