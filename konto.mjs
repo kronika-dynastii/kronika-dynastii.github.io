@@ -3,12 +3,11 @@ import { campaignInvitations } from './kampanie-p2.mjs?v=slots77';
 import {linkedSlots} from './nazwa-gracza.mjs';
 import { pairingCode } from './profil-analyzera.mjs';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import { getAuth, setPersistence, browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { sendPasswordResetEmail, getAuth, setPersistence, browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
-const response = await fetch('./firebase-config.json', {cache: 'no-store'});
-if (!response.ok) throw new Error('Brak konfiguracji kont');
-const app = initializeApp(await response.json());
+import {config, accountError} from './usluga-kont.mjs?v=66161';
+const app = initializeApp(await config);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const shelf = byId('kampanie');
@@ -176,6 +175,25 @@ onAuthStateChanged(auth, user => {
 });
 byId('choose').onclick = () => auth.currentUser ? location.assign('index.html?widok=biblioteka') : gate.showModal();
 byId('account-open').onclick = event => auth.currentUser ? showLibrary() : openAccount(event.currentTarget);
+const forgot = byId('forgot-password');
+forgot.disabled = false;
+forgot.onclick = async () => {
+  const input = byId('account-email');
+  if (mode !== 'login' || !input.reportValidity() || byId('account-submit').disabled) return;
+  const email = input.value.trim();
+  const success = 'Jeśli konto istnieje, otrzymasz e-mail z linkiem do zmiany hasła. Sprawdź też spam.';
+  forgot.disabled = byId('account-submit').disabled = true;
+  statusText.textContent = 'Wysyłanie prośby…';
+  let message = success;
+  try { await sendPasswordResetEmail(auth, email); }
+  catch (error) {
+    if (error.code !== 'auth/user-not-found')
+      message = accountError(error, 'Nie udało się wysłać prośby. Spróbuj ponownie.');
+  } finally {
+    forgot.disabled = byId('account-submit').disabled = false;
+    if (account.open && mode === 'login' && input.value.trim() === email) statusText.textContent = message;
+  }
+};
 window.addEventListener('kd-auth-submit', async () => {
   const button = byId('account-submit');
   if (button.disabled) return;
@@ -207,7 +225,7 @@ window.addEventListener('kd-auth-submit', async () => {
       navigator.credentials.store(credential).catch(() => {});
     }
   } catch (error) {
-    statusText.textContent = error.code === 'auth/weak-password' ? 'Wybierz silniejsze hasło.' : 'Operacja nie powiodła się. Sprawdź dane i spróbuj ponownie.';
+    statusText.textContent = accountError(error, 'Operacja nie powiodła się. Sprawdź dane i spróbuj ponownie.');
   } finally {
     password.value = repeat.value = '';
     button.disabled = false;

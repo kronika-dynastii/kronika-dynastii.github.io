@@ -6,7 +6,17 @@
   <title>Profil · Kronika Dynastii</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="portal.css?v=znajomi-3">
-<link rel="stylesheet" href="szata/section.css"></head>
+<link rel="stylesheet" href="szata/section.css"><style>
+.player-profile [hidden]{display:none!important}
+#account-settings,#profile-editor{min-width:0}
+#password-panel{background:#22251e;border:1px solid var(--line);margin-top:16px;padding:16px}
+#password-panel summary{cursor:pointer;color:#ecd198}
+#change-password label{display:grid;gap:6px;margin:12px 0}
+#change-password input{min-width:0;width:100%;box-sizing:border-box;font:inherit;padding:8px}
+.avatar-controls{display:flex;flex-wrap:wrap;gap:8px}
+.avatar-controls button{font:inherit;background:#30251e;color:#ecd198;border:1px solid var(--line);padding:8px}
+.avatar-controls button:disabled{opacity:.55}
+</style></head>
 <body class="portal-page">
 <header><nav class="portal-top" aria-label="Główna nawigacja"><a class="brand" href="./"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a>
 <div class="account-links"><a id="profile-link" href="./#profil">Zaloguj / Zarejestruj</a>
@@ -16,15 +26,25 @@
 <main class="player-profile">
 <h1 id="profile-title">Profil gracza</h1>
 <p id="profile-state" role="status">Trwa łączenie z profilem. Jeśli ekran się nie zmieni, sprawdź połączenie z usługą kont i odśwież stronę.</p>
+<button class="button" id="retry-account" hidden>Spróbuj ponownie</button>
 <a id="profile-login" href="./#profil" hidden>Zaloguj się</a>
 <div id="profile-content" hidden>
-<form id="profile-editor">
+<div id="account-settings"><form id="profile-editor">
 <img id="portrait" src="logo-kronika-dynastii.png" width="96" height="96" alt="Miniatura profilu">
 <label>Miniatura profilu<input type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp"></label>
+<div class="avatar-controls"><button type="button" id="remove-avatar">Usuń miniaturkę</button>
+<button type="button" id="cancel-avatar" hidden>Anuluj zmianę</button></div>
 <label>Nazwa gracza<input id="display-name" required maxlength="40" autocomplete="nickname"></label>
 <button class="button" type="submit">Zapisz profil</button>
 <p id="save-result" role="status"></p>
 </form>
+<details id="password-panel"><summary>Zmień hasło</summary>
+<form id="change-password">
+<label>Obecne hasło<input type="password" id="old-secret" autocomplete="current-password" required></label>
+<label>Nowe hasło<input type="password" id="new-secret" autocomplete="new-password" minlength="6" required></label>
+<label>Powtórz nowe hasło<input type="password" id="confirm-secret" autocomplete="new-password" minlength="6" required></label>
+<button class="button" type="submit">Zmień hasło</button>
+<p id="password-result" role="status"></p></form></details></div>
 <section aria-labelledby="friends-title">
 <h2 id="friends-title">Lista znajomych</h2>
 <p id="friends-state" role="status">Wczytywanie listy…</p>
@@ -51,13 +71,13 @@
 </div></main>
 <nav class="section-nav" aria-label="Działy portalu"><a href="o-projekcie.html">O projekcie</a><a href="aktualnosci.html">Aktualności</a><a href="pobierz.html">Pobierz</a></nav>
 <footer><a href="./">Strona główna</a></footer>
-<script type="module" src="menu-podstrony.mjs"></script><script>
+<script>
 if (new URLSearchParams(location.search).get('widok') === 'znajomi') {
   document.title = 'Lista znajomych · Kronika Dynastii';
   document.getElementById('profile-title').textContent = 'Lista znajomych';
   document.getElementById('friends-title').hidden = true;
-  document.getElementById('profile-editor').hidden = true;
+  document.getElementById('account-settings').hidden = true;
   document.querySelector('.friend-invitations').hidden = true;
 }
 </script>
-<script src="biblioteka.js"></script><script type="module" src="gracz.mjs?v=znajomi-3"></script></body></html>
+<script src="biblioteka.js"></script><script src="start-konta.js?v=66161"></script></body></html>
