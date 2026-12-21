@@ -80,15 +80,17 @@ export function organizeCard(link,uid,id,data,archives=new Map()){
   get('.timeline').hidden=true;
   get('.entry-count').textContent='…';
   get('.badge').textContent='Wczytywanie…';
-  if(data){
-   // Share the archive across redraws of the same snapshot, never a partial total.
+  // Start known external archives when a card is assigned, even before its report arrives.
+  const external=id==='10' || id==='e5101ed4706d4f109b91f02170d44a21';
+  if(data || external){
    let request=archives.get(id);
-   if(request?.data!==data){
-    request={data,promise:fetch('data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
-     .then(r=>{if(r.status===404)return {};if(!r.ok)throw Error();return r.json()})};
+   if(!request || (data && request.data && request.data!==data)){
+    request={data,promise:fetch('data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)})
+     .then(r=>{if(r.status===404 && !external)return {};if(!r.ok)throw Error();return r.json()})};
     archives.set(id,request);
    }
-   request.promise.then(count).catch(()=>{
+   if(data)request.data=data;
+   request.promise.then(archive=>{if(data)count(archive)}).catch(()=>{
     if(archives.get(id)===request)archives.delete(id);
     get('.badge').textContent='Archiwum niedostępne';
     get('.entry-count').textContent='—';

@@ -92,13 +92,16 @@ function render(p,people,cfg){
 }
 async function start(){
  if(!/^(?:10|[a-f0-9]{32})$/.test(id))throw Error('Nieprawidłowa kampania');
+ const archive=legacy(id) ? window.parent.volumeArchive ?? fetch('../../data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)})
+  .then(r=>r.ok?r.json():null).catch(()=>null) : null;
  const data=window.parent===window ? await (await fetch('../../data/kampanie/kd/'+id+'/campaign.json',{cache:'no-store'} )).json() : window.parent.currentCampaign;
  if(data.schema!==2||String(data.campaign.public_id??data.campaign.id)!==id)throw Error('Niezgodny raport');
  const p=structuredClone(data.players[slot]),profile=p.profile,people=p.genealogy.members;
  const team=Object.values(data.players).filter(r=>r.profile?.character);
- const heraldry=player=>player.profile.house==='Ślężan'?'../../heraldry/dynastia-slezanie.png':player.house_crest?.design==='piast-eagle-red'?'../portal-1.1/piast-eagle-red.png':'../portal-1.1/logo-kronika-dynastii.png';
+ const heraldry=player=>player.profile.house==='Ślężan'?'../../heraldry/dynastia-slezanie.png':player.house_crest?.design==='piast-eagle-red'?'../portal-1.1/piast-eagle-red.png':'../../logo-kronika-dynastii.png';
  if(legacy(id)){
-  const arch=await (await fetch('../../data/kampanie/kd/'+id+'/ksiegi.json')).json();
+  const arch=await archive;
+  if(!Array.isArray(arch?.[slot]))throw Error('Nie udało się odczytać ksiąg. Odśwież stronę.');
   p.events=arch[slot].flatMap(v=>v.events).reverse();
   p.volumes=arch[slot].map(v=>({...v,event_ids:v.events.map(e=>e.event_id)}));
   p.portraits={...data.players.P1.portraits,...p.portraits};
@@ -124,6 +127,8 @@ async function start(){
  document.title='Kronika rodu '+profile.house;
  if(at('.tree'))tree(p,people,profile);else render(p,people,cfg);
  document.body.hidden=false;
+ // Fetch together, but retain document order for dependent classic scripts.
+ const pending=[];
  for(const placeholder of document.querySelectorAll('script[data-file]')){
   const file=placeholder.dataset.file,base=file.split('/').pop().split('.')[0];
   if(base==='zmiany'&&legacy(id)){
@@ -133,8 +138,14 @@ async function start(){
   }
   const script=el('script');Object.assign(script.dataset,placeholder.dataset);
   script.src=['players','read','panel','karta','menu','balance','history'].includes(base)?'../../szata/'+base+'613.js':file;
-  await new Promise((ok,fail)=>{script.onload=ok;script.onerror=fail;placeholder.replaceWith(script)});
+  script.async=false;
+  pending.push(new Promise((ok,fail)=>{
+   script.onload=ok;
+   script.onerror=()=>fail(Error('Nie udało się wczytać modułu '+base));
+   placeholder.replaceWith(script);
+  }));
  }
+ await Promise.all(pending);
  document.body.dataset.ready=p.report_number;
 }
 start().catch(e=>{document.body.hidden=false;document.body.replaceChildren(el('p',e.message));console.error(e)});

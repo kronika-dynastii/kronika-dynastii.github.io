@@ -1,4 +1,4 @@
-import {organizeCard} from './szata/library.js?v=6616';
+import {organizeCard} from './szata/library.js?v=6171';
 import { campaignInvitations } from './kampanie-p2.mjs?v=slots77';
 import {linkedSlots} from './nazwa-gracza.mjs';
 import { pairingCode } from './profil-analyzera.mjs';
