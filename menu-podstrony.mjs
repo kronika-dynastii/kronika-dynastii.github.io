@@ -1,9 +1,8 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 
-const config = await fetch('./firebase-config.json');
-if (!config.ok) throw new Error('Brak konfiguracji kont');
-const auth = getAuth(initializeApp(await config.json()));
+import {config} from './usluga-kont.mjs?v=66161';
+const auth = getAuth(initializeApp(await config));
 const menu = document.getElementById('page-menu');
 const profile = document.getElementById('profile-link');
 onAuthStateChanged(auth, user => {

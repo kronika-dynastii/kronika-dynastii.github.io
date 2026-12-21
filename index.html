@@ -11,7 +11,7 @@
 .profile-options{position:absolute;right:0;top:100%;z-index:5;display:grid;min-width:145px;background:#30251e}
 .profile-options button{text-align:left}
 #account-open{overflow-wrap:anywhere;min-width:0}
-</style><link rel="stylesheet" href="karty-kampanii.css"><link rel="stylesheet" href="szata/home.css"><link rel="stylesheet" href="szata/show.css"><link rel="stylesheet" href="szata/motion.css"><link rel="stylesheet" href="szata/portal.css?v=6612"><link class="shelf-css" rel="stylesheet" media="not all" href="przyklad/portal-6.1/library.css"><link class="shelf-css" rel="stylesheet" media="not all" href="przyklad/portal-6.2/progress.css"><link class="shelf-css" rel="stylesheet" media="not all" href="przyklad/portal-6.3/organize.css"><link class="shelf-css" rel="stylesheet" media="not all" href="szata/shelf.css"></head><body id="start" data-show="B" class="B">
+#account-dialog [hidden]{display:none!important} #forgot-password,#retry-account{margin-top:12px;padding:8px 12px;cursor:pointer}</style><link rel="stylesheet" href="karty-kampanii.css"><link rel="stylesheet" href="szata/home.css"><link rel="stylesheet" href="szata/show.css"><link rel="stylesheet" href="szata/motion.css"><link rel="stylesheet" href="szata/portal.css?v=6612"><link class="shelf-css" rel="stylesheet" media="not all" href="przyklad/portal-6.1/library.css"><link class="shelf-css" rel="stylesheet" media="not all" href="przyklad/portal-6.2/progress.css"><link class="shelf-css" rel="stylesheet" media="not all" href="przyklad/portal-6.3/organize.css"><link class="shelf-css" rel="stylesheet" media="not all" href="szata/shelf.css"></head><body id="start" data-show="B" class="B">
 <header><a href="./" class="brand"><img src="logo-kronika-dynastii.png" alt="">Kronika Dynastii</a><a id="library-home" href="./">Strona główna</a>
 <button id="menu" aria-expanded="false" aria-controls="links">☰ Menu</button>
 <nav id="links"><a href="aktualnosci.html">Aktualności</a><i></i><a href="o-projekcie.html">O projekcie</a><i></i><a href="pobierz.html" id="download">Pobierz</a></nav>
@@ -55,6 +55,8 @@
 <label style="display:flex;align-items:center;gap:8px"><input style="width:auto" id="remember-session" type="checkbox">Zapamiętaj logowanie na tym urządzeniu</label>
 <button class="submit" id="account-submit" disabled>Zaloguj się</button>
 
+<button type="button" id="forgot-password" disabled>Nie pamiętam hasła</button>
+<button type="button" id="retry-account" hidden>Spróbuj ponownie</button>
 <p role="status" id="account-status"></p></form></div></dialog>
 <script>
 const byId = id => document.getElementById(id);
@@ -64,7 +66,7 @@ let opener, mode;
 let accountLoadError = false;
 function showAccountReadiness() {
   statusText.textContent = window.kdAccountReady ? '' : accountLoadError
-    ? 'Nie udało się wczytać logowania. Odśwież stronę, aby spróbować ponownie.'
+    ? 'Nie udało się wczytać logowania. Sprawdź połączenie z internetem.'
     : 'Wczytywanie logowania…';
 }
 function accountModuleFailed() {
@@ -73,6 +75,7 @@ function accountModuleFailed() {
 }
 function selectMode(next) {
   mode = next;
+  byId('forgot-password').hidden = next !== 'login';
   const registering = next === 'register';
   for (const button of account.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   byId('nick-label').hidden = byId('nickname').disabled = !registering;
@@ -108,4 +111,4 @@ form.onsubmit = event => {
   statusText.textContent = 'Łączenie z usługą kont…';
   window.dispatchEvent(new Event('kd-auth-submit'));
 };
-</script><script src="widok-kampanii.js?v=fast73"></script><script src="biblioteka.js?v=sync79"></script><script type="module" src="konto.mjs?v=6616" onerror="accountModuleFailed()"></script><script src="szata/show.js"></script><script src="szata/atmosphere.js" data-motion="E"></script><script src="szata/menu.js?v=6612"></script></body></html>
+</script><script src="widok-kampanii.js?v=fast73"></script><script src="biblioteka.js?v=sync79"></script><script src="start-konta.js?v=66161" onerror="accountModuleFailed()"></script><script src="szata/show.js"></script><script src="szata/atmosphere.js" data-motion="E"></script><script src="szata/menu.js?v=6612"></script></body></html>
