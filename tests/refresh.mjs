@@ -34,7 +34,7 @@ assert.equal(tick,null);
 const campaign = {id:'13',file:'data/kampanie/kd/13/campaign.json'};
 let callsTo = [], unavailable = false, number = 71;
 const load = runInNewContext(readFileSync('biblioteka.js','utf8')+'\nloadCurrentReport', {
-  location:{hostname:'kronika-dynastii.github.io'}, AbortSignal,
+  performance, location:{hostname:'kronika-dynastii.github.io'}, AbortSignal,
   fetch: async url => {
     callsTo.push(url);
     const raw = url.startsWith('https://raw.githubusercontent.com/');
@@ -44,12 +44,18 @@ const load = runInNewContext(readFileSync('biblioteka.js','utf8')+'\nloadCurrent
 });
 const report = async()=> (await load(campaign)).players.P1.report_number;
 assert.equal(await report(),72);
-assert.equal(callsTo.length,1);
+assert.equal(callsTo.length,2);
+assert.ok(callsTo.some(url=>url.startsWith('https://raw.githubusercontent.com/')));
 unavailable = true;
 assert.equal(await report(),72);
-assert.ok(callsTo.at(-1).startsWith(campaign.file+'?'));
+assert.ok(callsTo.at(-2).startsWith(campaign.file+'?'));
 number = 73;
 assert.equal(await report(),73);
 await assert.rejects(load({...campaign,id:'14'}));
 unavailable = false;
 assert.equal(await report(),73);
+
+number = 74;
+assert.equal(await report(),74);
+number = 71;
+assert.equal(await report(),74);

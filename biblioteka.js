@@ -70,7 +70,7 @@ async function loadCurrentReport(campaign) {
       throw Error('Nieprawidłowy raport');
     return data;
   }
-  const sources = [read(file, 6000)];
+  const sources = [direct ? read(file, 6000) : read(file,20000)];
   if (direct) sources.push(read('https://raw.githubusercontent.com/kronika-dynastii/kronika-dynastii.github.io/main/'+file, 5000));
   const results = await Promise.allSettled(sources);
   // Read after awaiting to guard against a slower, overlapping refresh.
