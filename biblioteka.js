@@ -76,7 +76,7 @@ function acceptLive(id,data) {
   recentReports.set(id,data);
   return true;
 }
-async function loadCurrentReport(campaign) {
+async function loadCurrentReport(campaign, preview) {
   const {id,file} = campaign;
   if (!/^(?:[0-9]+|[a-f0-9]{32})$/.test(id) || file !== 'data/kampanie/kd/'+id+'/campaign.json')
     throw Error('Nieprawidłowa ścieżka kampanii');
@@ -94,7 +94,24 @@ async function loadCurrentReport(campaign) {
   }
   const sources = [direct ? read(file, 6000) : read(file,20000)];
   if (direct) sources.push(read('https://raw.githubusercontent.com/kronika-dynastii/kronika-dynastii.github.io/main/'+file, 5000));
-  let results = await Promise.allSettled(sources);
+  const settled = Promise.allSettled(sources);
+  if (direct && preview && !recentReports.has(id)) {
+    // Let the library verify ownership while the other mirror is in flight.
+    // Keep the normal final comparison, including the latest Firebase snapshot.
+    const first = await Promise.any(sources.map(async source => {
+      const data = await source;
+      const slots = Object.keys(data.players);
+      if (!slots.length || slots.some(k => !Number.isFinite(reportOrder(data,k))))
+        throw Error('Nieprawidłowa numeracja raportu');
+      return data;
+    })).catch(()=>null);
+    if (first && !recentReports.has(id)) {
+      // A late Firebase snapshot must not roll back an already visible report.
+      recentReports.set(id, first);
+      await preview(first);
+    }
+  }
+  let results = await settled;
   // A stale CDN edge must not erase a valid legacy multiplayer report.
   if (!recentReports.has(id) && results.every(r=>r.status==='rejected')) {
     results = await Promise.allSettled([read(file,12000,true)]);

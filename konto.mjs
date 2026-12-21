@@ -137,32 +137,43 @@ onAuthStateChanged(auth, user => {
     }
     const code = await pairingCode(user.uid);
     const results = await Promise.allSettled(catalog.map(async campaign => {
-      const data = await loadCurrentReport(campaign);
-      if (!active || auth.currentUser?.uid !== user.uid) return false;
-      snapshots.set(campaign.slug,recentReports.get(campaign.id) || data);
-      const slots=await linkedSlots(code,data.profile_participants);
-      if (!active || auth.currentUser?.uid !== user.uid) return false;
-      linked.set(campaign.slug,slots);
-      // Do not wait for unrelated campaigns before displaying a verified card.
-      if (slots.length) reported.add(campaign.slug);
-      else reported.delete(campaign.slug);
-      if (!reportsReady && (slots.length || shared.has(campaign.slug) || assigned.has(campaign.slug)))
-        render();
-      if (slots.includes('P1') && !streams.has(campaign.id) && active) {
-        streams.set(campaign.id,()=>{});
-        import('./live.mjs?v=sync79').then(({follow,measured})=>{
-          if (!active) return;
-          streams.set(campaign.id,follow(db,campaign.id,report=>{
-            if (!active || auth.currentUser?.uid!==user.uid) return;
-            reported.add(campaign.slug);
-            snapshots.set(campaign.slug,report);
-            render();
-            if (books.querySelector('a[href*="'+campaign.id+'"]') && reported.has(campaign.slug))
-              measured(report,'Biblioteka');
-          },{library:true}));
-        }).catch(()=>streams.delete(campaign.id));
+      async function display(data) {
+        if (!active || auth.currentUser?.uid !== user.uid) return false;
+        snapshots.set(campaign.slug,recentReports.get(campaign.id) || data);
+        const slots=await linkedSlots(code,data.profile_participants);
+        if (!active || auth.currentUser?.uid !== user.uid) return false;
+        linked.set(campaign.slug,slots);
+        if (!slots.includes('P1') && streams.has(campaign.id)) {
+          streams.get(campaign.id)();
+          streams.delete(campaign.id);
+        }
+        // Do not wait for unrelated campaigns before displaying a verified card.
+        if (slots.length) reported.add(campaign.slug);
+        else reported.delete(campaign.slug);
+        if (!reportsReady && (slots.length || shared.has(campaign.slug) || assigned.has(campaign.slug)))
+          render();
+        if (slots.includes('P1') && !streams.has(campaign.id) && active) {
+          streams.set(campaign.id,()=>{});
+          import('./live.mjs?v=sync79').then(({follow,measured})=>{
+            if (!active || !streams.has(campaign.id)) return;
+            streams.set(campaign.id,follow(db,campaign.id,report=>{
+              if (!active || auth.currentUser?.uid!==user.uid) return;
+              reported.add(campaign.slug);
+              snapshots.set(campaign.slug,report);
+              render();
+              if (books.querySelector('a[href*="'+campaign.id+'"]') && reported.has(campaign.slug))
+                measured(report,'Biblioteka');
+            },{library:true}));
+          }).catch(()=>streams.delete(campaign.id));
+        }
+        return slots.length>0;
       }
-      return slots.length>0;
+      let first, matched;
+      const data = await loadCurrentReport(campaign, snapshots.has(campaign.slug) ? null : async candidate => {
+        matched = await display(candidate);
+        first = candidate;
+      });
+      return data === first ? matched : display(data);
     }));
     if (!active || auth.currentUser?.uid !== user.uid) return;
     reportFailed = results.some((result,i) => result.status === 'rejected' &&

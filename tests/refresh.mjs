@@ -111,3 +111,32 @@ assert.equal((await rescue(campaign)).players.P1.report_number,85);
   await catalog();
   assert.equal(reads,3);
 }
+
+// A slow mirror must not hold up the initial library, but can carry a newer report.
+{
+  for (const slowRaw of [true,false]) {
+    let release,preview;
+    const slow = new Promise(resolve=>{release=resolve;});
+    const loader = runInNewContext(readFileSync('biblioteka.js','utf8')+'\nloadCurrentReport',{
+      performance,AbortSignal,location:{hostname:'kronika-dynastii.github.io'},
+      fetch:async url=>({ok:true,json:async()=>url.startsWith('https:')===slowRaw ? slow : live(85,'26_plus')})
+    });
+    const final=loader(campaign, data=>{preview=data;});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(preview?.players.P1.report_number,85);
+    release(live(86,27));
+    assert.equal((await final).players.P1.report_number,86);
+  }
+}
+{
+  const lib=runInNewContext(readFileSync('biblioteka.js','utf8')+'\n({loadCurrentReport,acceptLive})',{
+    performance,AbortSignal,location:{hostname:'kronika-dynastii.github.io'},
+    fetch:async url=>({ok:true,json:async()=>url.startsWith('https:')?live(85,'bad'):live(85,'26_plus')})
+  });
+  const result=await lib.loadCurrentReport(campaign, first=>{
+    assert.equal(first.players.P2.report_number,'26_plus');
+    assert.equal(lib.acceptLive('13',live(84,26)),false);
+    assert.equal(lib.acceptLive('13',live(86,27)),true);
+  });
+  assert.equal(result.players.P1.report_number,86);
+}
