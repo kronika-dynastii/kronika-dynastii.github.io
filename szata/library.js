@@ -20,7 +20,7 @@ new MutationObserver(refresh).observe(items,{childList:true});
 toast.lastElementChild.onclick=()=>toast.hidden=true;
 const read=k=>{try{return Number(localStorage.getItem(k))||0}catch{return 0}};
 const write=(k,n)=>{try{localStorage.setItem(k,String(n))}catch{}};
-export function organizeCard(link,uid,id,data){
+export function organizeCard(link,uid,id,data,archives=new Map()){
  const card=document.querySelector('#folio-shell').content.firstElementChild.cloneNode(true);
  const get=s=>card.querySelector(s);
  const players=Object.entries(data?.players||{}).filter(([,p])=>p?.profile?.character);
@@ -74,14 +74,28 @@ export function organizeCard(link,uid,id,data){
   get('.badge').textContent=card.fresh?'✦ '+card.fresh+' nowych wpisów':'✓ Na bieżąco';
   if(card.isConnected)refresh();
  }
- count({});
- if(players.some(([,p])=>!p.volumes?.length)&&/^(?:[0-9]+|[a-f0-9]{32})$/.test(id)){
+ const needsArchive=players.some(([,p])=>!p.volumes?.length);
+ if(!data || (needsArchive && /^(?:[0-9]+|[a-f0-9]{32})$/.test(id))){
+  card.year=card.fresh=0;
+  get('.timeline').hidden=true;
+  get('.entry-count').textContent='…';
   get('.badge').textContent='Wczytywanie…';
-  fetch('data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
-   .then(r=>{if(r.status===404)return {};if(!r.ok)throw Error();return r.json()})
-   .then(count).catch(()=>get('.badge').textContent='Archiwum niedostępne');
- }
- target.onclick=()=>{visited=true;write(seen,card.entries);write(key('time'),Date.now())};
+  if(data){
+   // Share the archive across redraws of the same snapshot, never a partial total.
+   let request=archives.get(id);
+   if(request?.data!==data){
+    request={data,promise:fetch('data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+     .then(r=>{if(r.status===404)return {};if(!r.ok)throw Error();return r.json()})};
+    archives.set(id,request);
+   }
+   request.promise.then(count).catch(()=>{
+    if(archives.get(id)===request)archives.delete(id);
+    get('.badge').textContent='Archiwum niedostępne';
+    get('.entry-count').textContent='—';
+   });
+  }
+ }else count({});
+ target.onclick=()=>{visited=true;if(card.entries!==undefined)write(seen,card.entries);write(key('time'),Date.now())};
  get('.enter-book').onclick=()=>target.click();
  for(const [field,storage,selector] of [['star','star','.fav'],['archived','archive','.archive']]){
   const button=get(selector);
