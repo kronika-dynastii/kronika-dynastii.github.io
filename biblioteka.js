@@ -2,8 +2,15 @@
 
 const KD_LIBRARY = [];
 
-async function loadCampaignCatalog(initial = null) {
-  const early = initial && await initial;
+async function loadCampaignCatalog(initial = null, background = false) {
+  let early = initial && await initial;
+  // A new campaign is committed before the Pages deployment finishes.
+  if(background && location.hostname==='kronika-dynastii.github.io'){
+    try {
+      early=await fetch('https://raw.githubusercontent.com/kronika-dynastii/kronika-dynastii.github.io/main/data/katalog.json?v='+Math.floor(Date.now()/4000),
+        {cache:'no-store',signal:AbortSignal.timeout(2500)});
+    } catch { early=null; }
+  }
   const response = early?.ok ? early : await fetch('data/katalog.json?v='+Date.now(), {cache: 'no-store',signal:AbortSignal.timeout(20000)});
   if (!response.ok) throw new Error('Nie udało się pobrać katalogu kampanii.');
   const catalog = await response.json();
@@ -24,11 +31,11 @@ function campaignKey(data) {
   return String(data.campaign.public_id ?? data.campaign.id);
 }
 
-function watchReports(refresh, reader, immediate = false) {
+function watchReports(refresh, reader, immediate = false, interval = 10000) {
   let timer, running = false, stopped = false;
   function schedule() {
     clearTimeout(timer);
-    if (!stopped) timer = setTimeout(run, document.hidden ? 30000 : 10000);
+    if (!stopped) timer = setTimeout(run, document.hidden ? 30000 : interval);
   }
   async function run() {
     if (stopped || running) return;

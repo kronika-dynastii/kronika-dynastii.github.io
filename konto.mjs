@@ -174,7 +174,7 @@ onAuthStateChanged(auth, user => {
       startup = null;
       const cardsReady=earlyCards || fetchCards(current);
       earlyCards=null;
-      [catalog,cards]=await Promise.all([loadCampaignCatalog(early),cardsReady]);
+      [catalog,cards]=await Promise.all([loadCampaignCatalog(early,current),cardsReady]);
       if (!active || auth.currentUser?.uid !== user.uid) return;
     } catch {
       if (active && auth.currentUser?.uid === user.uid) {
@@ -206,7 +206,7 @@ onAuthStateChanged(auth, user => {
         // Do not wait for unrelated campaigns before displaying a verified card.
         if (slots.length) reported.add(campaign.slug);
         else reported.delete(campaign.slug);
-        if (!reportsReady && (slots.length || shared.has(campaign.slug) || assigned.has(campaign.slug)))
+        if ((!reportsReady || !rendered.has(campaign.id)) && (slots.length || shared.has(campaign.slug) || assigned.has(campaign.slug)))
           render();
         if (slots.includes('P1') && !streams.has(campaign.id) && active) {
           streams.set(campaign.id,()=>{});
@@ -270,7 +270,7 @@ onAuthStateChanged(auth, user => {
   }
   const stop = watchReports(() => {
     if (!reportsReady || !shelf.hidden) return refreshReports();
-  }, null, true);
+  }, null, true, 4000);
   stopReports = () => { active = false; disposeReader(); stop(); for (const close of streams.values()) close(); };
 });
 byId('choose').onclick = () => auth.currentUser ? location.assign('index.html?widok=biblioteka') : gate.showModal();
