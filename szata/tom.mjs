@@ -14,32 +14,68 @@ function bindReturn(){
 }
 // The default section is already home. A nested #home scrolls past the return link.
 start.hash=parent!==window && location.hash==='#home' ? '' : location.hash||'home';
-let frame,initial,queued;
+let frame,initial,pending,measure;
 function show(data){
  if(!data||String(data.campaign?.public_id??data.campaign?.id)!==id||data.schema!==2)return;
- const doc=frame?.contentDocument;
- const dialog=doc?.querySelector('dialog[open]');
- if(dialog){
-  if(!queued)dialog.addEventListener('close',()=>{const next=queued;queued=null;show(next)},{once:true});
-  queued=data;
-  return;
- }
- if(frame && JSON.stringify(window.currentCampaign)===JSON.stringify(data))return;
+ if((frame||pending) && JSON.stringify(window.currentCampaign)===JSON.stringify(data))return;
+ pending?.remove();
  window.currentCampaign=data;
- if(!frame){
-  frame=document.createElement('iframe');
-  frame.addEventListener('load',bindReturn);
-  frame.title='Kronika kampanii';
-  frame.allowFullscreen=true;
-  frame.src=start.href;
-  status.replaceWith(frame);
-  }else{
-  const fresh=frame.cloneNode(false);
-  fresh.addEventListener('load',bindReturn);
-  fresh.src=frame.contentWindow.location.href;
-  frame.replaceWith(fresh);
+ const fresh=document.createElement('iframe');
+ pending=fresh;
+ fresh.title='Kronika kampanii';
+ fresh.allowFullscreen=true;
+ fresh.style.cssText='position:absolute;inset:0;visibility:hidden;pointer-events:none';
+ fresh.src=frame?.contentWindow.location.href || start.href;
+ const ready=()=>{
+  if(pending!==fresh)return;
+  const dialog=frame?.contentDocument?.querySelector('dialog[open]');
+  if(dialog){
+   dialog.addEventListener('close',ready,{once:true});
+   const note=dialog.querySelector('#kd-ready')||dialog.ownerDocument.createElement('small');
+   note.id='kd-ready';
+   note.style.cssText='position:absolute;right:1em;bottom:3em;pointer-events:none;background:#211e19;color:#ffe4ac';
+   note.textContent='Raport '+data.players.P1.report_number+' gotowy w tle';
+   dialog.append(note);
+   if(liveReports.get(id)===data)measure?.(data,'Czytelnia');
+   return;
+  }
+  frame?.remove();
+  status.remove();
   frame=fresh;
- }
+  pending=null;
+  fresh.style.cssText='';
+  if(liveReports.get(id)===data)measure?.(data,'Kronika');
+ };
+ fresh.addEventListener('load',bindReturn);
+ fresh.addEventListener('load',()=>{
+  const body=fresh.contentDocument?.body;
+  if(!body)return;
+  const slot=new URL(fresh.src).searchParams.get('slot')==='P2'?'P2':'P1';
+  const observer=new MutationObserver(check);
+  const timeout=setTimeout(()=>{
+   observer.disconnect();
+   if(pending!==fresh)return;
+   pending=null;
+   fresh.remove();
+   window.currentCampaign=null;
+   status.textContent='Nie udało się załadować kroniki.';
+   if(frame){
+    status.style.cssText='position:fixed;bottom:0;background:#211e19';
+    status.textContent='Nie udało się odświeżyć kroniki. Wyświetlam poprzednią wersję.';
+    document.body.append(status);
+   }
+  },15000);
+  function check(){
+   if(pending!==fresh){clearTimeout(timeout);observer.disconnect();return}
+   if(!body.dataset.ready || body.dataset.ready!==String(data.players[slot]?.report_number))return;
+   clearTimeout(timeout);
+   observer.disconnect();
+   ready();
+  }
+  observer.observe(body,{attributes:true,attributeFilter:['data-ready']});
+  check();
+ },{once:true});
+ document.body.append(fresh);
 }
 if(/^(?:10|[a-f0-9]{32})$/.test(id)){
  // Only the two historical chronicles use an external volume archive.
@@ -51,5 +87,5 @@ if(/^(?:10|[a-f0-9]{32})$/.test(id)){
   initial=data;
   if(!liveReports.has(id)){recentReports.set(id,data);show(data)}
  }).catch(()=>{status.textContent='Nie udało się odczytać kampanii.'});
- if(id!=='10')import('../live.mjs').then(m=>m.followBook(id,data=>show(data||initial))).catch(()=>console.warn('Tryb lokalny kroniki'));
+ if(id!=='10')import('../live.mjs?v=sync82').then(m=>{measure=m.measured;return m.followBook(id,data=>show(data||initial))}).catch(()=>console.warn('Tryb lokalny kroniki'));
 }else status.textContent='Nieprawidłowy identyfikator kampanii.';
