@@ -1,5 +1,6 @@
 import {organizeCard} from './szata/library.js?v=6176';
-import {mountReader} from './szata/reader-shell.mjs?v=6176';
+import {mountReader} from './szata/reader-shell.mjs?v=6179';
+import {projectCard} from './szata/project-card.mjs';
 import {validCard,fetchCards,cached,remember} from './szata/cards.mjs?v=6175';
 import { campaignInvitations } from './kampanie-p2.mjs?v=slots77';
 import {linkedSlots} from './nazwa-gracza.mjs';
@@ -95,6 +96,8 @@ onAuthStateChanged(auth, user => {
   const disposeReader=mountReader(books);
   const archives = new Map();
   let activeCatalog = [];
+  // Keep the authenticated projection in memory for this session only.
+  const liveCards=new WeakMap();
   const rendered=new Map();
   const validSession=()=>active && auth.currentUser?.uid===user.uid;
   const codeReady=pairingCode(user.uid);
@@ -138,7 +141,7 @@ onAuthStateChanged(auth, user => {
         visible.push(old.card);
         continue;
       }
-      const card=organizeCard(campaignCard(campaign,data,names),user.uid,campaign.id,data,archives);
+      const card=organizeCard(campaignCard(campaign,liveCards.get(data) || data,names),user.uid,campaign.id,liveCards.get(data) || data,archives);
       if(data && liveReports.get(campaign.id)===data){
         const source=document.createElement('small');
         source.textContent='Firebase · raport '+data.players.P1.report_number;
@@ -207,11 +210,18 @@ onAuthStateChanged(auth, user => {
           render();
         if (slots.includes('P1') && !streams.has(campaign.id) && active) {
           streams.set(campaign.id,()=>{});
-          import('./live.mjs?v=sync79').then(({follow,measured})=>{
+          import('./live.mjs?v=sync82').then(({follow,measured})=>{
             if (!active || !streams.has(campaign.id)) return;
             streams.set(campaign.id,follow(db,campaign.id,report=>{
               if (!active || auth.currentUser?.uid!==user.uid) return;
               reported.add(campaign.slug);
+              if(report.schema===2 && Object.values(report.players).every(p=>!p.profile?.character || p.volumes?.length)){
+                const card=projectCard(campaign.id,report);
+                if(validCard(card,campaign.id)){
+                  liveCards.set(report,card);
+                  measured(report,'Katalog');
+                }
+              }
               snapshots.set(campaign.slug,report);
               render();
               if (books.querySelector('a[href*="'+campaign.id+'"]') && reported.has(campaign.slug))

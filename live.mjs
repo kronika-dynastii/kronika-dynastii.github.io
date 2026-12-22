@@ -77,12 +77,24 @@ export function measured(data,view){
     if (sessionStorage.getItem(key)?.startsWith(marker)) return;
     sessionStorage.setItem(key,marker+label);
   } catch {}
+  try {
+    // Separate keys prevent simultaneous tabs overwriting each other's results.
+    const prefix='kd.timing.v1.';
+    const name=prefix+started+'.'+view+'.'+n;
+    if(!localStorage.getItem(name)){
+      localStorage.setItem(name,JSON.stringify({view,report:n,started,elapsedMs:now-started,label}));
+      const old=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).sort().slice(0,-90);
+      for(const k of old)localStorage.removeItem(k);
+      window.dispatchEvent(new Event('kd:timing'));
+    }
+  } catch {}
   console.info(label);
   const badge=document.getElementById('kd-sync') || document.createElement('small');
   badge.id='kd-sync';
   badge.textContent=label;
-  badge.style.cssText='display:block;text-align:center;padding:6px;color:#dac698;background:#211e19';
+  badge.style.cssText='position:fixed;bottom:0;right:0;z-index:9999;pointer-events:none;display:block;text-align:center;padding:6px;color:#dac698;background:#211e19';
   if (!badge.isConnected) document.body.append(badge);
+  setTimeout(()=>{if(badge.textContent===label)badge.remove()},15000);
 }
 
 export async function followBook(id,refresh) {

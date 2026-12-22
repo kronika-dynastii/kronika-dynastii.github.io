@@ -104,6 +104,27 @@ function measureLibrary(books){
     out.id='kd-timing';
     out.textContent='Pomiar ms · karty / Firebase / powroty · '+first+' / '+Math.round(performance.now());
     books.after(out);
+    const historyPanel=document.createElement('details');
+    const title=document.createElement('summary');
+    title.textContent='Ostatnie pomiary synchronizacji na tym urządzeniu';
+    const rows=document.createElement('ol');
+    historyPanel.append(title,rows);
+    out.after(historyPanel);
+    function showHistory(){
+      try {
+        const keys=Object.keys(localStorage).filter(k=>k.startsWith('kd.timing.v1.')).sort().reverse();
+        rows.replaceChildren();
+        for(const key of keys.slice(0,20)){
+          const record=JSON.parse(localStorage.getItem(key));
+          const row=document.createElement('li');
+          row.textContent=new Date(record.started).toLocaleString('pl-PL')+' · '+record.label;
+          rows.append(row);
+        }
+      } catch {}
+    }
+    showHistory();
+    window.addEventListener('kd:timing',showHistory);
+    window.addEventListener('storage',e=>{if(e.key?.startsWith('kd.timing.v1.'))showHistory()});
   });
   observer.observe(books,{childList:true,subtree:true});
 }
