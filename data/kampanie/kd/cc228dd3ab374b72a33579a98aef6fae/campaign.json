@@ -4,7 +4,7 @@
     "id": 14,
     "name": "Dwór wiedeński",
     "created_at": "2026-12-22 12:01:41",
-    "last_import_at": "2026-12-22 14:13:22",
+    "last_import_at": "2026-12-22 14:13:57",
     "public_id": "cc228dd3ab374b72a33579a98aef6fae",
     "save_status": {
       "expected": [
@@ -113,6 +113,31 @@
         ]
       },
       "events": [
+        {
+          "event_id": "P1_council_joined_2",
+          "player": "P1",
+          "player_slot": "P1",
+          "type": "council_joined",
+          "type_label": "Dołączenie do rady",
+          "category": "internal_politics",
+          "category_label": "Polityka wewnętrzna",
+          "date": "12 marca 883",
+          "year": 883,
+          "month": 3,
+          "day": 12,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "internal_politics"
+          },
+          "chronicle": {
+            "title": "Dołączenie do rady — Gracz I",
+            "text": "12 marca 883 władca Gracz I dołączył do rady swojego seniora.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
         {
           "event_id": "P1_war_won_44054_3",
           "player": "P1",
@@ -945,6 +970,31 @@
     }
   },
   "events": [
+    {
+      "event_id": "P1_council_joined_2",
+      "player": "P1",
+      "player_slot": "P1",
+      "type": "council_joined",
+      "type_label": "Dołączenie do rady",
+      "category": "internal_politics",
+      "category_label": "Polityka wewnętrzna",
+      "date": "12 marca 883",
+      "year": 883,
+      "month": 3,
+      "day": 12,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "internal_politics"
+      },
+      "chronicle": {
+        "title": "Dołączenie do rady — Gracz I",
+        "text": "12 marca 883 władca Gracz I dołączył do rady swojego seniora.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
     {
       "event_id": "P1_war_won_44054_3",
       "player": "P1",
