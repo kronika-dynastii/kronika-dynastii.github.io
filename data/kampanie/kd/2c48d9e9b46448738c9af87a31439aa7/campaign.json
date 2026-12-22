@@ -4,18 +4,18 @@
     "id": 13,
     "name": "KD-E2E-P1-1218",
     "created_at": "2026-12-18 22:17:32",
-    "last_import_at": "2026-12-21 17:13:53",
+    "last_import_at": "2026-12-22 09:37:08",
     "public_id": "2c48d9e9b46448738c9af87a31439aa7",
     "save_status": {
       "expected": [
         890,
         9,
-        5
+        10
       ],
       "actual": [
         890,
         9,
-        5
+        10
       ],
       "pending": false
     },
@@ -25,7 +25,7 @@
         "attacker": "Lech (Najwyższe wodzostwo Wiślania)",
         "defender": "Król Boleslav (Polska)",
         "start_date": "23 maja 890",
-        "as_of": "5 września 890",
+        "as_of": "10 września 890",
         "attacker_id": "20027",
         "defender_id": "55858",
         "target": "Kraków",
@@ -126,14 +126,14 @@
         "resistance_imprisonment_reasons": 1,
         "refused_conversion_payments": 1
       },
-      "report_date": "5 września 890",
-      "report_number": "81",
+      "report_date": "10 września 890",
+      "report_number": "82",
       "source_report_number": "54",
       "house_crest": {
         "design": "piast-eagle-red"
       },
-      "previous_report_date": "1 września 890",
-      "previous_report_number": "80",
+      "previous_report_date": "5 września 890",
+      "previous_report_number": "81",
       "changes": {},
       "events": [
         {
@@ -3963,7 +3963,7 @@
       ],
       "domain": {
         "holder": "55858",
-        "date": "5 września 890",
+        "date": "10 września 890",
         "counties": [
           {
             "id": "3516",
@@ -4493,7 +4493,7 @@
         "snapshot_day": [
           890,
           9,
-          5
+          10
         ],
         "feudal": {
           "18679": {
@@ -4899,7 +4899,7 @@
       },
       "genealogy": {
         "name": "Piastów",
-        "as_of": "890.9.5",
+        "as_of": "890.9.10",
         "members": [
           {
             "id": "16789",
@@ -5085,23 +5085,23 @@
           "missing_portraits": [],
           "brightness_p90": {
             "10074": 109,
-            "45145": 109,
-            "16789": 111,
             "45867": 103,
-            "56211": 131,
             "48049": 107,
+            "45145": 109,
+            "60249": 127,
+            "16828596": 105,
+            "16801593": 123,
+            "16817921": 139,
+            "45146": 130,
+            "63851": 107,
+            "66795": 106,
+            "16816481": 107,
+            "56211": 131,
+            "19956": 106,
+            "16789": 111,
             "55858": 131,
             "20027": 127,
-            "16817921": 139,
-            "63851": 107,
-            "60249": 127,
-            "16816481": 107,
-            "16828596": 105,
-            "66795": 106,
-            "16801593": 123,
-            "45146": 130,
-            "45147": 133,
-            "19956": 106
+            "45147": 133
           },
           "review": [],
           "broken_pairs": []
@@ -5422,8 +5422,8 @@
       },
       "succession_law": {
         "owner": "55858",
-        "raw": "890.9.5",
-        "date": "5 września 890",
+        "raw": "890.9.10",
+        "date": "10 września 890",
         "key": "confederate_partition_succession_law",
         "label": "Podział konfederacyjny",
         "description": "Ziemie dzielą się między dziedziców. Dla młodszych mogą powstać nowe tytuły.",
@@ -5637,11 +5637,11 @@
             "heir_id": "66795",
             "successions": "2"
           },
-          "last": "5 września 890",
+          "last": "10 września 890",
           "through": [
             890,
             9,
-            5
+            10
           ],
           "event_ids": [
             "P1_title_lost_55858_1",
