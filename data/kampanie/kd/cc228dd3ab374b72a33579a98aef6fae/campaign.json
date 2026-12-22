@@ -4,22 +4,32 @@
     "id": 14,
     "name": "Dwór wiedeński",
     "created_at": "2026-12-22 12:01:41",
-    "last_import_at": "2026-12-22 14:02:01",
+    "last_import_at": "2026-12-22 14:04:43",
     "public_id": "cc228dd3ab374b72a33579a98aef6fae",
     "save_status": {
       "expected": [
-        879,
+        880,
         1,
         3
       ],
       "actual": [
-        879,
+        880,
         1,
         1
       ],
       "pending": true
     },
-    "active_wars": []
+    "active_wars": [
+      {
+        "name": "Wojna",
+        "attacker": "Książę Constantine (Austria)",
+        "defender": "HostivI_t",
+        "start_date": "28 lutego 879",
+        "as_of": "1 stycznia 880",
+        "attacker_id": "44054",
+        "defender_id": "16032"
+      }
+    ]
   },
   "players": {
     "P1": {
@@ -37,7 +47,7 @@
         "culture": "Bawarska"
       },
       "statistics": {
-        "children_born": 3,
+        "children_born": 4,
         "grandchildren_born": 0,
         "successions": 0,
         "marriages": 1,
@@ -46,7 +56,7 @@
         "child_deaths": 0,
         "grandchild_deaths": 0,
         "heir_deaths": 0,
-        "wars_started": 1,
+        "wars_started": 2,
         "wars_ended": 1,
         "wars_lost": 0,
         "titles_granted": 3,
@@ -73,13 +83,22 @@
         "rebels_imprisoned": 0,
         "ransom_paid": 0
       },
-      "report_date": "3 stycznia 879",
-      "report_number": "14",
-      "source_report_number": "14",
+      "report_date": "3 stycznia 880",
+      "report_number": "15",
+      "source_report_number": "15",
       "house_crest": null,
-      "previous_report_date": "3 stycznia 878",
-      "previous_report_number": "13",
-      "changes": {},
+      "previous_report_date": "3 stycznia 879",
+      "previous_report_number": "14",
+      "changes": {
+        "children_born": [
+          "3",
+          "4"
+        ],
+        "wars_started": [
+          "1",
+          "2"
+        ]
+      },
       "events": [
         {
           "event_id": "P1_birth_16811393",
@@ -116,10 +135,10 @@
           "type_label": "Rozpoczęcie wojny",
           "category": "war",
           "category_label": "Wojny",
-          "date": "1 marca 879",
+          "date": "28 lutego 879",
           "year": 879,
-          "month": 3,
-          "day": 1,
+          "month": 2,
+          "day": 28,
           "is_test": false,
           "attributes": {
             "schema": "1",
@@ -127,10 +146,20 @@
             "category": "war"
           },
           "chronicle": {
-            "title": "Rozpoczęcie wojny — Gracz I",
-            "text": "1 marca 879 Gracz I rozpoczął udział w wojnie.",
+            "title": "Wojna",
+            "text": "28 lutego 879 roku rozpoczęła się wojna. Atakujący — Książę Constantine (Austria). Obrońca — HostivI_t.",
             "style": "short_chronicle",
-            "generator": "template-v0.1"
+            "generator": "ck3-war"
+          },
+          "source_date": "1 marca 879",
+          "dynasty_significant": true,
+          "war": {
+            "name": "Wojna",
+            "attacker": "Książę Constantine (Austria)",
+            "defender": "HostivI_t",
+            "start_date": "28 lutego 879",
+            "attacker_id": "44054",
+            "defender_id": "16032"
           }
         },
         {
@@ -545,7 +574,7 @@
       ],
       "genealogy": {
         "name": "von Steinów",
-        "as_of": "879.1.1",
+        "as_of": "880.1.1",
         "members": [
           {
             "id": "44054",
@@ -576,6 +605,14 @@
             "parents": [
               "44054"
             ]
+          },
+          {
+            "id": "16811393",
+            "name": "Benedict",
+            "birth": "879.4.7",
+            "parents": [
+              "44054"
+            ]
           }
         ],
         "audit": {
@@ -584,7 +621,8 @@
           "duplicate_ids": 0,
           "missing_portraits": [
             "16801467",
-            "16806543"
+            "16806543",
+            "16811393"
           ],
           "brightness_p90": {
             "52604": 109,
@@ -690,10 +728,10 @@
       "type_label": "Rozpoczęcie wojny",
       "category": "war",
       "category_label": "Wojny",
-      "date": "1 marca 879",
+      "date": "28 lutego 879",
       "year": 879,
-      "month": 3,
-      "day": 1,
+      "month": 2,
+      "day": 28,
       "is_test": false,
       "attributes": {
         "schema": "1",
@@ -701,10 +739,20 @@
         "category": "war"
       },
       "chronicle": {
-        "title": "Rozpoczęcie wojny — Gracz I",
-        "text": "1 marca 879 Gracz I rozpoczął udział w wojnie.",
+        "title": "Wojna",
+        "text": "28 lutego 879 roku rozpoczęła się wojna. Atakujący — Książę Constantine (Austria). Obrońca — HostivI_t.",
         "style": "short_chronicle",
-        "generator": "template-v0.1"
+        "generator": "ck3-war"
+      },
+      "source_date": "1 marca 879",
+      "dynasty_significant": true,
+      "war": {
+        "name": "Wojna",
+        "attacker": "Książę Constantine (Austria)",
+        "defender": "HostivI_t",
+        "start_date": "28 lutego 879",
+        "attacker_id": "44054",
+        "defender_id": "16032"
       }
     },
     {
