@@ -1,6 +1,9 @@
 /** Keep the authenticated library alive while the existing reader owns the viewport. */
 export function mountReader(books){
   let view;
+  const timing=location.hash==='#pomiar';
+  let returnStart;
+  if(timing)measureLibrary(books);
   const originalTitle=document.title;
   const base=location.href;
   function close(){
@@ -51,14 +54,28 @@ export function mountReader(books){
   }
   function pop(){
     const href=history.state?.kdBook;
-    if(!href){close();return}
+    if(!href){
+      close();
+      if(timing && returnStart){
+        const start=returnStart;
+        returnStart=null;
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          const out=document.getElementById('kd-timing');
+          if(out && complete(books))out.textContent+=' / '+Math.round(performance.timeOrigin+performance.now()-start);
+        }));
+      }
+      return;
+    }
     const link=[...books.querySelectorAll('h2 a')].find(a=>a.href===href);
     if(link)open(link);
     else history.replaceState(null,'',base);
   }
   function receive(event){
     if(view && event.origin===location.origin && event.source===view.frame.contentWindow &&
-       event.data==='kd:return-library')returnToShelf();
+       event.data?.type==='kd:return-library'){
+      if(timing)returnStart=event.data.start;
+      returnToShelf();
+    }
   }
   books.addEventListener('click',click);
   window.addEventListener('popstate',pop);
@@ -69,4 +86,24 @@ export function mountReader(books){
     window.removeEventListener('popstate',pop);
     window.removeEventListener('message',receive);
   };
+}
+
+// Opt-in timing for the three-card regression scenario. No telemetry or storage.
+function complete(books){
+  const cards=[...books.querySelectorAll('.folio:not([hidden]) .entry-count')];
+  return cards.length===3 && cards.every(c=>c.getClientRects().length && /^\d+ /.test(c.textContent));
+}
+function measureLibrary(books){
+  let first;
+  const observer=new MutationObserver(()=>{
+    if(!complete(books))return;
+    first??=Math.round(performance.now());
+    if(!books.querySelector('.last small'))return;
+    observer.disconnect();
+    const out=document.createElement('output');
+    out.id='kd-timing';
+    out.textContent='Pomiar ms · karty / Firebase / powroty · '+first+' / '+Math.round(performance.now());
+    books.after(out);
+  });
+  observer.observe(books,{childList:true,subtree:true});
 }

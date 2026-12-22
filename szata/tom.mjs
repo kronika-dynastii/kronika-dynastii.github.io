@@ -9,7 +9,7 @@ function bindReturn(){
  link?.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
   e.preventDefault();
-  parent.postMessage('kd:return-library',location.origin);
+  parent.postMessage({type:'kd:return-library',start:this.contentWindow.performance.timeOrigin+e.timeStamp},location.origin);
  });
 }
 // The default section is already home. A nested #home scrolls past the return link.
