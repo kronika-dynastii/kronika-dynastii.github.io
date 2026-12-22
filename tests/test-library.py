@@ -46,6 +46,9 @@ def route(r):
     if not file.is_relative_to(Path.cwd()) or not file.is_file():return r.fulfill(status=404)
     if file.suffix in ['.js','.mjs']:return r.fulfill(path=file,content_type='text/javascript')
     return r.fulfill(path=file)
+modules['firebase-app.js']+=';export const getApps=()=>[]'
+modules['firebase-firestore.js']+=';export const query=()=>0,where=()=>0'
+modules['profil-analyzera.mjs']+=';export const matchesProfile=async (uid,rows)=>uid==="A"&&rows.length>0'
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='chrome')
     for width in [390,1440]:
@@ -113,16 +116,26 @@ with sync_playwright() as pw:
                 'dynasty':'Yngling','primary_title':'Norwegia'},'report_number':1,
                 'report_date':'1 stycznia 867','events':[]}}}
         fresh.route('**/'+cid+'/campaign.json',lambda r:r.fulfill(json=report))
+        fresh.route('**/nazwa-gracza.mjs*',lambda r:r.fulfill(path=Path('nazwa-gracza.mjs'),content_type='text/javascript'))
+        report['profile_participants']=[{'slot':'P1'}]
+        report['players']['P1']['genealogy']={'members':[{'id':'123','name':'Constantine','parents':[]}]}
         fresh.goto(root+'tom.html?kampania='+cid+'#home')
         frame=fresh.frame_locator('iframe')
         expect(frame.locator('body[data-ready="1"]')).to_be_visible(timeout=12000)
         expect(frame.locator('.hero h1')).to_have_text('Norwegia')
         expect(frame.locator('.demoLine')).to_contain_text('Yngling')
         expect(frame.locator('.tomes button')).to_have_count(2)
+        expect(frame.locator('.name small')).to_have_text('QA')
+        fresh.frames[1].evaluate("change({uid:'B',displayName:'Other'})")
+        expect(frame.locator('.name small')).to_have_text('Gracz P1')
         fresh.frames[1].evaluate('openVolume(0)')
         expect(frame.locator('#reader')).to_be_visible()
         fresh.frames[1].evaluate("location.href=document.querySelector('#tree a').href")
-        expect(frame.locator('.tree .king')).to_contain_text('Harald')
+        label=frame.locator('.tree .king b')
+        expect(label).to_have_text('Constantine')
+        fresh.frames[1].evaluate('document.fonts.ready.then(()=>true)')
+        assert label.evaluate('e=>e.offsetHeight<=parseFloat(getComputedStyle(e).lineHeight)+1 && getComputedStyle(e).color===getComputedStyle(e.parentElement).color')
+        assert label.evaluate('e=>{e.textContent="Aleksander Konstantyn";return e.scrollWidth<=e.clientWidth+1 && e.offsetHeight<=2*parseFloat(getComputedStyle(e).lineHeight)+1}')
         assert not errors,errors
         fresh.close()
     browser.close()

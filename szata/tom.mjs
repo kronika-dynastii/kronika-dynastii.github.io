@@ -2,7 +2,7 @@ const id=new URLSearchParams(location.search).get('kampania');
 const status=document.querySelector('#status');
 const start=new URL('przyklad/portal-5.4/kronika.html',location.href);
 start.searchParams.set('kampania',id);
-start.searchParams.set('v','6618');
+start.searchParams.set('v','6620');
 function bindReturn(){
  if(parent===window)return;
  const link=this.contentDocument?.querySelector('header a[href*="widok=biblioteka"]');
