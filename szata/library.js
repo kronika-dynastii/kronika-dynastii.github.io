@@ -97,6 +97,18 @@ export function organizeCard(link,uid,id,data,archives=new Map()){
    });
   }
  }else count({});
+ card.markRead=()=>{
+  visited=true;
+  card.opened=Date.now();
+  write(key('time'),card.opened);
+  if(card.entries!==undefined){
+   write(seen,card.entries);
+   card.fresh=0;
+   get('.badge').classList.remove('new');
+   get('.badge').textContent='✓ Na bieżąco';
+  }
+  refresh();
+ };
  target.onclick=()=>{visited=true;if(card.entries!==undefined)write(seen,card.entries);write(key('time'),Date.now())};
  get('.enter-book').onclick=()=>target.click();
  for(const [field,storage,selector] of [['star','star','.fav'],['archived','archive','.archive']]){

@@ -1,4 +1,5 @@
-import {organizeCard} from './szata/library.js?v=6175';
+import {organizeCard} from './szata/library.js?v=6176';
+import {mountReader} from './szata/reader-shell.mjs?v=6176';
 import {validCard,fetchCards,cached,remember} from './szata/cards.mjs?v=6175';
 import { campaignInvitations } from './kampanie-p2.mjs?v=slots77';
 import {linkedSlots} from './nazwa-gracza.mjs';
@@ -91,6 +92,7 @@ onAuthStateChanged(auth, user => {
   else if (destination === '#profil' || libraryRoute) showLibrary();
   books.textContent = 'Wczytywanie kampanii…';
   let active = true;
+  const disposeReader=mountReader(books);
   const archives = new Map();
   let activeCatalog = [];
   const rendered=new Map();
@@ -259,7 +261,7 @@ onAuthStateChanged(auth, user => {
   const stop = watchReports(() => {
     if (!reportsReady || !shelf.hidden) return refreshReports();
   }, null, true);
-  stopReports = () => { active = false; stop(); for (const close of streams.values()) close(); };
+  stopReports = () => { active = false; disposeReader(); stop(); for (const close of streams.values()) close(); };
 });
 byId('choose').onclick = () => auth.currentUser ? location.assign('index.html?widok=biblioteka') : gate.showModal();
 byId('account-open').onclick = event => auth.currentUser ? showLibrary() : openAccount(event.currentTarget);

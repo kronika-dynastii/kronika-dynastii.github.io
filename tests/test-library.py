@@ -67,6 +67,35 @@ with sync_playwright() as pw:
                 assert 987 != int(p.evaluate("JSON.parse(sessionStorage.getItem('kd:library:1')).cards[Object.keys(window.subs)[0]].players.P1.report_number"))
             assert not errors,errors
         broken=False
+        p.goto(url,wait_until="domcontentloaded")
+        counts=p.locator('.folio .entry-count')
+        expect(counts).to_have_text(expected)
+        p.evaluate('window.libraryIntact=true')
+        links=p.locator('.folio h2 a[href*="tom.html"]')
+        assert links.count()>0
+        for href in links.evaluate_all('els=>els.map(e=>e.href)'):
+            link=links.all()
+            target=next(a for a in link if a.evaluate('a=>a.href')==href)
+            target.click()
+            inner=p.frame_locator('dialog[open] iframe').frame_locator('iframe')
+            expect(inner.locator('body[data-ready]')).to_be_visible(timeout=12000)
+            back=inner.get_by_text('Powrót do biblioteki')
+            assert back.bounding_box()['y']>=0
+            back.click()
+            expect(p).to_have_url(url)
+            expect(counts).to_have_text(expected)
+            assert p.evaluate('window.libraryIntact')
+        search=p.locator('#kampanie input').first
+        search.fill(links.first.inner_text())
+        p.locator('.folio:visible .enter-book').first.click()
+        expect(p.locator('dialog[open] iframe')).to_have_count(1)
+        p.go_back()
+        expect(p.locator('dialog[open] iframe')).to_have_count(0)
+        assert p.evaluate('window.libraryIntact')
+        assert search.input_value()
+        expect(p.locator('.folio:visible')).to_have_count(1)
+        p.go_forward()
+        expect(p.locator('dialog[open] iframe')).to_have_count(1)
         p.evaluate("change({uid:'B',displayName:'Other'})")
         expect(p.locator('#books')).to_contain_text('Nie masz jeszcze')
         expect(p.locator('.folio')).to_have_count(0)
