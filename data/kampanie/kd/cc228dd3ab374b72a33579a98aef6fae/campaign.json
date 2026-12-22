@@ -4,7 +4,7 @@
     "id": 14,
     "name": "Dwór wiedeński",
     "created_at": "2026-12-22 12:01:41",
-    "last_import_at": "2026-12-22 15:07:45",
+    "last_import_at": "2026-12-22 15:07:53",
     "public_id": "cc228dd3ab374b72a33579a98aef6fae",
     "save_status": {
       "expected": [
@@ -91,6 +91,31 @@
       "previous_report_number": "29",
       "changes": {},
       "events": [
+        {
+          "event_id": "P1_war_won_4",
+          "player": "P1",
+          "player_slot": "P1",
+          "type": "war_won",
+          "type_label": "Zwycięstwo w wojnie",
+          "category": "war",
+          "category_label": "Wojny",
+          "date": "13 marca 895",
+          "year": 895,
+          "month": 3,
+          "day": 13,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "war"
+          },
+          "chronicle": {
+            "title": "Zwycięstwo w wojnie — Gracz I",
+            "text": "13 marca 895 wojna zakończyła się zwycięstwem.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
         {
           "event_id": "P1_grandchild_born_44054_5",
           "player": "P1",
@@ -1324,6 +1349,31 @@
     }
   },
   "events": [
+    {
+      "event_id": "P1_war_won_4",
+      "player": "P1",
+      "player_slot": "P1",
+      "type": "war_won",
+      "type_label": "Zwycięstwo w wojnie",
+      "category": "war",
+      "category_label": "Wojny",
+      "date": "13 marca 895",
+      "year": 895,
+      "month": 3,
+      "day": 13,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "war"
+      },
+      "chronicle": {
+        "title": "Zwycięstwo w wojnie — Gracz I",
+        "text": "13 marca 895 wojna zakończyła się zwycięstwem.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
     {
       "event_id": "P1_grandchild_born_44054_5",
       "player": "P1",
