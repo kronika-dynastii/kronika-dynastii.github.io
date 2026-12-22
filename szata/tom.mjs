@@ -2,7 +2,7 @@ const id=new URLSearchParams(location.search).get('kampania');
 const status=document.querySelector('#status');
 const start=new URL('przyklad/portal-5.4/kronika.html',location.href);
 start.searchParams.set('kampania',id);
-start.searchParams.set('v','6176');
+start.searchParams.set('v','6618');
 function bindReturn(){
  if(parent===window)return;
  const link=this.contentDocument?.querySelector('header a[href*="widok=biblioteka"]');
@@ -77,15 +77,10 @@ function show(data){
  },{once:true});
  document.body.append(fresh);
 }
-if(/^(?:10|[a-f0-9]{32})$/.test(id)){
- // Only the two historical chronicles use an external volume archive.
- if(id==='10'||id==='e5101ed4706d4f109b91f02170d44a21'){
-  window.volumeArchive=fetch('data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)})
-   .then(r=>r.ok?r.json():null).catch(()=>null);
- }
+if(/^(?:[0-9]+|[a-f0-9]{32})$/.test(id)){
  fetch('data/kampanie/kd/'+id+'/campaign.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
   initial=data;
   if(!liveReports.has(id)){recentReports.set(id,data);show(data)}
  }).catch(()=>{status.textContent='Nie udało się odczytać kampanii.'});
- if(id!=='10')import('../live.mjs?v=sync82').then(m=>{measure=m.measured;return m.followBook(id,data=>show(data||initial))}).catch(()=>console.warn('Tryb lokalny kroniki'));
+ if(/^[a-f0-9]{32}$/.test(id))import('../live.mjs?v=sync82').then(m=>{measure=m.measured;return m.followBook(id,data=>show(data||initial))}).catch(()=>console.warn('Tryb lokalny kroniki'));
 }else status.textContent='Nieprawidłowy identyfikator kampanii.';

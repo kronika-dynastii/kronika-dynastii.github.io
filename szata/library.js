@@ -44,8 +44,7 @@ export function organizeCard(link,uid,id,data,archives=new Map()){
   get('.people').append(person);
  });
  const target=document.createElement('a');target.href=link.href;
- const withTemplate=id==='10'||id==='e5101ed4706d4f109b91f02170d44a21'||(players.length===1&&data?.players?.P1?.house_crest?.design==='piast-eagle-red'&&(data.players.P1.volumes?.length||data.players.P1.hasVolumes));
- if(withTemplate&&/^(?:10|[a-f0-9]{32})$/.test(id))target.href='tom.html?kampania='+id+'#home';
+ if(/^(?:[0-9]+|[a-f0-9]{32})$/.test(id))target.href='tom.html?kampania='+id+'#home';
  target.textContent=card.titleText;get('h2').append(target);
  const key=k=>JSON.stringify(['kd',uid,id,k]),seen=JSON.stringify(['kd-read',uid,id]);
  card.opened=read(key('time'));

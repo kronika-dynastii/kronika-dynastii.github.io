@@ -42,6 +42,7 @@ function showPerson(id){
     add(row,'small',label);
     const links=add(row,'div');
     for(const key of ids){
+      if(!relatives.has(key))continue;
       const button=add(links,'button',relatives.get(key).name);
       button.onclick=()=>showPerson(key);
     }

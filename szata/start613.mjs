@@ -1,5 +1,5 @@
 const query=new URLSearchParams(location.search);
-const legacy=id=>id==='10'||id==='e5101ed4706d4f109b91f02170d44a21';
+
 const slot=query.get("slot")==="P2"?"P2":"P1";
 const id=query.get('kampania');
 const at=s=>document.querySelector(s);
@@ -55,7 +55,7 @@ function render(p,people,cfg){
  at('.hero h1').textContent=profile.primary_title;at('.hero time').textContent=p.report_date+' r.';
  at('.hero small').textContent=profile.character.split(' (')[0].replace(cfg.name,'').trim();
  at('.demoLine').textContent='Kronika rodu '+cfg.gen;
- const values=[domain.realm_count,legacy(id)?'—':domain.counties.length,cfg.active,stats.wars_won];
+ const values=[domain.realm_count,!p.hasDomain?'—':domain.counties.length,cfg.active,stats.wars_won];
  document.querySelectorAll('.realm .stats b').forEach((b,i)=>b.textContent=values[i]??'—');
  for(const [i,key,label,title] of [[0,profile.character_id,profile.character_id===profile.dynasty_head_id?'Władca · Głowa dynastii':'Władca',cfg.title],[1,profile.heir_id,'Dziedzic',profile.heir]]){
   const card=document.querySelectorAll('.person')[i];
@@ -63,9 +63,10 @@ function render(p,people,cfg){
   const titleName=name(key)||title||'—';
   card.querySelector('div').replaceChildren(el('small',label),el('h2',titleName),title===titleName?'':title||'');
  }
- at('.war h2').textContent=cfg.active?'Aktywne wojny · '+cfg.active:'Pokój w królestwie';
- if(id==='10')at('.war p')?.remove();else if(at('.war p'))at('.war p').textContent='Stan na '+p.report_date;
+ at('.war h2').textContent=cfg.active?'Aktywne wojny · '+cfg.active:'Pokój w państwie';
+ if(!p.hasDomain)at('.war p')?.remove();else if(at('.war p'))at('.war p').textContent='Stan na '+p.report_date;
  const link=at('#tree a');
+ if(link)link.textContent='Otwórz drzewo rodu '+profile.house+' →';
  if(link)link.href='../portal-2.4/drzewo.html?kampania='+id+'&slot='+slot+'#drzewo';
  const recent=at('.events ol');recent.replaceChildren();
  for(const event of p.events.slice(0,5)){
@@ -88,38 +89,73 @@ function render(p,people,cfg){
  for(const [k,v] of Object.entries({'Raport':p.report_number,'Data':p.report_date,'Władca':profile.character,'Wiara':profile.faith,'Kultura':profile.culture,...stats})){dl.append(el('dt',k),el('dd',v??'—'))}
  at('#counts').textContent=JSON.stringify(stats);
  at('#report').textContent=JSON.stringify({...p,portraits:null,events:null,domain:null});
- at('#records').textContent=JSON.stringify(legacy(id)?[]:[[String(p.report_number),domain.counties.length,null,p.report_date]]);
+ at('#records').textContent=JSON.stringify(!p.hasDomain?[]:[[String(p.report_number),slot==='P1'?domain.counties.length:null,slot==='P2'?domain.counties.length:null,p.report_date]]);
 }
 async function start(){
- if(!/^(?:10|[a-f0-9]{32})$/.test(id))throw Error('Nieprawidłowa kampania');
- const archive=legacy(id) ? window.parent.volumeArchive ?? fetch('../../data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)})
-  .then(r=>r.ok?r.json():null).catch(()=>null) : null;
+ if(!/^(?:[0-9]+|[a-f0-9]{32})$/.test(id))throw Error('Nieprawidłowa kampania');
  const data=window.parent===window ? await (await fetch('../../data/kampanie/kd/'+id+'/campaign.json',{cache:'no-store'} )).json() : window.parent.currentCampaign;
  if(data.schema!==2||String(data.campaign.public_id??data.campaign.id)!==id)throw Error('Niezgodny raport');
- const p=structuredClone(data.players[slot]),profile=p.profile,people=p.genealogy.members;
- const team=Object.values(data.players).filter(r=>r.profile?.character);
- const heraldry=player=>player.profile.house==='Ślężan'?'../../heraldry/dynastia-slezanie.png':player.house_crest?.design==='piast-eagle-red'?'../portal-1.1/piast-eagle-red.png':'../../logo-kronika-dynastii.png';
- if(legacy(id)){
-  const arch=await archive;
-  if(!Array.isArray(arch?.[slot]))throw Error('Nie udało się odczytać ksiąg. Odśwież stronę.');
-  p.events=arch[slot].flatMap(v=>v.events).reverse();
-  p.volumes=arch[slot].map(v=>({...v,event_ids:v.events.map(e=>e.event_id)}));
-  p.portraits={...data.players.P1.portraits,...p.portraits};
-  p.domain??={counties:[],realm_count:p.statistics.realm_counties??'—'};
+ const p=structuredClone(data.players[slot]);
+ if(!p?.profile?.character)throw Error('Brak raportu gracza '+slot);
+ const profile=p.profile;
+ profile.house=profile.house||profile.dynasty||data.campaign.name||'—';
+ profile.primary_title ||= '—';
+ profile.character_id=String(profile.character_id||slot);
+ if(profile.heir_id)profile.heir_id=String(profile.heir_id);
+ if(profile.dynasty_head_id)profile.dynasty_head_id=String(profile.dynasty_head_id);
+ const people=(p.genealogy?.members||[]).map(m=>({...m,id:String(m.id),name:m.name||'—',
+    parents:(m.parents||[]).map(String),spouse_id:m.spouse_id?String(m.spouse_id):null}));
+ p.statistics??={};
+ p.report_number??='—';
+ p.hasDomain=Array.isArray(p.domain?.counties);
+ p.domain={counties:[],realm_count:p.statistics.realm_counties??'—',...p.domain};
+ p.domain.counties??=[];
+ p.events=(p.events||[]).filter(e=>!e.is_test);
+ p.portraits??={};
+ if(!p.volumes?.length){
+  // A new campaign can reach Firebase before the archive workflow runs.
+  const archive=await fetch('../../data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)})
+    .then(r=>r.ok?r.json():null).catch(()=>null);
+  const old=archive?.[slot]||[];
+  const byId=new Map(p.events.map(e=>[e.event_id,e]));
+  for(const v of old)for(const e of v.events||[])if(!e.is_test&&!byId.has(e.event_id))byId.set(e.event_id,e);
+  p.events=[...byId.values()];
+  p.volumes=old.map(v=>({...v,event_ids:(v.events||[]).filter(e=>!e.is_test).map(e=>e.event_id)}));
+  if(!old.length||String(old.at(-1).id)!==profile.character_id)
+    p.volumes.push({id:profile.character_id,profile,first:p.report_date,event_ids:[]});
+  const assigned=new Set(p.volumes.flatMap(v=>v.event_ids));
+  for(const e of p.events)if(!assigned.has(e.event_id))p.volumes.at(-1).event_ids.push(e.event_id);
+  p.portraits={...data.players.P1?.portraits,...p.portraits};
  }
- if(!legacy(id)&&p.house_crest?.design!=='piast-eagle-red')throw Error('Podgląd dotyczy Piastów P1');
+ for(const v of p.volumes){
+  v.id=String(v.id);
+  v.first ||= p.report_date;
+  if(!people.some(m=>m.id===v.id))people.push({id:v.id,parents:[],name:v.profile?.character|| (v.id===profile.character_id?profile.character:'—')});
+ }
+ if(!people.some(m=>m.id===profile.character_id))people.push({id:profile.character_id,name:profile.character,parents:[]});
+ const team=Object.values(data.players).filter(r=>r.profile?.character);
+ const crests=new Map(await Promise.all(team.map(async player=>{
+  const src=await campaignCrest(player,'../../');
+  const url=src.startsWith('data:')?src:'../../'+(src||'logo-kronika-dynastii.png');
+  return [player,url];
+ })));
+ const heraldry=player=>crests.get(player===p?data.players[slot]:player);
  const name=people.find(m=>m.id===profile.character_id).name;
  const stats=p.statistics,year=Number(p.report_date.split(' ').pop());
- const cfg={name,year,solo:team.length===1,slot:slot==="P1"?0:1,players:team.map(t=>({name:t.genealogy.members.find(m=>m.id===t.profile.character_id)?.name||t.profile.character,crest:heraldry(t)})),piast:true,gen:profile.house,house:profile.house,title:profile.character.split(' (')[0],crest:heraldry(p),active:data.campaign.active_wars?.length??Math.max(0,(stats.wars_started||0)-(stats.wars_ended||0)),stamp:'Raport nr '+p.report_number+'<br>'+p.report_date+' r.'};
- const volumes={},events=new Map(p.events.map(e=>[e.event_id,e]));
+ const cfg={name,year,solo:team.length===1,slot:slot==="P1"?0:1,players:team.map(t=>({name:t.genealogy?.members?.find(m=>m.id===t.profile.character_id)?.name||t.profile.character,crest:heraldry(t)})),live:true,gen:profile.house,house:profile.house,title:profile.character.split(' (')[0],crest:heraldry(p),active:data.campaign.active_wars?.length??Math.max(0,(stats.wars_started||0)-(stats.wars_ended||0)),stamp:'Raport nr '+p.report_number+'<br>'+p.report_date+' r.'};
+ const volumes=Object.create(null),events=new Map(p.events.map(e=>[e.event_id,e]));
  for(const [index,v] of p.volumes.entries()){
-  const entries=v.event_ids.map(key=>events.get(key)).map(e=>[e.date,e.chronicle?.title||e.type_label,e.chronicle?.text||e.type_label]);
+  const entries=(v.event_ids||[]).map(key=>events.get(key)).filter(Boolean).map(e=>[e.date||p.report_date,e.chronicle?.title||e.type_label||'',e.chronicle?.text||e.type_label||'']);
   volumes[v.id]={index,number:['I','II','III'][index]||String(index+1),first:v.first,last:v.last||p.report_date,entries};
  }
  const branches=people.filter(m=>m.parents?.includes(p.volumes[0].id)).map(m=>m.id);
  const familyData={people,branches,volumes};
- if(/[<>]/.test(JSON.stringify([people,stats,profile,p.report_date,p.report_number,cfg.players,p.volumes.map(v=>[v.first,v.last]),p.events.map(e=>e.date)])))throw Error('Nieobsługiwany format tekstu');
+ if(/[<>]/.test(JSON.stringify([cfg.players,people,stats,profile,p.report_date,p.report_number,p.volumes.map(v=>[v.first,v.last]),p.events.map(e=>e.date)])))throw Error('Nieobsługiwany format tekstu');
  for(const img of document.querySelectorAll('img.seal,.arms img,.title img')){img.src=cfg.crest;img.alt=cfg.crest.includes('logo-')?'Kronika Dynastii':'Herb rodu '+cfg.gen}
+ for(const a of document.querySelectorAll('a[href="#home"]')){
+  for(const field of ['title','aria-label'])if(a.hasAttribute(field))a.setAttribute(field,'Informacje o państwie');
+  if(a.querySelector('span'))a.querySelector('span').textContent='Informacje o państwie';
+ }
  if(at('.profile')){at('.profile').dataset.rank=/^Król/.test(profile.character)?'king':'chief';at('.name small').textContent='Gracz '+slot}
  if(at('.title h1'))at('.title h1').textContent='Ród '+profile.house;
  Object.assign(window,{cfg,campaignId:id,familyData});
@@ -131,13 +167,13 @@ async function start(){
  const pending=[];
  for(const placeholder of document.querySelectorAll('script[data-file]')){
   const file=placeholder.dataset.file,base=file.split('/').pop().split('.')[0];
-  if(base==='zmiany'&&legacy(id)){
+  if(base==='zmiany'&&!p.hasDomain){
    at('#zmiany')?.remove();
    placeholder.remove();
    continue;
   }
   const script=el('script');Object.assign(script.dataset,placeholder.dataset);
-  script.src=['players','read','panel','karta','menu','balance','history'].includes(base)?'../../szata/'+base+'613.js':file;
+  script.src=['players','read','panel','karta','menu','balance','history'].includes(base)?'../../szata/'+base+'613.js?v=6618':file+'?v=6618';
   script.async=false;
   pending.push(new Promise((ok,fail)=>{
    script.onload=ok;
@@ -146,6 +182,6 @@ async function start(){
   }));
  }
  await Promise.all(pending);
- document.body.dataset.ready=p.report_number;
+ document.body.dataset.ready=String(data.players[slot].report_number);
 }
 start().catch(e=>{document.body.hidden=false;document.body.replaceChildren(el('p',e.message));console.error(e)});
