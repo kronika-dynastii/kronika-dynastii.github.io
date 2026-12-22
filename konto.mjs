@@ -1,4 +1,5 @@
-import {organizeCard} from './szata/library.js?v=6171';
+import {organizeCard} from './szata/library.js?v=6175';
+import {validCard,fetchCards,cached,remember} from './szata/cards.mjs?v=6175';
 import { campaignInvitations } from './kampanie-p2.mjs?v=slots77';
 import {linkedSlots} from './nazwa-gracza.mjs';
 import { pairingCode } from './profil-analyzera.mjs';
@@ -6,10 +7,9 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebas
 import { sendPasswordResetEmail, getAuth, setPersistence, browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
-import {config, accountError} from './usluga-kont.mjs?v=66161';
-const app = initializeApp(await config);
-const auth = getAuth(app);
-const db = getFirestore(app);
+import {config, accountError} from './usluga-kont.mjs?v=6175';
+const auth = window.kdSession ? await window.kdSession : getAuth(initializeApp(await config));
+const db = getFirestore(auth.app);
 const shelf = byId('kampanie');
 const books = byId('books');
 const logout = byId('logout');
@@ -61,6 +61,9 @@ let initialCatalog = window.kdCatalogStart;
 delete window.kdCatalogStart;
 onAuthStateChanged(auth, user => {
   let startup = initialCatalog;
+  let earlyCards=window.kdCardsStart;
+  delete window.kdCardsStart;
+  if(!user) remember(null);
   initialCatalog = null;
   invites?.stop();
   unsubscribe?.();
@@ -89,6 +92,30 @@ onAuthStateChanged(auth, user => {
   books.textContent = 'Wczytywanie kampanii…';
   let active = true;
   const archives = new Map();
+  let activeCatalog = [];
+  const rendered=new Map();
+  const validSession=()=>active && auth.currentUser?.uid===user.uid;
+  const codeReady=pairingCode(user.uid);
+  const saved=libraryRoute && cached(user.uid);
+  let current=false;
+  async function restore(){
+    if(!saved)return;
+    const code=await codeReady;
+    const rows=await Promise.all(saved.catalog.map(async c=>{
+      const data=saved.cards[c.id];
+      if(!validCard(data,c.id))return;
+      const slots=await linkedSlots(code,data.profile_participants);
+      if(slots.length)return {c,data,slots};
+    }));
+    if(current||!validSession())return;
+    activeCatalog=saved.catalog;
+    for(const row of rows.filter(Boolean)){
+      snapshots.set(row.c.slug,row.data);
+      linked.set(row.c.slug,row.slots);
+      reported.add(row.c.slug);
+    }
+    render();
+  }
   const streams = new Map();
   const snapshots = new Map(), linked = new Map();
   let shared = new Set(), guests = new Set();
@@ -96,24 +123,38 @@ onAuthStateChanged(auth, user => {
   let dbFailed = false, reportFailed = false, dbReady = false, reportsReady = false;
   function render() {
     if (!active || auth.currentUser?.uid !== user.uid) return;
-    books.replaceChildren();
-    for (const campaign of KD_LIBRARY) {
+    const visible=[];
+    for (const campaign of activeCatalog) {
       if (!shared.has(campaign.slug) && !assigned.has(campaign.slug) && !reported.has(campaign.slug)) continue;
       const slots=[...(linked.get(campaign.slug)||[])];
       if(guests.has(campaign.slug))slots.push('P2');
       const names=Object.fromEntries(slots.map(slot=>[slot,user.displayName]));
       const data=snapshots.get(campaign.slug);
+      const key=JSON.stringify([campaign.title,campaign.slug,names,!!data&&liveReports.get(campaign.id)===data]);
+      const old=rendered.get(campaign.id);
+      if(old && old.key===key && old.data===data && !old.card.querySelector('.badge')?.textContent.includes('niedostępne')){
+        visible.push(old.card);
+        continue;
+      }
       const card=organizeCard(campaignCard(campaign,data,names),user.uid,campaign.id,data,archives);
       if(data && liveReports.get(campaign.id)===data){
         const source=document.createElement('small');
         source.textContent='Firebase · raport '+data.players.P1.report_number;
         card.querySelector('.last').append(' · ',source);
       }
-      books.append(card);
+      rendered.set(campaign.id,{card,data,key});
+      visible.push(card);
     }
+    const keep=new Set(visible);
+    for(const [id,value] of rendered)if(!keep.has(value.card))rendered.delete(id);
+    for(const child of [...books.childNodes])if(!keep.has(child))child.remove();
+    visible.forEach((card,i)=>{
+      if(books.children[i]!==card)books.insertBefore(card,books.children[i]||null);
+    });
     if (dbFailed || reportFailed) books.append(' Nie udało się odczytać części biblioteki.');
     else if (!books.childElementCount) books.textContent = dbReady && reportsReady ? 'Nie masz jeszcze przypisanych kampanii.' : 'Wczytywanie kampanii…';
   }
+  restore().catch(()=>{});
   invites = campaignInvitations(db,user,invitations,(values,accepted=new Set()) => { shared = values; guests = accepted; render(); });
   unsubscribe = onSnapshot(collection(db, 'players', user.uid, 'campaigns'), snapshot => {
     assigned = new Set(snapshot.docs.map(doc => doc.id));
@@ -122,11 +163,13 @@ onAuthStateChanged(auth, user => {
   }, () => { dbFailed = true; render(); });
   async function refreshReports() {
     if (!active || auth.currentUser?.uid !== user.uid) return;
-    let catalog;
+    let catalog,cards;
     try {
       const early = startup;
       startup = null;
-      catalog = await loadCampaignCatalog(early);
+      const cardsReady=earlyCards || fetchCards(current);
+      earlyCards=null;
+      [catalog,cards]=await Promise.all([loadCampaignCatalog(early),cardsReady]);
       if (!active || auth.currentUser?.uid !== user.uid) return;
     } catch {
       if (active && auth.currentUser?.uid === user.uid) {
@@ -135,7 +178,15 @@ onAuthStateChanged(auth, user => {
       }
       return;
     }
-    const code = await pairingCode(user.uid);
+    const code=await codeReady;
+    if(!validSession())return;
+    if(!current){
+      current=true;
+      reported.clear();
+      linked.clear();
+      snapshots.clear();
+    }
+    activeCatalog=catalog;
     const results = await Promise.allSettled(catalog.map(async campaign => {
       async function display(data) {
         if (!active || auth.currentUser?.uid !== user.uid) return false;
@@ -168,6 +219,18 @@ onAuthStateChanged(auth, user => {
         }
         return slots.length>0;
       }
+      let compact=cards[campaign.id];
+      if(validCard(compact,campaign.id)){
+        const previous=recentReports.get(campaign.id);
+        if(previous?.summary && JSON.stringify(previous)===JSON.stringify(compact))compact=previous;
+        const live=liveReports.get(campaign.id);
+        const useLive=live && Object.keys(compact.players).every(slot=>
+          live.players[slot] && reportOrder(live,slot)>=reportOrder(compact,slot));
+        if(!useLive && (!previous || Object.keys(previous.players).filter(k=>previous.players[k].profile?.character)
+            .every(k=>compact.players[k] && reportOrder(compact,k)>=reportOrder(previous,k))))
+          recentReports.set(campaign.id,compact);
+        return display(compact);
+      }
       let first, matched;
       const data = await loadCurrentReport(campaign, snapshots.has(campaign.slug) ? null : async candidate => {
         matched = await display(candidate);
@@ -176,6 +239,8 @@ onAuthStateChanged(auth, user => {
       return data === first ? matched : display(data);
     }));
     if (!active || auth.currentUser?.uid !== user.uid) return;
+    const mine=catalog.filter(c=>reported.has(c.slug)&&validCard(cards[c.id],c.id));
+    if(results.every(r=>r.status==="fulfilled"))remember(user.uid,mine,Object.fromEntries(mine.map(c=>[c.id,cards[c.id]])));
     reportFailed = results.some((result,i) => result.status === 'rejected' &&
       !snapshots.has(catalog[i].slug) && (assigned.has(catalog[i].slug) ||
       shared.has(catalog[i].slug) || reported.has(catalog[i].slug)));

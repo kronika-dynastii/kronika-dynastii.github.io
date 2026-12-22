@@ -28,6 +28,12 @@ jobs:
       - name: Sprawdź strukturę strony i danych
         run: node tests/validate-site.mjs
 
+      - name: Sprawdź generowanie kart i pamięć biblioteki
+        run: |
+          node scripts/build-cards.mjs
+          node tests/cards.mjs
+          node tests/refresh.mjs
+
       - name: Skonfiguruj Pythona do testu wydajności
         uses: actions/setup-python@v5
         with:
@@ -37,4 +43,5 @@ jobs:
         timeout-minutes: 6
         run: |
           python -m pip install playwright==1.51.0
+          python -B tests/test-library.py
           python -B tests/performance.py

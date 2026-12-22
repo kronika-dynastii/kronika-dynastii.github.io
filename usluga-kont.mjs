@@ -1,4 +1,4 @@
-export const config = fetch('./firebase-config.json', {
+export const config = window.kdConfig || fetch('./firebase-config.json', {
   cache:'no-store', signal:AbortSignal.timeout(10000)
 }).then(response => {
   if (!response.ok) throw new Error('Brak konfiguracji kont');
