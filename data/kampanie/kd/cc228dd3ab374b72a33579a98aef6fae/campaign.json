@@ -4,7 +4,7 @@
     "id": 14,
     "name": "Dwór wiedeński",
     "created_at": "2026-12-22 12:01:41",
-    "last_import_at": "2026-12-22 13:41:10",
+    "last_import_at": "2026-12-22 13:41:45",
     "public_id": "cc228dd3ab374b72a33579a98aef6fae",
     "save_status": {
       "expected": [
@@ -96,6 +96,56 @@
         ]
       },
       "events": [
+        {
+          "event_id": "P1_war_won_1",
+          "player": "P1",
+          "player_slot": "P1",
+          "type": "war_won",
+          "type_label": "Zwycięstwo w wojnie",
+          "category": "war",
+          "category_label": "Wojny",
+          "date": "28 maja 872",
+          "year": 872,
+          "month": 5,
+          "day": 28,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "war"
+          },
+          "chronicle": {
+            "title": "Zwycięstwo w wojnie — Gracz I",
+            "text": "28 maja 872 wojna zakończyła się zwycięstwem.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
+        {
+          "event_id": "P1_title_gained_1",
+          "player": "P1",
+          "player_slot": "P1",
+          "type": "title_gained",
+          "type_label": "Zdobycie tytułu",
+          "category": "titles",
+          "category_label": "Tytuły",
+          "date": "28 maja 872",
+          "year": 872,
+          "month": 5,
+          "day": 28,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "titles"
+          },
+          "chronicle": {
+            "title": "Zdobycie tytułu — Gracz I",
+            "text": "28 maja 872 Gracz I zdobył nowy tytuł.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
         {
           "event_id": "P1_birth_16801467",
           "player": "P1",
@@ -447,6 +497,56 @@
     }
   },
   "events": [
+    {
+      "event_id": "P1_war_won_1",
+      "player": "P1",
+      "player_slot": "P1",
+      "type": "war_won",
+      "type_label": "Zwycięstwo w wojnie",
+      "category": "war",
+      "category_label": "Wojny",
+      "date": "28 maja 872",
+      "year": 872,
+      "month": 5,
+      "day": 28,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "war"
+      },
+      "chronicle": {
+        "title": "Zwycięstwo w wojnie — Gracz I",
+        "text": "28 maja 872 wojna zakończyła się zwycięstwem.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
+    {
+      "event_id": "P1_title_gained_1",
+      "player": "P1",
+      "player_slot": "P1",
+      "type": "title_gained",
+      "type_label": "Zdobycie tytułu",
+      "category": "titles",
+      "category_label": "Tytuły",
+      "date": "28 maja 872",
+      "year": 872,
+      "month": 5,
+      "day": 28,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "titles"
+      },
+      "chronicle": {
+        "title": "Zdobycie tytułu — Gracz I",
+        "text": "28 maja 872 Gracz I zdobył nowy tytuł.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
     {
       "event_id": "P1_birth_16801467",
       "player": "P1",
