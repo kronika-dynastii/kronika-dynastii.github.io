@@ -1,0 +1,288 @@
+{
+  "schema": 2,
+  "campaign": {
+    "id": 14,
+    "name": "Dwór wiedeński",
+    "created_at": "2026-12-22 12:01:41",
+    "last_import_at": "2026-12-22 12:01:46",
+    "public_id": "cc228dd3ab374b72a33579a98aef6fae",
+    "save_status": {
+      "expected": [
+        867,
+        1,
+        3
+      ],
+      "actual": [
+        867,
+        1,
+        3
+      ],
+      "pending": false
+    },
+    "active_wars": []
+  },
+  "players": {
+    "P1": {
+      "profile": {
+        "character": "Hrabia Constantine (Wiedeń)",
+        "character_id": "44054",
+        "dynasty_head": "Hrabia Constantine (Wiedeń)",
+        "dynasty_head_id": "44054",
+        "heir": "",
+        "heir_id": "",
+        "dynasty": "von Steinów",
+        "house": "von Steinów",
+        "primary_title": "Wiedeń",
+        "faith": "Katolicyzm",
+        "culture": "Bawarska"
+      },
+      "statistics": {
+        "children_born": 0,
+        "grandchildren_born": 0,
+        "successions": 0,
+        "marriages": 0,
+        "children_married": 0,
+        "spouse_deaths": 0,
+        "child_deaths": 0,
+        "grandchild_deaths": 0,
+        "heir_deaths": 0,
+        "wars_started": 0,
+        "wars_ended": 0,
+        "wars_lost": 0,
+        "titles_granted": 0,
+        "titles_lost": 0,
+        "primary_title_changes": 0,
+        "rank_promotions": 0,
+        "rank_demotions": 0,
+        "imprisonments": 0,
+        "prison_releases": 0,
+        "council_appointments": 0,
+        "council_departures": 0,
+        "wars_won": 0,
+        "white_peace": 0,
+        "titles_gained": 0,
+        "titles_created": 0,
+        "faith_changes": 0,
+        "culture_changes": 0,
+        "civil_wars": 0,
+        "active_civil_wars": 0,
+        "legitimacy": 200.0,
+        "captives_taken": 0,
+        "captives_released": 0,
+        "captives_current": 0,
+        "active_captive_days": 0,
+        "captive_days": 0,
+        "release_opinion": 0,
+        "conditional_releases": 0,
+        "release_hooks": 0,
+        "release_claims": 0,
+        "executions": 0,
+        "ransom_received": 0,
+        "ransom_releases": 0,
+        "ransom_paid": 0,
+        "captive_days_range": [
+          0,
+          0
+        ],
+        "battles_total": 0,
+        "battles_won": 0,
+        "battles_lost": 0,
+        "civil_wars_won": 0,
+        "rebels_imprisoned": 0,
+        "heir_changes": 0,
+        "restorations": 0,
+        "restoration_renown": 0,
+        "disinheritances": 0,
+        "succession_law_changes": 0,
+        "personal_counties": 6,
+        "realm_counties": 6,
+        "titles_revoked": 0,
+        "granted_counties": 0,
+        "granted_duchies": 0,
+        "granted_kingdoms": 0,
+        "vassals_promoted": 0,
+        "vassals_transferred": 0,
+        "vassal_deaths": 0,
+        "inherited_titles": 0,
+        "returned_vassals": 0,
+        "vassal_faith_changes": 0,
+        "vassal_faith_known": 0,
+        "vassal_faith_total": 0,
+        "vassal_other_faith": 0,
+        "vassal_conversion_demands": 0
+      },
+      "report_date": "3 stycznia 867",
+      "report_number": "1",
+      "source_report_number": "1",
+      "house_crest": null,
+      "events": [],
+      "domain": {
+        "holder": "44054",
+        "date": "3 stycznia 867",
+        "counties": [
+          {
+            "id": "1094",
+            "key": "c_vienna",
+            "name": "Wiedeń"
+          },
+          {
+            "id": "1100",
+            "key": "c_hohenau",
+            "name": "Hohenau"
+          },
+          {
+            "id": "1104",
+            "key": "c_sankt_polten",
+            "name": "Sankt Pölten"
+          },
+          {
+            "id": "1108",
+            "key": "c_freistadt",
+            "name": "Freistadt"
+          },
+          {
+            "id": "1113",
+            "key": "c_amstetten",
+            "name": "Amstetten"
+          },
+          {
+            "id": "1116",
+            "key": "c_krems",
+            "name": "Krems"
+          }
+        ],
+        "history": [],
+        "higher_grants": [],
+        "creations": [],
+        "realm_count": 6,
+        "snapshot_day": [
+          867,
+          1,
+          3
+        ],
+        "feudal": {},
+        "opinion_modifiers": {},
+        "conversion_context": {},
+        "indirect_opinions": {},
+        "confessions": {
+          "44054": {
+            "id": "14",
+            "name": "Katolicyzm",
+            "key": "catholic"
+          }
+        },
+        "vassal_history": []
+      },
+      "genealogy": {
+        "name": "von Steinów",
+        "as_of": "867.1.3",
+        "members": [
+          {
+            "id": "44054",
+            "name": "Constantine",
+            "birth": "849.1.1",
+            "sex": "male"
+          }
+        ],
+        "audit": {
+          "lost_parent_links": [],
+          "missing_members": [],
+          "duplicate_ids": 0,
+          "missing_portraits": [
+            "44054"
+          ],
+          "brightness_p90": {},
+          "review": [],
+          "broken_pairs": []
+        }
+      },
+      "prison_history": [],
+      "succession_balance": {
+        "prestige": [
+          "450",
+          "1300"
+        ],
+        "renown": null
+      },
+      "succession_law": {
+        "owner": "44054",
+        "raw": "867.1.3",
+        "date": "3 stycznia 867",
+        "key": "confederate_partition_succession_law",
+        "label": "Podział konfederacyjny",
+        "description": "Ziemie dzielą się między dziedziców. Dla młodszych mogą powstać nowe tytuły.",
+        "order": [
+          {
+            "id": "17609",
+            "name": "Karlmann"
+          }
+        ],
+        "gender": "Pierwszeństwo mężczyzn",
+        "heir_id": "",
+        "heir": ""
+      }
+    },
+    "P2": {
+      "profile": {
+        "character": "",
+        "character_id": "",
+        "dynasty_head": "",
+        "dynasty_head_id": "",
+        "heir": "",
+        "heir_id": "",
+        "dynasty": "",
+        "house": "",
+        "primary_title": "",
+        "faith": "",
+        "culture": ""
+      },
+      "statistics": {
+        "children_born": 0,
+        "grandchildren_born": 0,
+        "successions": 0,
+        "marriages": 0,
+        "children_married": 0,
+        "spouse_deaths": 0,
+        "child_deaths": 0,
+        "grandchild_deaths": 0,
+        "heir_deaths": 0,
+        "wars_started": 0,
+        "wars_ended": 0,
+        "wars_lost": 0,
+        "titles_granted": 0,
+        "titles_lost": 0,
+        "primary_title_changes": 0,
+        "rank_promotions": 0,
+        "rank_demotions": 0,
+        "imprisonments": 0,
+        "prison_releases": 0,
+        "council_appointments": 0,
+        "council_departures": 0,
+        "wars_won": 0,
+        "white_peace": 0,
+        "titles_gained": 0,
+        "titles_created": 0,
+        "faith_changes": 0,
+        "culture_changes": 0,
+        "civil_wars": 0,
+        "active_civil_wars": 0,
+        "battles_total": 0,
+        "battles_won": 0,
+        "battles_lost": 0,
+        "civil_wars_won": 0,
+        "rebels_imprisoned": 0,
+        "ransom_paid": 0
+      },
+      "report_date": "",
+      "events": []
+    }
+  },
+  "events": [],
+  "profile_participants": [
+    {
+      "slot": "P1",
+      "nonce": "cd557e0d73b964a51e947e5070a88100",
+      "proof": "8daf57168add86e63af69267591bf66e05ed8cca9a0a5fab74f7d43f4357e8c7"
+    }
+  ]
+}
