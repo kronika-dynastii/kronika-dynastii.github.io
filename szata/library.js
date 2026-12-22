@@ -44,7 +44,7 @@ export function organizeCard(link,uid,id,data,archives=new Map()){
   get('.people').append(person);
  });
  const target=document.createElement('a');target.href=link.href;
- const withTemplate=id==='10'||id==='e5101ed4706d4f109b91f02170d44a21'||(players.length===1&&data?.players?.P1?.house_crest?.design==='piast-eagle-red'&&data.players.P1.volumes?.length);
+ const withTemplate=id==='10'||id==='e5101ed4706d4f109b91f02170d44a21'||(players.length===1&&data?.players?.P1?.house_crest?.design==='piast-eagle-red'&&(data.players.P1.volumes?.length||data.players.P1.hasVolumes));
  if(withTemplate&&/^(?:10|[a-f0-9]{32})$/.test(id))target.href='tom.html?kampania='+id+'#home';
  target.textContent=card.titleText;get('h2').append(target);
  const key=k=>JSON.stringify(['kd',uid,id,k]),seen=JSON.stringify(['kd-read',uid,id]);
@@ -52,9 +52,9 @@ export function organizeCard(link,uid,id,data,archives=new Map()){
  get('.last').textContent=players.map(([slot,p])=>[players.length>1?slot:'',p.report_date,'Raport '+String(p.report_number??'—').replace(/_plus$/,'+')].filter(Boolean).join(' · ')).join(' / ');
  let visited=false;
  function count(archive){
-  const years=[];
-  let entries=0;
-  for(const [slot,p] of players){
+  const years=data?.summary?.years||[];
+  let entries=data?.summary?.entries||0;
+  if(!data?.summary)for(const [slot,p] of players){
    const volumes=p.volumes?.length?p.volumes:archive[slot]||[];
    const events=[...(p.events||[]),...volumes.flatMap(v=>v.events||[])].filter(e=>!e.is_test);
    entries+=new Set(events.map(e=>e.event_id||e)).size;
@@ -74,7 +74,7 @@ export function organizeCard(link,uid,id,data,archives=new Map()){
   get('.badge').textContent=card.fresh?'✦ '+card.fresh+' nowych wpisów':'✓ Na bieżąco';
   if(card.isConnected)refresh();
  }
- const needsArchive=players.some(([,p])=>!p.volumes?.length);
+ const needsArchive=!data?.summary && players.some(([,p])=>!p.volumes?.length);
  if(!data || (needsArchive && /^(?:[0-9]+|[a-f0-9]{32})$/.test(id))){
   card.year=card.fresh=0;
   get('.timeline').hidden=true;
@@ -97,6 +97,18 @@ export function organizeCard(link,uid,id,data,archives=new Map()){
    });
   }
  }else count({});
+ card.markRead=()=>{
+  visited=true;
+  card.opened=Date.now();
+  write(key('time'),card.opened);
+  if(card.entries!==undefined){
+   write(seen,card.entries);
+   card.fresh=0;
+   get('.badge').classList.remove('new');
+   get('.badge').textContent='✓ Na bieżąco';
+  }
+  refresh();
+ };
  target.onclick=()=>{visited=true;if(card.entries!==undefined)write(seen,card.entries);write(key('time'),Date.now())};
  get('.enter-book').onclick=()=>target.click();
  for(const [field,storage,selector] of [['star','star','.fav'],['archived','archive','.archive']]){

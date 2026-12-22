@@ -2,8 +2,18 @@ const id=new URLSearchParams(location.search).get('kampania');
 const status=document.querySelector('#status');
 const start=new URL('przyklad/portal-5.4/kronika.html',location.href);
 start.searchParams.set('kampania',id);
-start.searchParams.set('v','6171');
-start.hash=location.hash||'home';
+start.searchParams.set('v','6176');
+function bindReturn(){
+ if(parent===window)return;
+ const link=this.contentDocument?.querySelector('header a[href*="widok=biblioteka"]');
+ link?.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
+  e.preventDefault();
+  parent.postMessage({type:'kd:return-library',start:this.contentWindow.performance.timeOrigin+e.timeStamp},location.origin);
+ });
+}
+// The default section is already home. A nested #home scrolls past the return link.
+start.hash=parent!==window && location.hash==='#home' ? '' : location.hash||'home';
 let frame,initial,queued;
 function show(data){
  if(!data||String(data.campaign?.public_id??data.campaign?.id)!==id||data.schema!==2)return;
@@ -18,12 +28,14 @@ function show(data){
  window.currentCampaign=data;
  if(!frame){
   frame=document.createElement('iframe');
+  frame.addEventListener('load',bindReturn);
   frame.title='Kronika kampanii';
   frame.allowFullscreen=true;
   frame.src=start.href;
   status.replaceWith(frame);
   }else{
   const fresh=frame.cloneNode(false);
+  fresh.addEventListener('load',bindReturn);
   fresh.src=frame.contentWindow.location.href;
   frame.replaceWith(fresh);
   frame=fresh;

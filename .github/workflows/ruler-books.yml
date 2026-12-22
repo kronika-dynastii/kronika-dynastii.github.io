@@ -2,7 +2,7 @@ name: Archiwum ksiąg władców
 on:
   push:
     branches: [main]
-    paths: ['data/kampanie/kd/**/campaign.json']
+    paths: ['data/kampanie/kd/**/campaign.json', 'data/katalog.json', 'scripts/build-cards.mjs', 'data/kampanie/kd/**/ksiegi.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,10 +18,11 @@ jobs:
           ref: main
           fetch-depth: 0
       - run: python scripts/ruler_books.py
+      - run: node scripts/build-cards.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- ':(glob)data/kampanie/kd/*/ksiegi.json'
+          git add -- data/karty.json ':(glob)data/kampanie/kd/*/ksiegi.json'
           git diff --cached --quiet && exit 0
           git commit -m "Zachowaj księgi władców po raporcie kampanii"
           git pull --rebase origin main

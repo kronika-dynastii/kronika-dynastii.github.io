@@ -26,3 +26,7 @@ body:not(.library-view)>.wall{display:none}
 .library-view #kampanie>.profile-actions:not(.opened){display:none}
 .library-view #kampanie>section:empty{display:none}
  #kampanie h1[tabindex="-1"]:focus{outline:none}
+
+.library-view .wall{will-change:transform}
+.kd-book-shell::backdrop{background:transparent}
+html:has(.kd-book-shell){overscroll-behavior:none;overflow:hidden;scrollbar-gutter:stable}
