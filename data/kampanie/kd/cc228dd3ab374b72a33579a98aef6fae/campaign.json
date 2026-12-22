@@ -4,7 +4,7 @@
     "id": 14,
     "name": "Dwór wiedeński",
     "created_at": "2026-12-22 12:01:41",
-    "last_import_at": "2026-12-22 13:44:25",
+    "last_import_at": "2026-12-22 13:45:11",
     "public_id": "cc228dd3ab374b72a33579a98aef6fae",
     "save_status": {
       "expected": [
@@ -102,6 +102,33 @@
         ]
       },
       "events": [
+        {
+          "event_id": "P1_birth_16806543",
+          "player": "P1",
+          "player_slot": "P1",
+          "type": "child_born",
+          "type_label": "Narodziny dziecka",
+          "category": "family",
+          "category_label": "Family",
+          "date": "6 czerwca 873",
+          "year": 873,
+          "month": 6,
+          "day": 6,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "family",
+            "character_id": "16806543",
+            "child_name": "\u0015ONCLICK:CHARACTER,16806543 \u0015TOOLTIP:CHARACTER,16806543 \u0015L Elisabeth\u0015!\u0015!\u0015!"
+          },
+          "chronicle": {
+            "title": "Narodziny dziecka — Gracz I",
+            "text": "6 czerwca 873 w rodzinie Gracz I urodził się dziecko — \u0015ONCLICK:CHARACTER,16806543 \u0015TOOLTIP:CHARACTER,16806543 \u0015L Elisabeth\u0015!\u0015!\u0015!.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
         {
           "event_id": "P1_title_granted_44054_1",
           "player": "P1",
@@ -538,6 +565,33 @@
     }
   },
   "events": [
+    {
+      "event_id": "P1_birth_16806543",
+      "player": "P1",
+      "player_slot": "P1",
+      "type": "child_born",
+      "type_label": "Narodziny dziecka",
+      "category": "family",
+      "category_label": "Family",
+      "date": "6 czerwca 873",
+      "year": 873,
+      "month": 6,
+      "day": 6,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "family",
+        "character_id": "16806543",
+        "child_name": "\u0015ONCLICK:CHARACTER,16806543 \u0015TOOLTIP:CHARACTER,16806543 \u0015L Elisabeth\u0015!\u0015!\u0015!"
+      },
+      "chronicle": {
+        "title": "Narodziny dziecka — Gracz I",
+        "text": "6 czerwca 873 w rodzinie Gracz I urodził się dziecko — \u0015ONCLICK:CHARACTER,16806543 \u0015TOOLTIP:CHARACTER,16806543 \u0015L Elisabeth\u0015!\u0015!\u0015!.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
     {
       "event_id": "P1_title_granted_44054_1",
       "player": "P1",
