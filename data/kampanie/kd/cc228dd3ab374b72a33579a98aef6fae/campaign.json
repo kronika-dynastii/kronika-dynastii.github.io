@@ -4,22 +4,32 @@
     "id": 14,
     "name": "Dwór wiedeński",
     "created_at": "2026-12-22 12:01:41",
-    "last_import_at": "2026-12-22 13:38:46",
+    "last_import_at": "2026-12-22 13:39:31",
     "public_id": "cc228dd3ab374b72a33579a98aef6fae",
     "save_status": {
       "expected": [
-        871,
+        872,
         1,
         3
       ],
       "actual": [
-        871,
+        872,
         1,
         1
       ],
       "pending": true
     },
-    "active_wars": []
+    "active_wars": [
+      {
+        "name": "Wojna",
+        "attacker": "Książę Constantine (Austria)",
+        "defender": "Wilhelm",
+        "start_date": "15 lipca 871",
+        "as_of": "1 stycznia 872",
+        "attacker_id": "44054",
+        "defender_id": "20168"
+      }
+    ]
   },
   "players": {
     "P1": {
@@ -46,7 +56,7 @@
         "child_deaths": 0,
         "grandchild_deaths": 0,
         "heir_deaths": 0,
-        "wars_started": 0,
+        "wars_started": 1,
         "wars_ended": 0,
         "wars_lost": 0,
         "titles_granted": 0,
@@ -73,34 +83,14 @@
         "rebels_imprisoned": 0,
         "ransom_paid": 0
       },
-      "report_date": "3 stycznia 871",
-      "report_number": "6",
-      "source_report_number": "6",
+      "report_date": "3 stycznia 872",
+      "report_number": "7",
+      "source_report_number": "7",
       "house_crest": null,
-      "previous_report_date": "3 stycznia 870",
-      "previous_report_number": "5",
-      "faith_change": [
-        "Katolicyzm",
-        "Chalcedonizm"
-      ],
-      "primary_title_change": [
-        "Wiedeń",
-        "Austria"
-      ],
+      "previous_report_date": "3 stycznia 871",
+      "previous_report_number": "6",
       "changes": {
-        "primary_title_changes": [
-          "0",
-          "1"
-        ],
-        "rank_promotions": [
-          "0",
-          "1"
-        ],
-        "titles_created": [
-          "0",
-          "1"
-        ],
-        "faith_changes": [
+        "wars_started": [
           "0",
           "1"
         ]
@@ -114,10 +104,10 @@
           "type_label": "Rozpoczęcie wojny",
           "category": "war",
           "category_label": "Wojny",
-          "date": "16 lipca 871",
+          "date": "15 lipca 871",
           "year": 871,
           "month": 7,
-          "day": 16,
+          "day": 15,
           "is_test": false,
           "attributes": {
             "schema": "1",
@@ -125,10 +115,20 @@
             "category": "war"
           },
           "chronicle": {
-            "title": "Rozpoczęcie wojny — Gracz I",
-            "text": "16 lipca 871 Gracz I rozpoczął udział w wojnie.",
+            "title": "Wojna",
+            "text": "15 lipca 871 roku rozpoczęła się wojna. Atakujący — Książę Constantine (Austria). Obrońca — Wilhelm.",
             "style": "short_chronicle",
-            "generator": "template-v0.1"
+            "generator": "ck3-war"
+          },
+          "source_date": "16 lipca 871",
+          "dynasty_significant": true,
+          "war": {
+            "name": "Wojna",
+            "attacker": "Książę Constantine (Austria)",
+            "defender": "Wilhelm",
+            "start_date": "15 lipca 871",
+            "attacker_id": "44054",
+            "defender_id": "20168"
           }
         },
         {
@@ -329,7 +329,7 @@
       ],
       "genealogy": {
         "name": "von Steinów",
-        "as_of": "871.1.1",
+        "as_of": "872.1.1",
         "members": [
           {
             "id": "44054",
@@ -428,10 +428,10 @@
       "type_label": "Rozpoczęcie wojny",
       "category": "war",
       "category_label": "Wojny",
-      "date": "16 lipca 871",
+      "date": "15 lipca 871",
       "year": 871,
       "month": 7,
-      "day": 16,
+      "day": 15,
       "is_test": false,
       "attributes": {
         "schema": "1",
@@ -439,10 +439,20 @@
         "category": "war"
       },
       "chronicle": {
-        "title": "Rozpoczęcie wojny — Gracz I",
-        "text": "16 lipca 871 Gracz I rozpoczął udział w wojnie.",
+        "title": "Wojna",
+        "text": "15 lipca 871 roku rozpoczęła się wojna. Atakujący — Książę Constantine (Austria). Obrońca — Wilhelm.",
         "style": "short_chronicle",
-        "generator": "template-v0.1"
+        "generator": "ck3-war"
+      },
+      "source_date": "16 lipca 871",
+      "dynasty_significant": true,
+      "war": {
+        "name": "Wojna",
+        "attacker": "Książę Constantine (Austria)",
+        "defender": "Wilhelm",
+        "start_date": "15 lipca 871",
+        "attacker_id": "44054",
+        "defender_id": "20168"
       }
     },
     {
