@@ -140,3 +140,15 @@ assert.equal((await rescue(campaign)).players.P1.report_number,85);
   });
   assert.equal(result.players.P1.report_number,86);
 }
+
+// A newly registered campaign can land on main before the Pages deployment.
+{
+ const item={id:'14',slug:'vienna',title:'Vienna',file:'data/kampanie/kd/14/campaign.json'};
+ const calls=[];
+ const load=runInNewContext(readFileSync('biblioteka.js','utf8')+'\nloadCampaignCatalog',{
+  location:{hostname:'kronika-dynastii.github.io'},AbortSignal,
+  fetch:async url=>{calls.push(url);return {ok:true,json:async()=>[item]}}
+ });
+ assert.equal((await load(null,true))[0].id,'14');
+ assert.ok(calls[0].startsWith('https://raw.githubusercontent.com/kronika-dynastii/kronika-dynastii.github.io/main/data/katalog.json?'));
+}

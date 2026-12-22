@@ -27,6 +27,9 @@ function campaignCard(campaign,data,names={}) {
 
 async function campaignCrest(player,base='') {
   const design = player.house_crest;
+  if(typeof design?.png==='string' && design.png.length<100000 &&
+      /^iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/.test(design.png))
+    return 'data:image/png;base64,'+design.png;
   const house = player.profile.house || player.profile.dynasty;
   if (design?.design === 'piast-eagle-red') return 'heraldry/piast-eagle-red.png';
   if (design === 'rurikid-blue-yellow') return 'herb-rurykowicz.png';

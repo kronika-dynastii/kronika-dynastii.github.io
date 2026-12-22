@@ -44,6 +44,9 @@ function tree(p,people,profile){
 }
 function render(p,people,cfg){
  const profile=p.profile,domain=p.domain,stats=p.statistics;
+ const badgeStyle=el('style');
+ badgeStyle.textContent='.person img.family-badge{display:none}@media(max-width:900px){.person:has(.family-badge){position:relative}.person img.family-badge{display:block;position:absolute;right:5px;bottom:5px;width:28px;height:28px;object-fit:contain;clip-path:polygon(0 0,100% 0,95% 70%,50% 100%,5% 70%);border:0}}';
+ document.head.append(badgeStyle);
  const name=i=>people.find(m=>m.id===i)?.name;
  const face=at('.face');portrait(face,p,profile.character_id);
  at('.name strong').textContent=cfg.name;at('.name').lastChild.textContent=cfg.title;
@@ -60,6 +63,13 @@ function render(p,people,cfg){
  for(const [i,key,label,title] of [[0,profile.character_id,profile.character_id===profile.dynasty_head_id?'Władca · Głowa dynastii':'Władca',cfg.title],[1,profile.heir_id,'Dziedzic',profile.heir]]){
   const card=document.querySelectorAll('.person')[i];
   portrait(card.querySelector('img'),p,key);
+  if(i===0 && cfg.crest.startsWith('data:image/png;')){
+   const badge=el('img');
+   badge.alt='Herb rodu '+cfg.gen;
+   badge.src=cfg.crest;
+   badge.className='family-badge';
+   card.append(badge);
+  }
   const titleName=name(key)||title||'—';
   card.querySelector('div').replaceChildren(el('small',label),el('h2',titleName),title===titleName?'':title||'');
  }
@@ -139,6 +149,7 @@ async function start(){
   const url=src.startsWith('data:')?src:'../../'+(src||'logo-kronika-dynastii.png');
   return [player,url];
  })));
+ const titleCrest=p.title_crest && await campaignCrest({...p,house_crest:p.title_crest},'../../');
  const heraldry=player=>crests.get(player===p?data.players[slot]:player);
  const name=people.find(m=>m.id===profile.character_id).name;
  const stats=p.statistics,year=Number(p.report_date.split(' ').pop());
@@ -151,7 +162,8 @@ async function start(){
  const branches=people.filter(m=>m.parents?.includes(p.volumes[0].id)).map(m=>m.id);
  const familyData={people,branches,volumes};
  if(/[<>]/.test(JSON.stringify([cfg.players,people,stats,profile,p.report_date,p.report_number,p.volumes.map(v=>[v.first,v.last]),p.events.map(e=>e.date)])))throw Error('Nieobsługiwany format tekstu');
- for(const img of document.querySelectorAll('img.seal,.arms img,.title img')){img.src=cfg.crest;img.alt=cfg.crest.includes('logo-')?'Kronika Dynastii':'Herb rodu '+cfg.gen}
+ for(const img of document.querySelectorAll('img.seal,.arms img,.title img')){if(titleCrest && img.matches('.arms img')){img.src=titleCrest;img.alt='Herb tytułu · '+profile.primary_title;continue}
+ img.src=cfg.crest;img.alt=cfg.crest.includes('logo-')?'Kronika Dynastii':'Herb rodu '+cfg.gen}
  for(const a of document.querySelectorAll('a[href="#home"]')){
   for(const field of ['title','aria-label'])if(a.hasAttribute(field))a.setAttribute(field,'Informacje o państwie');
   if(a.querySelector('span'))a.querySelector('span').textContent='Informacje o państwie';
