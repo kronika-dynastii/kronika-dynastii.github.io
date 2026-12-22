@@ -40,7 +40,7 @@ function tree(p,people,profile){
  people.forEach(m=>draw(m,root));
  at('footer').textContent='† Zmarła osoba · Raport nr '+p.report_number;
  at('.viewport').ariaLabel='Drzewo rodu '+profile.house;
- at('header>a:last-child').href='../portal-5.4/kronika.html?kampania='+id+'&slot='+slot+'#home';
+ at('header>a:last-child').href='../portal-5.4/kronika.html?kampania='+id+'&slot='+slot+'&v=6621#home';
 }
 function render(p,people,cfg){
  const profile=p.profile,domain=p.domain,stats=p.statistics;
@@ -77,7 +77,7 @@ function render(p,people,cfg){
  if(!p.hasDomain)at('.war p')?.remove();else if(at('.war p'))at('.war p').textContent='Stan na '+p.report_date;
  const link=at('#tree a');
  if(link)link.textContent='Otwórz drzewo rodu '+profile.house+' →';
- if(link)link.href='../portal-2.4/drzewo.html?kampania='+id+'&slot='+slot+'#drzewo';
+ if(link)link.href='../portal-2.4/drzewo.html?kampania='+id+'&slot='+slot+'&v=6621#drzewo';
  const recent=at('.events ol');recent.replaceChildren();
  for(const event of p.events.slice(0,5)){
   const li=el('li'),text=el('div');text.append(el('span',event.date),event.chronicle?.title||event.type_label);
