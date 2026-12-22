@@ -75,6 +75,7 @@ with sync_playwright() as pw:
         expect(counts).to_have_text(expected)
         p.evaluate('window.libraryIntact=true')
         links=p.locator('.folio h2 a[href*="tom.html"]')
+        assert '&v=' in links.first.get_attribute('href')
         assert links.count()>0
         for href in links.evaluate_all('els=>els.map(e=>e.href)'):
             link=links.all()
@@ -131,6 +132,7 @@ with sync_playwright() as pw:
         fresh.frames[1].evaluate('openVolume(0)')
         expect(frame.locator('#reader')).to_be_visible()
         fresh.frames[1].evaluate("location.href=document.querySelector('#tree a').href")
+        assert '&v=' in fresh.frames[1].url
         label=frame.locator('.tree .king b')
         expect(label).to_have_text('Constantine')
         fresh.frames[1].evaluate('document.fonts.ready.then(()=>true)')

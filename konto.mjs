@@ -1,4 +1,4 @@
-import {organizeCard} from './szata/library.js?v=6618';
+import {organizeCard} from './szata/library.js?v=6621';
 import {mountReader} from './szata/reader-shell.mjs?v=6179';
 import {projectCard} from './szata/project-card.mjs';
 import {validCard,fetchCards,cached,remember} from './szata/cards.mjs?v=6175';

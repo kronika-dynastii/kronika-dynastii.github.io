@@ -44,7 +44,7 @@ export function organizeCard(link,uid,id,data,archives=new Map()){
   get('.people').append(person);
  });
  const target=document.createElement('a');target.href=link.href;
- if(/^(?:[0-9]+|[a-f0-9]{32})$/.test(id))target.href='tom.html?kampania='+id+'#home';
+ if(/^(?:[0-9]+|[a-f0-9]{32})$/.test(id))target.href='tom.html?kampania='+id+'&v=6621#home';
  target.textContent=card.titleText;get('h2').append(target);
  const key=k=>JSON.stringify(['kd',uid,id,k]),seen=JSON.stringify(['kd-read',uid,id]);
  card.opened=read(key('time'));
