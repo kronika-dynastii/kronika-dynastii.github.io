@@ -60,3 +60,16 @@ body[data-style="B"] .tree .pair span.heir[data-id]{background:#273c44;color:#ff
  .A .pair{min-height:145px}
  .A .children>.branch{padding-inline:4px}
 }
+
+/* Keep ordinary names whole and wrap compound names at word boundaries. */
+body[data-style="B"] .tree .branch .pair span[data-id] {
+ width:max-content;min-width:116px;max-width:170px;flex-shrink:0;
+}
+body[data-style="B"] .tree .branch .pair span[data-id] > b {
+ color:inherit;font-size:18px;line-height:1.25;max-width:146px;
+ white-space:normal;word-break:normal;overflow-wrap:break-word;text-wrap:balance;
+}
+@media(max-width:760px){
+ body[data-style="B"] .tree .branch .pair span[data-id] {min-width:106px;max-width:144px}
+ body[data-style="B"] .tree .branch .pair span[data-id] > b {font-size:17px;max-width:128px}
+}

@@ -15,7 +15,7 @@ export async function observePlayer(report,apply) {
   const sdk='https://www.gstatic.com/firebasejs/13.4.0/firebase-';
   const [app,auth,store,config]=await Promise.all([
     import(sdk+'app.js'),import(sdk+'auth.js'),import(sdk+'firestore.js'),
-    fetch('./firebase-config.json').then(r=>r.json())
+    fetch(new URL('./firebase-config.json',import.meta.url)).then(r=>r.json())
   ]);
   const instance=app.getApps()[0]||app.initializeApp(config);
   const session=auth.getAuth(instance);

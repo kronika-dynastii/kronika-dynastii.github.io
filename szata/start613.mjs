@@ -168,7 +168,15 @@ async function start(){
   for(const field of ['title','aria-label'])if(a.hasAttribute(field))a.setAttribute(field,'Informacje o państwie');
   if(a.querySelector('span'))a.querySelector('span').textContent='Informacje o państwie';
  }
- if(at('.profile')){at('.profile').dataset.rank=/^Król/.test(profile.character)?'king':'chief';at('.name small').textContent='Gracz '+slot}
+ if(at('.profile')){
+  at('.profile').dataset.rank=/^Król/.test(profile.character)?'king':'chief';
+  const label=at('.name small');
+  const showName=names=>{label.textContent=names[slot]||'Gracz '+slot};
+  showName({});
+  import('../../nazwa-gracza.mjs?v=6620').then(({observePlayer})=>observePlayer(
+   ()=>({campaignId:id,participants:data.profile_participants}),showName
+  )).catch(()=>console.warn('Nie udało się potwierdzić nazwy gracza'));
+ }
  if(at('.title h1'))at('.title h1').textContent='Ród '+profile.house;
  Object.assign(window,{cfg,campaignId:id,familyData});
  for(const a of document.querySelectorAll('header a[href*="index.html"]'))a.target='_top';
