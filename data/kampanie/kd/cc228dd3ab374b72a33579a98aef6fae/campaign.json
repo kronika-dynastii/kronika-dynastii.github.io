@@ -4,16 +4,16 @@
     "id": 14,
     "name": "Dwór wiedeński",
     "created_at": "2026-12-22 12:01:41",
-    "last_import_at": "2026-12-22 15:06:09",
+    "last_import_at": "2026-12-22 15:07:45",
     "public_id": "cc228dd3ab374b72a33579a98aef6fae",
     "save_status": {
       "expected": [
-        894,
+        895,
         1,
         3
       ],
       "actual": [
-        894,
+        895,
         1,
         1
       ],
@@ -25,7 +25,7 @@
         "attacker": "Książę Constantine (Austria)",
         "defender": "Poppo",
         "start_date": "27 listopada 892",
-        "as_of": "1 stycznia 894",
+        "as_of": "1 stycznia 895",
         "attacker_id": "44054",
         "defender_id": "19857"
       }
@@ -83,18 +83,13 @@
         "rebels_imprisoned": 0,
         "ransom_paid": 0
       },
-      "report_date": "3 stycznia 894",
-      "report_number": "29",
-      "source_report_number": "29",
+      "report_date": "3 stycznia 895",
+      "report_number": "30",
+      "source_report_number": "30",
       "house_crest": null,
-      "previous_report_date": "3 stycznia 893",
-      "previous_report_number": "28",
-      "changes": {
-        "grandchildren_born": [
-          "4",
-          "5"
-        ]
-      },
+      "previous_report_date": "3 stycznia 894",
+      "previous_report_number": "29",
+      "changes": {},
       "events": [
         {
           "event_id": "P1_grandchild_born_44054_5",
@@ -1160,7 +1155,7 @@
       ],
       "genealogy": {
         "name": "von Steinów",
-        "as_of": "894.1.1",
+        "as_of": "895.1.1",
         "members": [
           {
             "id": "44054",
