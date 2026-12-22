@@ -4,7 +4,7 @@
     "id": 14,
     "name": "Dwór wiedeński",
     "created_at": "2026-12-22 12:01:41",
-    "last_import_at": "2026-12-22 15:24:12",
+    "last_import_at": "2026-12-22 15:24:33",
     "public_id": "cc228dd3ab374b72a33579a98aef6fae",
     "save_status": {
       "expected": [
@@ -81,6 +81,31 @@
       "previous_report_number": "32",
       "changes": {},
       "events": [
+        {
+          "event_id": "P1_grandchild_born_44054_6",
+          "player": "P1",
+          "player_slot": "P1",
+          "type": "grandchild_born",
+          "type_label": "Narodziny wnuka",
+          "category": "family",
+          "category_label": "Family",
+          "date": "23 lutego 898",
+          "year": 898,
+          "month": 2,
+          "day": 23,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "family"
+          },
+          "chronicle": {
+            "title": "Narodziny wnuka — Gracz I",
+            "text": "23 lutego 898 w rodzinie Gracz I urodził się wnuk.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
         {
           "event_id": "P1_council_joined_5",
           "player": "P1",
@@ -1389,6 +1414,31 @@
     }
   },
   "events": [
+    {
+      "event_id": "P1_grandchild_born_44054_6",
+      "player": "P1",
+      "player_slot": "P1",
+      "type": "grandchild_born",
+      "type_label": "Narodziny wnuka",
+      "category": "family",
+      "category_label": "Family",
+      "date": "23 lutego 898",
+      "year": 898,
+      "month": 2,
+      "day": 23,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "family"
+      },
+      "chronicle": {
+        "title": "Narodziny wnuka — Gracz I",
+        "text": "23 lutego 898 w rodzinie Gracz I urodził się wnuk.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
     {
       "event_id": "P1_council_joined_5",
       "player": "P1",
