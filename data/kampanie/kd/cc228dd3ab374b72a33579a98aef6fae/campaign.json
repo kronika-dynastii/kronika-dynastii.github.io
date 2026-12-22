@@ -4,7 +4,7 @@
     "id": 14,
     "name": "Dwór wiedeński",
     "created_at": "2026-12-22 12:01:41",
-    "last_import_at": "2026-12-22 14:01:19",
+    "last_import_at": "2026-12-22 14:02:01",
     "public_id": "cc228dd3ab374b72a33579a98aef6fae",
     "save_status": {
       "expected": [
@@ -81,6 +81,33 @@
       "previous_report_number": "13",
       "changes": {},
       "events": [
+        {
+          "event_id": "P1_birth_16811393",
+          "player": "P1",
+          "player_slot": "P1",
+          "type": "child_born",
+          "type_label": "Narodziny dziecka",
+          "category": "family",
+          "category_label": "Family",
+          "date": "7 kwietnia 879",
+          "year": 879,
+          "month": 4,
+          "day": 7,
+          "is_test": false,
+          "attributes": {
+            "schema": "1",
+            "mod": "0.1-beta",
+            "category": "family",
+            "character_id": "16811393",
+            "child_name": "\u0015ONCLICK:CHARACTER,16811393 \u0015TOOLTIP:CHARACTER,16811393 \u0015L Weichart\u0015!\u0015!\u0015!"
+          },
+          "chronicle": {
+            "title": "Narodziny dziecka — Gracz I",
+            "text": "7 kwietnia 879 w rodzinie Gracz I urodził się dziecko — \u0015ONCLICK:CHARACTER,16811393 \u0015TOOLTIP:CHARACTER,16811393 \u0015L Weichart\u0015!\u0015!\u0015!.",
+            "style": "short_chronicle",
+            "generator": "template-v0.1"
+          }
+        },
         {
           "event_id": "P1_war_started_2",
           "player": "P1",
@@ -628,6 +655,33 @@
     }
   },
   "events": [
+    {
+      "event_id": "P1_birth_16811393",
+      "player": "P1",
+      "player_slot": "P1",
+      "type": "child_born",
+      "type_label": "Narodziny dziecka",
+      "category": "family",
+      "category_label": "Family",
+      "date": "7 kwietnia 879",
+      "year": 879,
+      "month": 4,
+      "day": 7,
+      "is_test": false,
+      "attributes": {
+        "schema": "1",
+        "mod": "0.1-beta",
+        "category": "family",
+        "character_id": "16811393",
+        "child_name": "\u0015ONCLICK:CHARACTER,16811393 \u0015TOOLTIP:CHARACTER,16811393 \u0015L Weichart\u0015!\u0015!\u0015!"
+      },
+      "chronicle": {
+        "title": "Narodziny dziecka — Gracz I",
+        "text": "7 kwietnia 879 w rodzinie Gracz I urodził się dziecko — \u0015ONCLICK:CHARACTER,16811393 \u0015TOOLTIP:CHARACTER,16811393 \u0015L Weichart\u0015!\u0015!\u0015!.",
+        "style": "short_chronicle",
+        "generator": "template-v0.1"
+      }
+    },
     {
       "event_id": "P1_war_started_2",
       "player": "P1",
