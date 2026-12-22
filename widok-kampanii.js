@@ -25,7 +25,7 @@ function campaignCard(campaign,data,names={}) {
   return link;
 }
 
-async function campaignCrest(player) {
+async function campaignCrest(player,base='') {
   const design = player.house_crest;
   const house = player.profile.house || player.profile.dynasty;
   if (design?.design === 'piast-eagle-red') return 'heraldry/piast-eagle-red.png';
@@ -46,7 +46,7 @@ async function campaignCrest(player) {
                    'ce_ordinary_cross_4','ce_ordinary_bend_sinister_5'];
     if (!masks.includes(design.emblem) || !color(design.foreground)) return '';
     const img = new Image();
-    img.src = 'heraldry/'+design.emblem+'.png';
+    img.src = base+'heraldry/'+design.emblem+'.png';
     try { await img.decode(); } catch { return ''; }
     ctx.drawImage(img, 0, 0, 256, 256);
     ctx.globalCompositeOperation = 'source-in';

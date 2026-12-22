@@ -103,5 +103,27 @@ with sync_playwright() as pw:
         assert p.evaluate("sessionStorage.getItem('kd:library:1')") is None
         print(width,'PASS cards, cache, live, fallback, switch, logout')
         p.close()
+        # First report before a dynasty archive or portraits have been generated.
+        fresh=browser.new_page(viewport={'width':width,'height':900})
+        fresh.on('pageerror',lambda e: errors.append(str(e)))
+        fresh.route('**/*',route)
+        cid='f'*32
+        report={'schema':2,'campaign':{'public_id':cid,'name':'Nord'},
+                'players':{'P1':{'profile':{'character':'Harald','character_id':123,
+                'dynasty':'Yngling','primary_title':'Norwegia'},'report_number':1,
+                'report_date':'1 stycznia 867','events':[]}}}
+        fresh.route('**/'+cid+'/campaign.json',lambda r:r.fulfill(json=report))
+        fresh.goto(root+'tom.html?kampania='+cid+'#home')
+        frame=fresh.frame_locator('iframe')
+        expect(frame.locator('body[data-ready="1"]')).to_be_visible(timeout=12000)
+        expect(frame.locator('.hero h1')).to_have_text('Norwegia')
+        expect(frame.locator('.demoLine')).to_contain_text('Yngling')
+        expect(frame.locator('.tomes button')).to_have_count(2)
+        fresh.frames[1].evaluate('openVolume(0)')
+        expect(frame.locator('#reader')).to_be_visible()
+        fresh.frames[1].evaluate("location.href=document.querySelector('#tree a').href")
+        expect(frame.locator('.tree .king')).to_contain_text('Harald')
+        assert not errors,errors
+        fresh.close()
     browser.close()
 server.shutdown()

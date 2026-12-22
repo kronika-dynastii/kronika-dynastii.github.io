@@ -19,7 +19,7 @@ dynastyBook.onclick=()=>{
  content.replaceChildren();
  volumes.forEach((v,i)=>{
   const heading=document.createElement('h2');
-  heading.textContent=['I · Siemowit','II · Czcibór'][i];content.append(heading);
+  heading.textContent=v.number+' · '+titles[i];content.append(heading);
   for(const [date,title,text] of v.entries){
    const h=document.createElement('h3'),p=document.createElement('p');
    h.textContent=date+' · '+title;p.textContent=text;content.append(h,p);
