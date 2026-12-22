@@ -78,6 +78,11 @@ function show(data){
  document.body.append(fresh);
 }
 if(/^(?:[0-9]+|[a-f0-9]{32})$/.test(id)){
+ // Older reports have separate books. Prefetch them even on direct links.
+ if(/^\d+$/.test(id)||['e5101ed4706d4f109b91f02170d44a21','b12b0d054a26402481b7d1673a0fb194'].includes(id)){
+  window.volumeArchive=fetch('data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)})
+    .then(r=>r.ok?r.json():null).catch(()=>null);
+ }
  fetch('data/kampanie/kd/'+id+'/campaign.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
   initial=data;
   if(!liveReports.has(id)){recentReports.set(id,data);show(data)}

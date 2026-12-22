@@ -114,8 +114,8 @@ async function start(){
  p.portraits??={};
  if(!p.volumes?.length){
   // A new campaign can reach Firebase before the archive workflow runs.
-  const archive=await fetch('../../data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)})
-    .then(r=>r.ok?r.json():null).catch(()=>null);
+  const archive=await (window.parent.volumeArchive ?? fetch('../../data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)})
+    .then(r=>r.ok?r.json():null).catch(()=>null));
   const old=archive?.[slot]||[];
   const byId=new Map(p.events.map(e=>[e.event_id,e]));
   for(const v of old)for(const e of v.events||[])if(!e.is_test&&!byId.has(e.event_id))byId.set(e.event_id,e);
