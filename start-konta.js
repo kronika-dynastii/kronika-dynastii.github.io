@@ -20,7 +20,7 @@
   const timer = setTimeout(failure, 12000);
   const ready = profile
     ? Promise.all([import('./menu-podstrony.mjs?v=66161'), import('./gracz.mjs?v=66161')])
-    : import('./konto.mjs?v=6621');
+    : import('./konto.mjs?v=private715');
   ready.then(() => {
     retry.hidden = true;
     if (failed && !profile) showAccountReadiness();

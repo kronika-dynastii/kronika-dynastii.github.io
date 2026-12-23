@@ -82,6 +82,21 @@ service cloud.firestore {
       allow update: if ownsCampaign() && valid() && (resource.data.host != myCode()
         || (request.resource.data.p1 >= resource.data.p1 && request.resource.data.p2 >= resource.data.p2));
     }
+    match /players/{uid}/privateReports/{id} {
+      function owner() { return signedIn() && request.auth.uid == uid; }
+      function validPrivate() {
+        let d = request.resource.data;
+        return id.matches('[0-9a-f]{32}') && d.keys().hasOnly(['host','p1','p2','payload'])
+          && d.host == myCode() && d.p1 is int && d.p1 > 0
+          && d.p2 is int && d.p2 >= 0 && d.payload is string
+          && d.payload.size() > 0 && d.payload.size() <= 950000;
+      }
+      allow get, list: if owner();
+      allow create: if owner() && validPrivate();
+      allow update: if owner() && validPrivate()
+        && request.resource.data.p1 >= resource.data.p1
+        && request.resource.data.p2 >= resource.data.p2;
+    }
     match /players/{uid}/campaigns/{campaign} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
