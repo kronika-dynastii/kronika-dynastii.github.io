@@ -78,6 +78,17 @@ function show(data){
  document.body.append(fresh);
 }
 if(/^(?:[0-9]+|[a-f0-9]{32})$/.test(id)){
+ if(new URLSearchParams(location.search).get('private')==='1'){
+  window.volumeArchive=Promise.resolve({});
+  function privateView(data){
+   if(data){show(data);return}
+   pending?.remove();frame?.remove();pending=frame=null;
+   window.currentCampaign=null;
+   status.textContent='Kronika prywatna. Wymagany dostęp właściciela.';
+   if(!status.isConnected)document.body.append(status);
+  }
+  import('../live.mjs?v=private715').then(m=>m.followBook(id,privateView,true)).catch(()=>privateView());
+ }else{
  // Older reports have separate books. Prefetch them even on direct links.
  if(/^\d+$/.test(id)||['e5101ed4706d4f109b91f02170d44a21','b12b0d054a26402481b7d1673a0fb194'].includes(id)){
   window.volumeArchive=fetch('data/kampanie/kd/'+id+'/ksiegi.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)})
@@ -87,5 +98,6 @@ if(/^(?:[0-9]+|[a-f0-9]{32})$/.test(id)){
   initial=data;
   if(!liveReports.has(id)){recentReports.set(id,data);show(data)}
  }).catch(()=>{status.textContent='Nie udało się odczytać kampanii.'});
- if(/^[a-f0-9]{32}$/.test(id))import('../live.mjs?v=sync82').then(m=>{measure=m.measured;return m.followBook(id,data=>show(data||initial))}).catch(()=>console.warn('Tryb lokalny kroniki'));
+ if(/^[a-f0-9]{32}$/.test(id))import('../live.mjs?v=large714').then(m=>{measure=m.measured;return m.followBook(id,data=>show(data||initial))}).catch(()=>console.warn('Tryb lokalny kroniki'));
+ }
 }else status.textContent='Nieprawidłowy identyfikator kampanii.';

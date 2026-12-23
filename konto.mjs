@@ -99,6 +99,7 @@ onAuthStateChanged(auth, user => {
   // Keep the authenticated projection in memory for this session only.
   const liveCards=new WeakMap();
   const rendered=new Map();
+  let privateCards=new Map(), privateVersion=0, privateFailed=false;
   const validSession=()=>active && auth.currentUser?.uid===user.uid;
   const codeReady=pairingCode(user.uid);
   const saved=libraryRoute && cached(user.uid);
@@ -130,6 +131,7 @@ onAuthStateChanged(auth, user => {
     if (!active || auth.currentUser?.uid !== user.uid) return;
     const visible=[];
     for (const campaign of activeCatalog) {
+      if(privateCards.has(campaign.id))continue;
       if (!shared.has(campaign.slug) && !assigned.has(campaign.slug) && !reported.has(campaign.slug)) continue;
       const slots=[...(linked.get(campaign.slug)||[])];
       if(guests.has(campaign.slug))slots.push('P2');
@@ -150,12 +152,14 @@ onAuthStateChanged(auth, user => {
       rendered.set(campaign.id,{card,data,key});
       visible.push(card);
     }
+    for(const card of privateCards.values())visible.push(card);
     const keep=new Set(visible);
     for(const [id,value] of rendered)if(!keep.has(value.card))rendered.delete(id);
     for(const child of [...books.childNodes])if(!keep.has(child))child.remove();
     visible.forEach((card,i)=>{
       if(books.children[i]!==card)books.insertBefore(card,books.children[i]||null);
     });
+    if (privateFailed) books.append(' Nie udało się odczytać prywatnych kampanii.');
     if (dbFailed || reportFailed) books.append(' Nie udało się odczytać części biblioteki.');
     else if (!books.childElementCount) books.textContent = dbReady && reportsReady ? 'Nie masz jeszcze przypisanych kampanii.' : 'Wczytywanie kampanii…';
   }
@@ -166,6 +170,33 @@ onAuthStateChanged(auth, user => {
     dbFailed = false; dbReady = true;
     render();
   }, () => { dbFailed = true; render(); });
+  const stopPrivate=onSnapshot(collection(db,'players',user.uid,'privateReports'),{includeMetadataChanges:true},async snapshot=>{
+    if(snapshot.metadata?.fromCache || !validSession())return;
+    const ticket=++privateVersion;
+    const rows=await Promise.allSettled(snapshot.docs.map(async entry=>{
+      const {readPrivate}=await import('./live.mjs?v=private715');
+      const report=await readPrivate(entry.id,entry.data());
+      const name=report.campaign.name;
+      const title=typeof name==='string' && name.trim() ? name : 'Kronika prywatna';
+      const projection=projectCard(entry.id,report);
+      const link=campaignCard({title,slug:entry.id},projection,{P1:user.displayName});
+      const card=organizeCard(link,user.uid,entry.id,projection,archives);
+      const target=card.querySelector('h2 a');
+      target.href='tom.html?kampania='+entry.id+'&private=1#home';
+      card.querySelector('.last').append(' · Prywatna');
+      return [entry.id,card];
+    }));
+    if(ticket!==privateVersion || !validSession())return;
+    privateCards=new Map(rows.filter(r=>r.status==='fulfilled').map(r=>r.value));
+    privateFailed=privateCards.size!==rows.length;
+    render();
+  },()=>{
+    if(!validSession())return;
+    ++privateVersion;
+    privateCards.clear();
+    privateFailed=true;
+    render();
+  });
   async function refreshReports() {
     if (!active || auth.currentUser?.uid !== user.uid) return;
     let catalog,cards;
@@ -210,7 +241,7 @@ onAuthStateChanged(auth, user => {
           render();
         if (slots.includes('P1') && !streams.has(campaign.id) && active) {
           streams.set(campaign.id,()=>{});
-          import('./live.mjs?v=sync82').then(({follow,measured})=>{
+          import('./live.mjs?v=large714').then(({follow,measured})=>{
             if (!active || !streams.has(campaign.id)) return;
             streams.set(campaign.id,follow(db,campaign.id,report=>{
               if (!active || auth.currentUser?.uid!==user.uid) return;
@@ -271,7 +302,7 @@ onAuthStateChanged(auth, user => {
   const stop = watchReports(() => {
     if (!reportsReady || !shelf.hidden) return refreshReports();
   }, null, true, 4000);
-  stopReports = () => { active = false; disposeReader(); stop(); for (const close of streams.values()) close(); };
+  stopReports = () => { active = false; stopPrivate(); privateCards.clear(); disposeReader(); stop(); for (const close of streams.values()) close(); };
 });
 byId('choose').onclick = () => auth.currentUser ? location.assign('index.html?widok=biblioteka') : gate.showModal();
 byId('account-open').onclick = event => auth.currentUser ? showLibrary() : openAccount(event.currentTarget);

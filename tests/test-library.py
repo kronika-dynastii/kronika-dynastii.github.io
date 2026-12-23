@@ -24,7 +24,8 @@ modules={
  },setPersistence=0,browserLocalPersistence=0,browserSessionPersistence=0,sendPasswordResetEmail=0,
  createUserWithEmailAndPassword=0,signInWithEmailAndPassword=0,signOut=0,updateProfile=0;
  """,
- 'firebase-firestore.js':"""export const getFirestore=()=>({}),collection=()=>0,onSnapshot=(q,cb)=>{
+ 'firebase-firestore.js':"""export const getFirestore=()=>({}),collection=()=>0,onSnapshot=(q,options,listener)=>{
+ const cb=typeof options==="function"?options:listener;
  cb({docs:[]});return ()=>{};
  };""",
  'kampanie-p2.mjs':'export const campaignInvitations=()=>({refresh(){},stop(){}})',
